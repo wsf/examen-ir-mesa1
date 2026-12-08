@@ -15,7 +15,7 @@ Página web interactiva para **resolver y corregir** el examen final de Ingenier
 4. Pulsa **Generar entrega**: se produce un **código** (y un archivo `.json` descargable) que debe enviarse al profesor.
 
 ### Profesor — pestaña «Corrección»
-1. Carga la **clave** una sola vez: pegá la cadena de 20 letras (ej. `AABCACBCACACCDACDBCD`) o usá los selectores. Queda guardada en el navegador (localStorage).
+1. Carga la **clave** una sola vez: pegá la cadena de 20 letras (A-D) o usá los selectores. Queda guardada en el navegador (localStorage).
 2. Pega el **código de entrega** del alumno → corrige al instante: correctas, nota (escala 0-10) y detalle pregunta por pregunta.
 3. Las entregas se acumulan en una tabla; se pueden exportar a **CSV** (planilla) o a un **informe Markdown** con el detalle y las respuestas del coloquio.
 4. El coloquio se evalúa con **rúbrica de 5 criterios** (0 a 3 puntos cada uno).
