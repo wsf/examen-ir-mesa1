@@ -11,7 +11,8 @@ Prof. Alejandro Sartorio.
 
 ## Cómo se usa la app del final
 
-**Alumno/a** — completa sus datos, responde una pregunta por vez (con el caso de su bloque
+**Alumno/a** — completa sus datos (**apellido y nombre, legajo/DNI, comisión del TP y condición de
+cursada: Regular / Globalizador / Promovido**), responde una pregunta por vez (con el caso de su bloque
 siempre a la vista), puede retroceder, marcar ítems para revisar, ver un resumen con los ítems
 en blanco y confirmar. Al confirmar obtiene un **comprobante** (intento + huella) y descarga el
 **JSON de entrega**, que envía por el medio institucional. Las respuestas se guardan solas en el
@@ -84,7 +85,7 @@ nada a mano.
 ```json
 {
   "v": 1, "examen": "final2026", "intento": "F26-XXXXXXXX",
-  "alumno": { "nombre": "…", "legajo": "…", "comision": "…" },
+  "alumno": { "nombre": "…", "legajo": "…", "comision": "…", "condicion": "Regular|Globalizador|Promovido" },
   "iniciado": "…", "entregado": "…",
   "respuestas": { "A01": "B", "A02": "D" },
   "desarrollos": { "B01": "…" },
