@@ -3,154 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ingeniería de Requerimientos · Examen Final Mesa 1</title>
-<meta name="description" content="Examen final de Ingeniería de Requerimientos (Mesa 1) — 20 preguntas de opción múltiple, coloquio con caso y corrección automática.">
-<link rel="stylesheet" href="styles.css">
+<title>Ingeniería de Requerimientos · Exámenes</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#16202b; --muted:#5b6a79; --line:#d6dee7; --brand:#12496b; --brand2:#1d6fa5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f6f9; color:var(--ink);
+         font:16px/1.55 "Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 18px; }
+  header { background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; padding:30px 0 26px; }
+  header h1 { margin:0 0 6px; font-size:24px; }
+  header p { margin:0; opacity:.93; font-size:14px; }
+  main { padding:26px 0 50px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  a.card { display:block; background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px;
+           text-decoration:none; color:inherit; box-shadow:0 1px 2px rgba(16,32,48,.06),0 8px 22px rgba(16,32,48,.06); }
+  a.card:hover { border-color:var(--brand2); transform:translateY(-1px); transition:.15s; }
+  a.card h2 { margin:0 0 6px; font-size:17px; color:var(--brand); }
+  a.card p { margin:0; color:var(--muted); font-size:13.5px; }
+  .tag { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.4px; text-transform:uppercase;
+         border-radius:999px; padding:2px 10px; margin-bottom:8px; }
+  .tag.vigente { background:#e8f5ed; color:#14683c; border:1px solid #b3ddc3; }
+  .tag.previo { background:#f1f5f9; color:#5b6a79; border:1px solid var(--line); }
+  footer { color:var(--muted); font-size:12.5px; text-align:center; padding:20px 0 34px; border-top:1px solid var(--line); }
+</style>
 </head>
 <body>
-
-<header class="top">
+<header>
   <div class="wrap">
-    <h1>Ingeniería de Requerimientos — Examen Final · Mesa 1</h1>
-    <div class="sub" id="metaSub"></div>
-    <div class="meta-grid" id="metaGrid"></div>
+    <h1>Ingeniería de Requerimientos — Exámenes</h1>
+    <p>Facultad de Tecnología Informática · Ingeniería en Sistemas Informáticos · Prof. Alejandro Sartorio</p>
   </div>
 </header>
-
-<nav class="tabs">
-  <div class="wrap" role="tablist">
-    <button id="tabbtn-alumno" role="tab" aria-selected="true" data-tab="alumno">📝 Resolver el examen</button>
-    <button id="tabbtn-profesor" role="tab" aria-selected="false" data-tab="profesor">✅ Corrección (profesor)</button>
-    <button id="tabbtn-info" role="tab" aria-selected="false" data-tab="info">📋 Resultados de aprendizaje</button>
-  </div>
-</nav>
-
 <main class="wrap">
-
-  <!-- ================= ALUMNO ================= -->
-  <section id="tab-alumno">
-    <div class="card">
-      <h2>Datos del alumno/a</h2>
-      <div class="datos">
-        <label class="field">Apellido y nombre
-          <input id="alumnoNombre" type="text" placeholder="Ej.: Pérez, Juan" autocomplete="name">
-        </label>
-        <label class="field">Legajo / DNI
-          <input id="alumnoLegajo" type="text" placeholder="Ej.: 1234567" inputmode="numeric">
-        </label>
-        <label class="field">Fecha
-          <input id="alumnoFecha" type="date">
-        </label>
-      </div>
-      <div class="progressbar" style="margin-top:14px">
-        <span id="progTxt">0 / 20 respondidas</span>
-        <span class="bar"><i id="progBar"></i></span>
-        <span id="clock" class="hint">⏱ 00:00</span>
-      </div>
-      <p class="hint" style="margin-bottom:0">Las respuestas se guardan automáticamente en este navegador: podés recargar la página sin perder nada.</p>
-    </div>
-
-    <div class="card">
-      <h2>Instancia escrita</h2>
-      <p class="hint" id="consignaTxt"></p>
-    </div>
-
-    <div id="preguntas"></div>
-
-    <div class="card">
-      <h2>Coloquio individual con el profesor</h2>
-      <p class="hint" id="coloquioIntro"></p>
-      <h3 id="casoTitulo"></h3>
-      <div class="case" id="casoTxt"></div>
-      <div id="consignasColoquio"></div>
-      <h3>Criterios de evaluación del coloquio</h3>
-      <ul class="ra-list" id="criteriosList"></ul>
-    </div>
-
-    <div class="card">
-      <h2>Cerrar y generar entrega</h2>
-      <p class="hint">Al generar la entrega se produce un <b>código de respuestas</b> que el profesor usa para corregir. También podés descargar el archivo <code>.json</code> y enviarlo.</p>
-      <div class="actions">
-        <button class="btn" id="btnGenerar">Generar entrega</button>
-        <button class="btn ghost" id="btnDescargar" disabled>Descargar .json</button>
-        <button class="btn ghost" id="btnLimpiar">Limpiar todo</button>
-      </div>
-      <div id="entregaBox" class="entrega hidden">
-        <b>Entrega de <span id="entregaQuien"></span></b>
-        <div class="hint" id="entregaResumen"></div>
-        <code id="entregaCode"></code>
-        <div class="actions">
-          <button class="btn ghost" id="btnCopiar">Copiar código</button>
-          <button class="btn ghost" id="btnImprimir">Imprimir / PDF</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PROFESOR ================= -->
-  <section id="tab-profesor" class="hidden">
-    <div class="card">
-      <h2>1 · Clave de corrección</h2>
-      <p class="hint">La clave <b>no está publicada</b> en esta página: se carga una vez y queda guardada en este navegador (localStorage). Pegá la cadena de 20 letras o usá los selectores.</p>
-      <div class="actions">
-        <input id="keyPaste" type="text" placeholder="Pegá las 20 letras de la clave (A-D)" style="flex:1;min-width:280px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,monospace;letter-spacing:2px">
-        <button class="btn" id="btnKeyPaste">Cargar clave</button>
-        <button class="btn ghost" id="btnKeyClear">Borrar clave</button>
-      </div>
-      <div class="keygrid" id="keyGrid"></div>
-      <div id="keyStatus" class="note warn">Sin clave cargada.</div>
-    </div>
-
-    <div class="card">
-      <h2>2 · Corregir una entrega</h2>
-      <p class="hint">Pegá el <b>código de entrega</b> que envió el alumno (o el contenido del archivo .json).</p>
-      <textarea id="entregaInput" placeholder="IR1-... (código) o { ...json... }"></textarea>
-      <div class="actions">
-        <button class="btn" id="btnCorregir">Corregir y agregar al listado</button>
-        <button class="btn ghost" id="btnCsv" disabled>Exportar CSV</button>
-        <button class="btn ghost" id="btnMd" disabled>Exportar informe .md</button>
-        <button class="btn ghost" id="btnVaciarRes">Vaciar listado</button>
-      </div>
-      <div id="resBox"></div>
-      <div id="tablaWrap"></div>
-    </div>
-
-    <div class="card">
-      <h2>3 · Coloquio (evaluación manual)</h2>
-      <p class="hint">El coloquio se evalúa con criterios, no con clave. Marcá el nivel alcanzado por el alumno seleccionado en el listado.</p>
-      <div class="rubric" id="rubricBox"></div>
-      <div class="actions">
-        <button class="btn ghost" id="btnGuardarRubrica">Guardar evaluación del coloquio</button>
-      </div>
-      <div id="rubricaStatus" class="hint"></div>
-    </div>
-  </section>
-
-  <!-- ================= INFO ================= -->
-  <section id="tab-info" class="hidden">
-    <div class="card">
-      <h2>Resultados de aprendizaje</h2>
-      <ul class="ra-list" id="raList"></ul>
-      <h3>Unidades y temas a evaluar</h3>
-      <p id="unidadesTxt" class="hint"></p>
-    </div>
-    <div class="card">
-      <h2>Modalidad y escala</h2>
-      <p class="hint">
-        <b>Instancia escrita:</b> 20 preguntas de opción múltiple, una sola opción por pregunta.<br>
-        <b>Coloquio individual:</b> obligatorio, con caso y tres consignas de desarrollo.<br>
-        <b>Escala sugerida:</b> nota = (correctas / 20) × 10, con un decimal. El coloquio se pondera aparte según criterios.
-      </p>
-    </div>
-  </section>
-
+  <div class="grid">
+    <a class="card" href="final-2026/">
+      <span class="tag vigente">Mesa 1 · 2026</span>
+      <h2>Final de Ingeniería de Requerimientos 2026</h2>
+      <p>20 preguntas de opción múltiple sobre cinco casos + 5 consignas de desarrollo sobre el TP integrador.
+         Una pregunta a la vez, resumen antes de entregar y exportación de la entrega en JSON.</p>
+    </a>
+    <a class="card" href="recuperatorio-mesa1/">
+      <span class="tag previo">Instancia anterior</span>
+      <h2>Recuperatorio — Ingeniería de Requerimientos</h2>
+      <p>20 preguntas de opción múltiple y coloquio con caso (versión previa, se conserva como referencia).</p>
+    </a>
+  </div>
 </main>
-
-<footer class="foot">
-  Ingeniería de Requerimientos · Examen Final Mesa 1 · Prof. Alejandro Sartorio — Facultad de Tecnología Informática
+<footer>
+  <div class="wrap">Página de exámenes · uso educativo</div>
 </footer>
-
-<script src="exam-data.js"></script>
-<script src="app.js"></script>
 </body>
 </html>

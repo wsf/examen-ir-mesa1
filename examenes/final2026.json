@@ -1,0 +1,82 @@
+{
+  "id": "final2026",
+  "titulo": "Final de Ingeniería de Requerimientos 2026",
+  "meta": {
+    "institucion": "FACULTAD Tecnología Informática",
+    "carrera": "Ingeniería en Sistemas Informáticos",
+    "asignatura": "Ingeniería de Requerimientos",
+    "examen": "Examen Final · Mesa 1",
+    "profesor": "Alejandro Sartorio",
+    "sede": "Rosario"
+  },
+  "config": {
+    "fecha": "____ / ____ / 2026",
+    "duracion_min": 120,
+    "puntaje_aprobacion": 6.0,
+    "politica_ia": "Uso de IA permitido solo como apoyo de redacción; las respuestas deben citar evidencia del TP del equipo. Declarar su uso al final de cada consigna."
+  },
+  "consigna": "Resolvé las 20 preguntas de opción múltiple. Marcá una sola respuesta por pregunta y usá los datos del caso correspondiente. Respondé las cinco consignas de desarrollo en forma individual, con evidencia del TP que entregó tu equipo. Identificá cada artefacto con su ID o nombre de sección y la versión o fecha que figure en la entrega. Si el artefacto falta, indicá el faltante y distinguí tu propuesta nueva de la evidencia disponible. Usá referencias internas y anonimización para evitar copiar datos personales.",
+  "parteBIntro": "",
+  "casos": [
+    {
+      "id": "C1",
+      "titulo": "Caso 1 · Becas de transporte",
+      "texto": "La secretaría quiere reducir de 6 a 3 días hábiles la espera mediana de una decisión de beca. Tesorería paga en un sistema externo y el proyecto abarca desde la recepción hasta la notificación de la decisión. La directora propuso un portal. Postulantes con conectividad intermitente hoy dependen de que un operador conserve documentación parcial. El plazo de apertura es fijo y aún se discuten las excepciones."
+    },
+    {
+      "id": "C2",
+      "titulo": "Caso 2 · Retiros de biblioteca",
+      "texto": "Se reservan ejemplares hasta las 18:00 del día hábil siguiente. La biblioteca abre de lunes a viernes, sin feriados en la semana examinada. Para retirar, se registra la llegada en un kiosco. Un retiro queda habilitado si la llegada se registra antes de las 18:00 del día de vencimiento; el mostrador puede atender más tarde a quien ya registró su llegada. El viernes a las 16:00 se crea R17. Se acordó que la confirmación en pantalla del kiosco debe responder con p95 ≤ 2 s bajo 40 solicitudes por minuto durante 30 minutos."
+    },
+    {
+      "id": "C3",
+      "titulo": "Caso 3 · Despacho de almacén",
+      "texto": "Ventas dice “liberar un pedido” cuando autoriza comercialmente su preparación. Depósito usa “liberar un pedido” al entregar físicamente el bulto al transportista. En este proceso la autorización permite armar el bulto; el despacho exige un comprobante firmado. Una interfaz existente solo conserva un campo binario llamado `liberado`."
+    },
+    {
+      "id": "C4",
+      "titulo": "Caso 4 · Turnos en un laboratorio",
+      "texto": "El portal ofrece reprogramar turnos. Un paciente puede hacerlo hasta 24 horas antes del turno original, inclusive. El original queda activo hasta que se confirma el nuevo. Dos pacientes pueden intentar tomar el mismo horario: se confirma únicamente la primera reserva aceptada por el sistema. M7 es una reprogramación pedida exactamente 24 horas antes."
+    },
+    {
+      "id": "C5",
+      "titulo": "Caso 5 · Reposición en una distribuidora",
+      "texto": "El TP de un equipo tiene una línea base aprobada: N-02 evitar quiebres en dos sucursales; RF-07 emitir una sugerencia cuando las existencias queden por debajo del mínimo configurado; CA-07 probar con mínimo 10 y existencias 9 y 10; CU-03 revisar sugerencia; AV-02 evidencia de validación con responsables de stock. Compras solicita agregar envío automático al proveedor. La capacidad del próximo incremento es 6 puntos. Alertas requieren 4; registro auditable, obligatorio para liberar alertas, 2; envío automático, 4."
+    }
+  ],
+  "preguntas": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20"
+  ],
+  "desarrollos": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05"
+  ],
+  "puntaje": {
+    "parteA_total": 4,
+    "parteA_por_acierto": 0.2,
+    "parteB_total": 6,
+    "parteB_por_consigna": 1.2
+  }
+}

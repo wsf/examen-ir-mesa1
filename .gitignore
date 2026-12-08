@@ -1,6 +1,8 @@
 # Archivos locales que NO se publican en GitHub
 clave-profesor*
 banco/clave.json
+banco/clave-desarrollos.json
+docente/
 *.local.*
 *.local
 .DS_Store

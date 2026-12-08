@@ -1,222 +1,618 @@
 [
   {
-    "id": "IR-001",
-    "tema": "Naturaleza del software",
-    "texto": "¿Cuál descripción explica mejor por qué el software es más que un programa ejecutable?",
+    "id": "A01",
+    "origen": "final2026",
+    "caso": "C1",
+    "microcaso": false,
+    "tema": "Problema, objetivo y frontera",
+    "texto": "¿Qué recorte inicial permite evaluar el objetivo y respeta la frontera acordada?",
     "opciones": {
-      "A": "Incluye programas, datos, documentación y conocimiento del dominio.",
-      "B": "Es el conjunto de pantallas con el que interactúa el usuario.",
-      "C": "Es el código fuente que se entrega para compilar.",
-      "D": "Incluye sólo funciones visibles y pruebas automatizadas."
+      "A": "Medir el tiempo de carga en el portal y dejar la notificación en el proceso manual actual.",
+      "B": "Medir de recepción a notificación y dejar la ejecución del pago en el sistema externo.",
+      "C": "Medir de recepción a pago y sumar la ejecución del pago al primer incremento.",
+      "D": "Medir de revisión a notificación y dejar el tiempo previo a revisión fuera del indicador."
     }
   },
   {
-    "id": "IR-002",
-    "tema": "Definición de requisito",
-    "texto": "Según la definición de requisito trabajada en clase, ¿qué conjunto reúne sus tres sentidos?",
+    "id": "A02",
+    "origen": "final2026",
+    "caso": "C1",
+    "microcaso": false,
+    "tema": "Actores, elicitación, sesgo de selección",
+    "texto": "¿Cómo averiguar si la digitalización mantendría el acceso de quienes hoy presentan documentación por partes?",
     "opciones": {
-      "A": "Condición necesaria, capacidad requerida y representación documentada.",
-      "B": "Necesidad del usuario, diseño técnico y código.",
-      "C": "Historia de usuario, caso de uso y prototipo.",
-      "D": "Objetivo comercial, presupuesto y cronograma."
+      "A": "Entrevistar a operadores y encuestar únicamente a quienes completaron el trámite.",
+      "B": "Revisar expedientes cerrados y estimar el abandono a partir de sus fechas.",
+      "C": "Probar un formulario con operadores y pedir a dirección que confirme la regla de acceso.",
+      "D": "Observar recepciones y entrevistar a postulantes que completaron y que abandonaron."
     }
   },
   {
-    "id": "IR-003",
-    "tema": "Dificultad esencial vs. accidental",
-    "texto": "¿Qué diferencia una dificultad esencial de una accidental en el desarrollo de software?",
+    "id": "A03",
+    "origen": "final2026",
+    "caso": "C1",
+    "microcaso": false,
+    "tema": "Ciclo de vida, Scrum, giro copernicano",
+    "texto": "Con dos sprints de duración fija y una proyección de capacidad limitada, ¿qué decisión refleja un enfoque adaptativo de alcance variable?",
     "opciones": {
-      "A": "La esencial se corrige con mejores herramientas; la accidental, con análisis.",
-      "B": "La esencial proviene del problema; la accidental, de los medios usados para resolverlo.",
-      "C": "La esencial aparece sólo en sistemas críticos; la accidental, en los demás.",
-      "D": "La esencial corresponde al código; la accidental, a los interesados."
+      "A": "Entregar primero recepción parcial y notificación, revisar el incremento con usuarios y reordenar las excepciones del backlog.",
+      "B": "Mantener el conjunto completo de excepciones y extender el segundo sprint según avance.",
+      "C": "Fijar todos los requisitos discutidos como alcance del primer incremento y ajustar el calendario de entrega.",
+      "D": "Entregar el flujo que consuma menos esfuerzo y validar su utilidad cuando se cierren todas las excepciones."
     }
   },
   {
-    "id": "IR-004",
-    "tema": "Interesados (stakeholders)",
-    "texto": "Al identificar stakeholders de un sistema hospitalario, ¿qué información resulta más útil?",
+    "id": "A04",
+    "origen": "final2026",
+    "caso": "C1",
+    "microcaso": false,
+    "tema": "Comunicación, lenguaje compartido y validación temprana",
+    "texto": "La oficina remota usa “pendiente” tanto para “falta documentación” como para “espera revisión”. ¿Qué acción reduce el riesgo de que QA pruebe el estado equivocado?",
     "opciones": {
-      "A": "Una lista de nombres y cargos ordenada por jerarquía.",
-      "B": "El organigrama formal y la antigüedad de cada persona.",
-      "C": "Sus intereses, decisiones, conocimiento y relación con el sistema.",
-      "D": "Un inventario de usuarios que accederán a la interfaz."
+      "A": "Usar un solo estado en la SRS y describir la diferencia en el manual del operador.",
+      "B": "Elegir la definición de la oficina que recibe más solicitudes y aplicarla en el backlog.",
+      "C": "Acordar dos términos con ambas oficinas, validar ejemplos de transición y actualizar los criterios de aceptación.",
+      "D": "Mantener los términos locales como sinónimos y verificar que la interfaz muestre la misma etiqueta."
     }
   },
   {
-    "id": "IR-005",
-    "tema": "Gap semántico",
-    "texto": "¿Qué práctica ayuda a reducir el gap semántico entre usuarios y equipo de desarrollo?",
+    "id": "A05",
+    "origen": "final2026",
+    "caso": "C2",
+    "microcaso": false,
+    "tema": "RF/RNF, calidad del producto",
+    "texto": "¿Cuál es el par de requisito funcional (RF) y no funcional (RNF) que conserva el acuerdo?",
     "opciones": {
-      "A": "Concentrar la comunicación en un único documento final.",
-      "B": "Evitar ejemplos para no condicionar la solución.",
-      "C": "Acordar términos y validar escenarios con los interesados.",
-      "D": "Reemplazar vocabulario clínico por términos técnicos."
+      "A": "RF: habilitar el retiro si se registra la llegada antes del vencimiento. RNF: mostrar la confirmación con p95 ≤ 2 s a 40 solicitudes/min durante 30 min.",
+      "B": "RF: impedir el retiro si la atención comienza después del vencimiento. RNF: mostrar la confirmación con p95 ≤ 2 s a 40 solicitudes/min durante 30 min.",
+      "C": "RF: habilitar el retiro al registrar la llegada antes del vencimiento. RNF: guardar cada llegada con fecha y hora.",
+      "D": "RF: confirmar en pantalla el registro. RNF: mantener el promedio de confirmación ≤ 2 s bajo la carga acordada."
     }
   },
   {
-    "id": "IR-006",
-    "tema": "Ciclo de vida como aprendizaje",
-    "texto": "¿Por qué un ciclo de vida puede verse como una estrategia de aprendizaje?",
+    "id": "A06",
+    "origen": "final2026",
+    "caso": "C2",
+    "microcaso": false,
+    "tema": "Verificabilidad, criterios y pruebas de borde",
+    "texto": "¿Qué par de observaciones detecta una implementación que compara la hora de atención con la hora límite o acepta indebidamente el instante exacto del vencimiento? Ejecutá los casos por separado con reservas equivalentes a R17.",
     "opciones": {
-      "A": "Ordena investigación, decisiones, construcción y validación para corregir lo entendido.",
-      "B": "Define sólo la secuencia de entregas sin considerar evidencia del usuario.",
-      "C": "Traslada el análisis de requisitos a la etapa final del proyecto.",
-      "D": "Fija desde el inicio todos los requisitos y evita revisiones posteriores."
+      "A": "Lunes 17:59, atendido 17:59, habilitado. Lunes 18:01, atendido 18:03, rechazado.",
+      "B": "Lunes 17:59, atendido 18:05, habilitado. Lunes 18:00, atendido 18:05, habilitado.",
+      "C": "Lunes 17:59, atendido 18:05, habilitado. Lunes 18:00, atendido 18:05, rechazado.",
+      "D": "Sábado 17:59, atendido 18:05, habilitado. Lunes 18:00, atendido 18:05, rechazado."
     }
   },
   {
-    "id": "IR-007",
-    "tema": "Giro copernicano ágil",
-    "texto": "En el giro copernicano ágil, ¿qué suele cambiar frente a un enfoque predictivo?",
+    "id": "A07",
+    "origen": "final2026",
+    "caso": "C2",
+    "microcaso": true,
+    "tema": "SRS, estructura IEEE/ANSI 830",
+    "texto": "La SRS de un préstamo de proyectores incorpora tres entradas: «Folio: identificador único del préstamo»; «la aplicación de préstamos consulta inventario externo, según el diagrama de contexto»; «el estudiante puede consultar disponibilidad», como resumen de capacidad. ¿Dónde van, en ese orden?",
     "opciones": {
-      "A": "Se fija el diseño completo y se ajusta la cantidad de usuarios previstos.",
-      "B": "Se fija el alcance y se eliminan las restricciones de costo del proyecto.",
-      "C": "Se fija capacidad y tiempo; el alcance se ajusta según valor y aprendizaje.",
-      "D": "Se fija la documentación final y se reduce la validación con interesados."
+      "A": "2.3 Características de usuarios; 2.2 Funciones; 1.3 Definiciones.",
+      "B": "1.3 Definiciones; 2.1 Perspectiva; 2.2 Funciones del producto.",
+      "C": "1.2 Alcance; 2.5 Supuestos y dependencias; 2.3 Características de usuarios.",
+      "D": "2.2 Funciones; 1.3 Definiciones; 2.1 Perspectiva."
     }
   },
   {
-    "id": "IR-008",
-    "tema": "Modelo en V",
-    "texto": "¿Qué relación caracteriza al modelo en V?",
+    "id": "A08",
+    "origen": "final2026",
+    "caso": "C2",
+    "microcaso": false,
+    "tema": "Verificación y validación",
+    "texto": "Con la carga y duración pactadas, una corrida da media 1,5 s, p95 2,3 s y máximo 2,9 s. Una bibliotecaria confirma con un prototipo que el flujo le sirve. ¿Qué conclusión corresponde?",
     "opciones": {
-      "A": "Cada requisito funcional se valida sólo al final del desarrollo.",
-      "B": "Cada nivel de especificación prepara una comprobación correspondiente.",
-      "C": "Cada iteración exige una nueva arquitectura del sistema.",
-      "D": "Cada actividad de diseño sustituye una prueba prevista."
+      "A": "Cumple el RNF y el prototipo valida toda la SRS.",
+      "B": "Cumple el RNF; falta validar si la bibliotecaria opera al ritmo de la prueba de carga.",
+      "C": "Incumple el RNF y por eso el flujo también queda invalidado.",
+      "D": "Incumple el RNF y hay evidencia favorable de validación para el flujo observado."
     }
   },
   {
-    "id": "IR-009",
-    "tema": "Modelo de Loucopoulos",
-    "texto": "En el modelo de Loucopoulos, ¿cómo se relacionan elicitación, especificación y validación?",
+    "id": "A09",
+    "origen": "final2026",
+    "caso": "C3",
+    "microcaso": false,
+    "tema": "Lenguaje del dominio, LEL, noción e impacto",
+    "texto": "¿Cuál es una entrada de Léxico Extendido del Lenguaje (LEL) que representa el sentido de Ventas?",
     "opciones": {
-      "A": "Funcionan como entregas cerradas sin retorno entre sí.",
-      "B": "Se ejecutan únicamente después de construir el software.",
-      "C": "Intercambian conocimiento, modelos y feedback de manera iterativa.",
-      "D": "Son nombres distintos para una sola actividad de entrevistas."
+      "A": "Autorizar pedido. Noción: confirmación firmada de entrega del bulto. Impacto: Ventas habilita la preparación.",
+      "B": "Liberar pedido. Noción: poner el campo `liberado` en verdadero. Impacto: la pantalla muestra una marca.",
+      "C": "Autorizar pedido. Noción: decisión comercial sobre el pedido. Impacto: la autorización habilita a Depósito a preparar el bulto.",
+      "D": "Autorizar pedido. Noción: decisión de Depósito sobre el envío. Impacto: Ventas incorpora el comprobante de transporte."
     }
   },
   {
-    "id": "IR-010",
-    "tema": "Trazabilidad",
-    "texto": "Si cambia una norma de privacidad, ¿para qué sirve la trazabilidad hacia adelante?",
+    "id": "A10",
+    "origen": "final2026",
+    "caso": "C3",
+    "microcaso": true,
+    "tema": "Perspectivas y WRSPM",
+    "texto": "La comuna necesita que solo residentes vigentes cobren un descuento. La especificación consulta un padrón publicado cada noche. El programa lo consulta correctamente. El área informa que las bajas llegan con 72 horas de demora. ¿Qué explica que R pueda fallar aunque P cumpla S?",
     "opciones": {
-      "A": "Para localizar diseño, código y pruebas afectados por el cambio.",
-      "B": "Para reemplazar la validación de los requisitos modificados.",
-      "C": "Para identificar quién redactó por primera vez la norma.",
-      "D": "Para reconstruir la necesidad original de un requisito."
+      "A": "El supuesto de W sobre la actualidad del padrón no sostiene la garantía de R con esa S.",
+      "B": "R pasó a ser una función interna del sistema.",
+      "C": "La consulta correcta prueba automáticamente el efecto esperado.",
+      "D": "Falló M por consultar el padrón cada noche."
     }
   },
   {
-    "id": "IR-011",
-    "tema": "Necesidad, deseo y expectativa",
-    "texto": "¿Cuál opción distingue mejor necesidad, deseo y expectativa?",
+    "id": "A11",
+    "origen": "final2026",
+    "caso": "C3",
+    "microcaso": false,
+    "tema": "LEL, circularidad y vocabulario mínimo",
+    "texto": "¿Qué reformulación aplica circularidad y vocabulario mínimo al impacto “una vez expedito, se habilita su acondicionamiento”? En el LEL ya figuran “Autorizar pedido”, “Depósito” y “Preparar bulto”.",
     "opciones": {
-      "A": "Necesidad: requisito aprobado; deseo: defecto; expectativa: tarea de implementación.",
-      "B": "Necesidad: dato medible; deseo: prueba; expectativa: diagrama del sistema.",
-      "C": "Necesidad: problema a resolver; deseo: solución preferida; expectativa: resultado supuesto.",
-      "D": "Necesidad: interfaz elegida; deseo: regla obligatoria; expectativa: norma vigente."
+      "A": "Al despachar el bulto, Depósito prepara el bulto.",
+      "B": "Tras la decisión tácita de expedición, se acondiciona lo correspondiente.",
+      "C": "Cuando el pedido se libera, se habilita el acondicionamiento.",
+      "D": "Al autorizar el pedido, Depósito puede preparar el bulto."
     }
   },
   {
-    "id": "IR-012",
-    "tema": "Modelo W, R, S, P y M",
-    "texto": "En el modelo W, R, S, P y M, ¿qué expresa S?",
+    "id": "A12",
+    "origen": "final2026",
+    "caso": "C3",
+    "microcaso": true,
+    "tema": "Validación, consistencia externa y sobreespecificación",
+    "texto": "El modelo de acreditación exige impresora láser para todo ingreso. Los operadores muestran ingresos ordinarios con credencial digital y casos de contingencia con ticket. ¿Qué intervención valida mejor el alcance de esa obligación?",
     "opciones": {
-      "A": "La política de seguridad impuesta por la organización.",
-      "B": "El procedimiento manual que reemplaza al software.",
-      "C": "La especificación del comportamiento requerido al software.",
-      "D": "El conjunto de situaciones del dominio que deben cambiar."
+      "A": "Probar una impresora láser con todos los formatos.",
+      "B": "Recorrer ambos casos con operadores usando un prototipo y revisar si el soporte físico corresponde solo a contingencias.",
+      "C": "Verificar que el texto diga «láser» en todos los documentos.",
+      "D": "Aumentar el número de impresoras para cubrir ambos circuitos."
     }
   },
   {
-    "id": "IR-013",
-    "tema": "Requerimientos no funcionales verificables",
-    "texto": "¿Cuál requisito no funcional está expresado de forma verificable?",
+    "id": "A13",
+    "origen": "final2026",
+    "caso": "C4",
+    "microcaso": false,
+    "tema": "User Stories y frontera",
+    "texto": "¿Qué historia expresa el valor para el paciente y mantiene la responsabilidad dentro de la frontera del portal?",
     "opciones": {
-      "A": "El sistema debe ser rápido para todos los pacientes durante las horas de atención.",
-      "B": "El servicio debe tener muy buena disponibilidad durante los días hábiles del mes.",
-      "C": "La interfaz debe ser fácil de aprender para todos los usuarios de la clínica.",
-      "D": "El 95 % de las búsquedas de turnos debe responder en menos de 2 segundos."
+      "A": "Como paciente, quiero reprogramar mi turno conservando el original hasta confirmar el nuevo, para contar con un turno mientras busco otro horario.",
+      "B": "Como paciente, quiero marcar mi turno como cancelado al buscar horarios, para liberar cupos cuanto antes.",
+      "C": "Como paciente, quiero que el portal garantice la realización del estudio en el nuevo horario, para evitar demoras clínicas.",
+      "D": "Como paciente, quiero que la base de datos use una transacción, para que el equipo técnico pueda auditar los bloqueos."
     }
   },
   {
-    "id": "IR-014",
-    "tema": "Producto de la elicitación",
-    "texto": "¿Cuál es el producto inmediato de la elicitación?",
+    "id": "A14",
+    "origen": "final2026",
+    "caso": "C4",
+    "microcaso": false,
+    "tema": "Caso de uso, extensión y estados finales",
+    "texto": "En M7, el horario que el paciente seleccionó se ocupa antes de confirmar. ¿Qué extensión del caso de uso conserva las reglas?",
     "opciones": {
-      "A": "Conocimiento obtenido sobre necesidades, reglas, contexto y conflictos.",
-      "B": "Una arquitectura completa aceptada por todos los interesados.",
-      "C": "Una lista definitiva e inmutable de requisitos del sistema.",
-      "D": "Un conjunto de pruebas de aceptación ya ejecutadas."
+      "A": "Bloquear la reprogramación por haber llegado al límite de 24 horas y conservar el horario anterior.",
+      "B": "Liberar el turno original al seleccionar el nuevo y ofrecer otro horario si el nuevo se ocupa.",
+      "C": "Informar que ese horario dejó de estar disponible, conservar el original y permitir consultar otras opciones.",
+      "D": "Aceptar ambos cambios y derivar a recepción el conflicto entre los dos pacientes."
     }
   },
   {
-    "id": "IR-015",
-    "tema": "Técnicas de elicitación",
-    "texto": "¿Cuándo conviene una entrevista abierta?",
+    "id": "A15",
+    "origen": "final2026",
+    "caso": "C4",
+    "microcaso": false,
+    "tema": "Escenarios, reglas y casos de prueba",
+    "texto": "¿Cuál es un escenario que somete a prueba simultáneamente la competencia por el horario y la conservación del turno original?",
     "opciones": {
-      "A": "Cuando ya se conocen todas las respuestas del dominio y sólo falta confirmarlas.",
-      "B": "Cuando el tiempo impide formular preguntas de seguimiento.",
-      "C": "Cuando se busca explorar un dominio poco conocido y descubrir temas nuevos.",
-      "D": "Cuando se necesita comparar respuestas idénticas entre muchas personas de distintas áreas."
+      "A": "Una persona confirma un horario libre mientras otra cancela un turno diferente.",
+      "B": "Dos pacientes elegibles eligen el mismo horario; se confirma el primero y el otro conserva su turno anterior.",
+      "C": "Una persona intenta reprogramar 23 horas antes y verifica que se conserva su turno.",
+      "D": "Dos pacientes elegibles modifican sus turnos a horarios distintos y ambos reciben confirmación."
     }
   },
   {
-    "id": "IR-016",
-    "tema": "Brainstorming",
-    "texto": "En una sesión de brainstorming, ¿qué regla favorece la generación inicial de ideas?",
+    "id": "A16",
+    "origen": "final2026",
+    "caso": "C4",
+    "microcaso": false,
+    "tema": "Modelo en V, pruebas y validación",
+    "texto": "Un equipo prepara la aceptación siguiendo el modelo en V. ¿Qué conjunto de evidencias cubre la obligación técnica de exclusividad y el objetivo de conservar acceso al turno?",
     "opciones": {
-      "A": "Permitir sólo intervenciones de responsables del proyecto.",
-      "B": "Diferir la crítica y registrar propuestas antes de evaluarlas.",
-      "C": "Descartar de inmediato las ideas técnicamente difíciles.",
-      "D": "Cerrar la sesión al encontrar la primera solución viable."
+      "A": "Prueba unitaria del botón de confirmación y capacitación del personal sobre el portal.",
+      "B": "Prueba de carga de la pantalla y una encuesta general sobre diseño visual.",
+      "C": "Ejecución de dos reprogramaciones consecutivas y aprobación de la arquitectura por el equipo técnico.",
+      "D": "Prueba reproducible de dos reservas concurrentes y walkthrough con pacientes sobre lo que sucede con el turno original."
     }
   },
   {
-    "id": "IR-017",
-    "tema": "SRS",
-    "texto": "¿Cuál es la finalidad principal de una SRS?",
+    "id": "A17",
+    "origen": "final2026",
+    "caso": "C5",
+    "microcaso": false,
+    "tema": "Priorización, restricción y dependencia",
+    "texto": "Para el próximo incremento, el objetivo acordado es avisar al responsable de stock antes del quiebre. ¿Qué alcance logra ese objetivo y respeta la capacidad y la condición de liberación?",
     "opciones": {
-      "A": "Sustituir toda conversación posterior entre clientes y desarrolladores del sistema.",
-      "B": "Describir exclusivamente componentes internos y tecnologías elegidas para la implementación.",
-      "C": "Registrar sólo funciones de pantalla y nombres de datos usados por el programa.",
-      "D": "Dejar una base acordada y revisable de lo que el software debe satisfacer."
+      "A": "Envío automático y registro auditable, posponiendo alertas.",
+      "B": "Solo alertas, dejando el registro auditable para el siguiente incremento.",
+      "C": "Alertas y registro auditable; dejar el envío automático como solicitud evaluable.",
+      "D": "Alertas y envío automático con el registro auditable como tarea posterior."
     }
   },
   {
-    "id": "IR-018",
-    "tema": "IEEE/ANSI 830-1993",
-    "texto": "Según el índice IEEE/ANSI 830-1993 visto en clase, ¿dónde se ubican las funciones generales del producto?",
+    "id": "A18",
+    "origen": "final2026",
+    "caso": "C5",
+    "microcaso": false,
+    "tema": "Impacto, interfaces y dependencias",
+    "texto": "Antes de decidir sobre el envío automático, ¿qué análisis de impacto es más completo?",
     "opciones": {
-      "A": "En 1.5 Overview de la SRS.",
-      "B": "En 3 Requerimientos específicos del software.",
-      "C": "En 2.2 Funciones del producto.",
-      "D": "En 1.4 Referencias de la SRS."
+      "A": "Rastrear RF-07 a N-02 y su fuente; evaluar CU-03, permisos, interfaz con proveedor, criterios, pruebas y responsables afectados.",
+      "B": "Revisar N-02 y AV-02, y actualizar el flujo habitual de CU-03 después de aprobar.",
+      "C": "Revisar el costo de la interfaz y diseñar sus pruebas; mantener los criterios actuales porque el mínimo sigue igual.",
+      "D": "Comparar las tres estimaciones y agregar el envío como requisito independiente de la línea base."
     }
   },
   {
-    "id": "IR-019",
-    "tema": "Calidad: corrección y completitud",
-    "texto": "¿Qué diferencia corrección de completitud en una SRS?",
+    "id": "A19",
+    "origen": "final2026",
+    "caso": "C5",
+    "microcaso": false,
+    "tema": "Trazabilidad bidireccional, evidencia de defensa",
+    "texto": "La cátedra pide evidencia de trazabilidad en ambas direcciones para defender CA-07. ¿Qué demostración la satisface?",
     "opciones": {
-      "A": "Corrección depende del formato de página; completitud, del orden alfabético.",
-      "B": "Corrección refiere a necesidades reales; completitud, a ausencia de omisiones relevantes.",
-      "C": "Corrección exige un diseño técnico detallado; completitud, el código ya terminado.",
-      "D": "Corrección mide la extensión del documento; completitud mide su legibilidad."
+      "A": "Leer las últimas versiones de CA-07 y RF-07 en orden cronológico y señalar que ambas se aprobaron.",
+      "B": "Partir de N-02, recorrer RF-07 y CU-03; desde la prueba volver solo a la captura de la interfaz.",
+      "C": "Partir de CA-07 y llegar a RF-07; mostrar aparte una lista de fuentes sin vínculos con la necesidad.",
+      "D": "Partir de N-02, pasar por RF-07, CA-07 y su resultado; desde un resultado fallido volver al criterio, al requisito y a la necesidad de origen."
     }
   },
   {
-    "id": "IR-020",
-    "tema": "Calidad: no ambigüedad",
-    "texto": "¿Cuándo puede considerarse no ambiguo un requisito?",
+    "id": "A20",
+    "origen": "final2026",
+    "caso": "C5",
+    "microcaso": false,
+    "tema": "Gestión del cambio, línea base y CMMI",
+    "texto": "El registro de cambios dice “pendiente”, el backlog marca el envío automático como comprometido y QA ya retiró CA-07. ¿Qué acción restablece la coherencia entre requisitos, planes y productos de trabajo según las prácticas de gestión vistas en CMMI y en las guías de IR?",
     "opciones": {
-      "A": "Cuando cada lector elige la interpretación que le resulta útil.",
-      "B": "Cuando emplea suficientes términos técnicos, aunque no estén definidos.",
-      "C": "Cuando las personas relevantes le atribuyen una misma interpretación.",
-      "D": "Cuando evita toda mención al dominio del problema."
+      "A": "Tomar el backlog como autorización y actualizar el historial y la línea base cuando se entregue.",
+      "B": "Identificar la discrepancia, restaurar la cobertura de la línea base vigente y tramitar la decisión con el responsable antes de sincronizar los artefactos afectados.",
+      "C": "Restaurar CA-07 y mantener el envío como comprometido hasta que QA termine la nueva prueba.",
+      "D": "Dar por aprobada la solicitud si pasa las pruebas y actualizar la línea base sin esperar la decisión del responsable."
+    }
+  },
+  {
+    "id": "MC01",
+    "origen": "banco",
+    "caso": "Clases 1 y 2 · Software, calidad, complejidad y actores",
+    "microcaso": false,
+    "tema": "Clase 1, guía 1 y 3",
+    "texto": "Dos proveedores entregan el mismo ejecutable de facturación social. Uno entrega además la tabla vigente de exenciones y el instructivo para revertir una liquidación. Una nueva operadora debe revertir un cobro antes de las 17:00. ¿Qué conviene incluir en la revisión de entrega?",
+    "opciones": {
+      "A": "La identidad binaria y la fecha de compilación.",
+      "B": "La ejecución de la reversión con la tabla y el instructivo que tendrá la operadora.",
+      "C": "La cantidad de pantallas que utiliza la aplicación.",
+      "D": "La capacidad de reconstruir el ejecutable desde el código."
+    }
+  },
+  {
+    "id": "MC02",
+    "origen": "banco",
+    "caso": "Clases 1 y 2 · Software, calidad, complejidad y actores",
+    "microcaso": false,
+    "tema": "Clase 1, guía 4 y 5",
+    "texto": "En admisión, los operadores completan el trámite en 35 s. Un cambio de regla obliga a tocar seis módulos. Las revisiones de cambio quedan registradas en un formulario. Si se discute el costo de corregir una regla mañana, ¿qué evidencia mide más directamente la cualidad interna relevante?",
+    "opciones": {
+      "A": "Tiempo de trámite en el mostrador.",
+      "B": "Porcentaje de formularios de revisión completos.",
+      "C": "Puntaje de satisfacción del operador.",
+      "D": "Cantidad de módulos afectados y esfuerzo para cambiar y probar la regla."
+    }
+  },
+  {
+    "id": "MC03",
+    "origen": "banco",
+    "caso": "Clases 1 y 2 · Software, calidad, complejidad y actores",
+    "microcaso": false,
+    "tema": "Clase 2, guía 1 y 2",
+    "texto": "Dos convenios vigentes fijan distintos límites para la misma beca y una pantalla obliga a reingresar el DNI. ¿Qué intervención aborda primero la dificultad esencial?",
+    "opciones": {
+      "A": "Acordar con quienes aplican ambos convenios cuál prevalece en el caso de doble elegibilidad.",
+      "B": "Simplificar la captura del DNI con autocompletado.",
+      "C": "Reducir el tiempo de carga de los convenios.",
+      "D": "Reemplazar el motor de formularios para separar mejor las pantallas."
+    }
+  },
+  {
+    "id": "MC04",
+    "origen": "banco",
+    "caso": "Clases 1 y 2 · Software, calidad, complejidad y actores",
+    "microcaso": false,
+    "tema": "Clase 2, guía 3, 5, 6 y 8",
+    "texto": "La gerencia aprueba políticas, operadores registran excepciones y solicitantes reciben los rechazos. El diagrama de gerencia excluye excepciones. ¿Qué revisión permite usarlo para especificar rechazos?",
+    "opciones": {
+      "A": "Aprobarlo con gerencia y usarlo para todos los propósitos.",
+      "B": "Pedir a desarrollo que infiera excepciones desde las pantallas existentes.",
+      "C": "Acordar con gerencia, operadores y solicitantes qué excepciones deben representarse y contrastar el diagrama con casos reales.",
+      "D": "Mantener únicamente el flujo común y usar la satisfacción media como comprobación."
+    }
+  },
+  {
+    "id": "MC05",
+    "origen": "banco",
+    "caso": "Clases 3 y 4 · Ciclo de vida y proceso de IR",
+    "microcaso": false,
+    "tema": "Clase 3, guía 1 y 2",
+    "texto": "En RUP, iniciación definió la visión de reintegros. En elaboración un prototipo mostró que el padrón no permite identificar personas a cargo. ¿Qué decisión aprovecha la iteración?",
+    "opciones": {
+      "A": "Cerrar la arquitectura y mover la discrepancia a transición.",
+      "B": "Actualizar el calendario y preservar el modelo de elegibilidad.",
+      "C": "Revisar el supuesto del padrón, ajustar requisitos y evaluar el riesgo en la siguiente iteración.",
+      "D": "Volver a iniciación y suspender toda evaluación hasta cerrar todos los requisitos."
+    }
+  },
+  {
+    "id": "MC06",
+    "origen": "banco",
+    "caso": "Clases 3 y 4 · Ciclo de vida y proceso de IR",
+    "microcaso": false,
+    "tema": "Clase 3, guía 5 y 8",
+    "texto": "El requisito exige que el pago duplicado nunca genere un segundo recibo. La revisión detecta que el criterio prueba dos pagos diferentes. ¿Qué cambio alinea especificación y prueba?",
+    "opciones": {
+      "A": "Mantener el mismo identificador de pago en dos intentos y comprobar que exista un único recibo.",
+      "B": "Hacer dos pagos a distintas cuentas y comprobar un recibo por cuenta.",
+      "C": "Medir la demora de emisión de un único recibo.",
+      "D": "Verificar en un prototipo que el comprador identifica el número de recibo."
+    }
+  },
+  {
+    "id": "MC07",
+    "origen": "banco",
+    "caso": "Clases 3 y 4 · Ciclo de vida y proceso de IR",
+    "microcaso": false,
+    "tema": "Clase 4, guía 1, 2 y 6",
+    "texto": "Al validar el modelo de retiro remoto, una operadora muestra un caso en que el pedido cambia de titular. ¿Qué recorrido sigue el hallazgo en el ciclo de Loucopoulos?",
+    "opciones": {
+      "A": "Registrar el hallazgo como defecto de implementación y congelar el modelo.",
+      "B": "Agregar una nota al final de la especificación y cerrar el ciclo.",
+      "C": "Rehacer toda la elicitación con los mismos participantes antes de mirar el caso.",
+      "D": "Volver a elicitar la excepción con sus fuentes, ajustar la especificación y volver a validarla."
+    }
+  },
+  {
+    "id": "MC08",
+    "origen": "banco",
+    "caso": "Clases 3 y 4 · Ciclo de vida y proceso de IR",
+    "microcaso": false,
+    "tema": "Clase 4, guía 4, 7 y 8",
+    "texto": "Una ordenanza cambia la edad mínima de una bonificación. La SRS enlaza la regla con la norma y con dos pruebas. ¿Qué recorrido localiza el cambio y sus efectos?",
+    "opciones": {
+      "A": "Desde las pruebas a la interfaz y del diseño a los responsables.",
+      "B": "Desde la regla hacia la fuente para corroborar vigencia, y hacia las pruebas y modelos para revisar impacto.",
+      "C": "Desde el código a las pruebas para confirmar que el comportamiento siga igual.",
+      "D": "Desde la interfaz al dato de edad y desde el dato hasta los logs de uso."
+    }
+  },
+  {
+    "id": "MC09",
+    "origen": "banco",
+    "caso": "Clases 5 y 6 · Perspectivas, WRSPM y elicitación",
+    "microcaso": false,
+    "tema": "Clase 5, guía 4 y 5",
+    "texto": "La comuna necesita que solo residentes vigentes cobren un descuento. La especificación consulta un padrón publicado cada noche. El programa lo consulta correctamente. El área informa que las bajas llegan con 72 horas de demora. ¿Qué explica que R pueda fallar aunque P cumpla S?",
+    "opciones": {
+      "A": "Falló M por consultar el padrón cada noche.",
+      "B": "R pasó a ser una función interna del sistema.",
+      "C": "La consulta correcta prueba automáticamente el efecto esperado.",
+      "D": "El supuesto de W sobre la actualidad del padrón no sostiene la garantía de R con esa S."
+    }
+  },
+  {
+    "id": "MC10",
+    "origen": "banco",
+    "caso": "Clases 5 y 6 · Perspectivas, WRSPM y elicitación",
+    "microcaso": false,
+    "tema": "Clase 5, guía 2 y 8",
+    "texto": "Ventas quiere una app. En 18 reclamos, 15 mencionan falta de confirmación y 3, demora. Los clientes esperan obtener un comprobante sin tener que llamar. ¿Qué hipótesis conviene probar primero?",
+    "opciones": {
+      "A": "La falta de confirmación impulsa las llamadas; ofrecer comprobante por el canal actual debería reducirlas.",
+      "B": "La app es la necesidad, porque aparece en el pedido de Ventas.",
+      "C": "La demora explica todos los reclamos, porque es un indicador medible.",
+      "D": "La ausencia de app demuestra una restricción de plataforma."
+    }
+  },
+  {
+    "id": "MC11",
+    "origen": "banco",
+    "caso": "Clases 5 y 6 · Perspectivas, WRSPM y elicitación",
+    "microcaso": false,
+    "tema": "Clase 6, guía 4 y 5",
+    "texto": "La supervisora desconoce qué criterios informales usa cada turno para aprobar excepciones. Después quiere comparar respuestas sobre cuatro excepciones ya identificadas. ¿Qué secuencia sirve?",
+    "opciones": {
+      "A": "Encuesta cerrada para descubrir reglas y ranking libre para medir diferencias.",
+      "B": "Entrevistas abiertas para explorar y luego entrevistas estructuradas con casos comunes.",
+      "C": "Una entrevista estructurada que presuponga las cuatro reglas desde el inicio.",
+      "D": "Lluvia de ideas para votar reglas y reemplazar el registro de prácticas reales."
+    }
+  },
+  {
+    "id": "MC12",
+    "origen": "banco",
+    "caso": "Clases 5 y 6 · Perspectivas, WRSPM y elicitación",
+    "microcaso": false,
+    "tema": "Clase 6, guía 6 a 8",
+    "texto": "Se quiere estimar la tasa de abandono entre postulantes, incluidos quienes empiezan en papel. Un formulario voluntario se envió solo a quienes terminaron online. ¿Qué diseño mejora la estimación?",
+    "opciones": {
+      "A": "Más preguntas para que el formulario voluntario produzca resultados representativos.",
+      "B": "Un brainstorming de operadores que estime frecuencias.",
+      "C": "Un survey con marco que incluya inicios en ambos canales, selección documentada y contraste con registros administrativos.",
+      "D": "Reenviar el mismo formulario a más personas que terminaron online."
+    }
+  },
+  {
+    "id": "MC13",
+    "origen": "banco",
+    "caso": "Clases 8 y 9 · Devolución del parcial y SRS",
+    "microcaso": false,
+    "tema": "Clases 8 y 9, índice IEEE/ANSI 830 trabajado",
+    "texto": "La SRS de un préstamo de proyectores incorpora tres entradas: «Folio: identificador único del préstamo»; «la aplicación de préstamos consulta inventario externo, según el diagrama de contexto»; «el estudiante puede consultar disponibilidad», como resumen de capacidad. ¿Dónde van, en ese orden?",
+    "opciones": {
+      "A": "1.3 Definiciones; 2.1 Perspectiva; 2.2 Funciones del producto.",
+      "B": "2.3 Características de usuarios; 2.2 Funciones; 1.3 Definiciones.",
+      "C": "1.2 Alcance; 2.5 Supuestos y dependencias; 2.3 Características de usuarios.",
+      "D": "2.2 Funciones; 1.3 Definiciones; 2.1 Perspectiva."
+    }
+  },
+  {
+    "id": "MC14",
+    "origen": "banco",
+    "caso": "Clases 8 y 9 · Devolución del parcial y SRS",
+    "microcaso": false,
+    "tema": "Clase 9, guía 3 a 6",
+    "texto": "La SRS coincide con todas las reglas confirmadas, pero no indica qué pasa si el lector no reconoce el documento. En operación ya ocurrieron 19 rechazos de lectura. ¿Cuál es el defecto demostrado?",
+    "opciones": {
+      "A": "Inconsistencia interna entre dos requisitos de lectura.",
+      "B": "Incorrección de todos los requisitos aprobados.",
+      "C": "Incompletitud respecto de una excepción relevante.",
+      "D": "Falta de modificabilidad del repositorio."
+    }
+  },
+  {
+    "id": "MC15",
+    "origen": "banco",
+    "caso": "Clases 8 y 9 · Devolución del parcial y SRS",
+    "microcaso": false,
+    "tema": "Clase 8, devolución sobre RNF",
+    "texto": "Para 60 cargas por minuto durante 20 min, se exige que el 95 % de las confirmaciones aparezca en 3 s o menos. Las tres últimas corridas tienen 97 %, 94 % y 96 %. Si cada corrida debe cumplir, ¿cómo se registra?",
+    "opciones": {
+      "A": "Cumple, porque el promedio supera 95 %.",
+      "B": "Cumple, porque dos corridas alcanzaron el umbral.",
+      "C": "No se puede evaluar sin conocer el máximo individual.",
+      "D": "La segunda corrida incumple y el conjunto no pasa la condición."
+    }
+  },
+  {
+    "id": "MC16",
+    "origen": "banco",
+    "caso": "Clases 8 y 9 · Devolución del parcial y SRS",
+    "microcaso": false,
+    "tema": "Clase 9, guía 7 y 8",
+    "texto": "Una política cambia el máximo de 2 a 3 reservas. La cifra aparece en una regla identificada, dos copias sin vínculo y cuatro pruebas derivadas de la regla. ¿Qué medida deja mejor preparada la edición siguiente?",
+    "opciones": {
+      "A": "Reemplazar todo número 2 por 3 en los documentos.",
+      "B": "Mantener una regla con ID y enlazar las referencias y las cuatro pruebas a ella.",
+      "C": "Eliminar la regla y dejar la cifra directamente en cada prueba.",
+      "D": "Renombrar las copias para distinguir a sus autores."
+    }
+  },
+  {
+    "id": "MC17",
+    "origen": "banco",
+    "caso": "Clases 10 y 11 · Lenguaje del dominio y LEL",
+    "microcaso": false,
+    "tema": "Clase 10, guía 4 a 9",
+    "texto": "Recepción lee «será liberado rápidamente tras su revisión». Allí «liberar» significa habilitar; en caja, significa devolver dinero. Se confirma que recepción habilita el retiro hasta 5 min después de revisar documentación. ¿Qué redacción captura ese acuerdo?",
+    "opciones": {
+      "A": "El retiro será liberado en un lapso razonable tras revisión.",
+      "B": "Caja libera el trámite cuando se encuentre apto.",
+      "C": "Recepción habilita el retiro dentro de los 5 minutos posteriores a revisar la documentación.",
+      "D": "Se procederá en 5 min a su liberación."
+    }
+  },
+  {
+    "id": "MC18",
+    "origen": "banco",
+    "caso": "Clases 10 y 11 · Lenguaje del dominio y LEL",
+    "microcaso": false,
+    "tema": "Clase 10, guía 9 y 10",
+    "texto": "En un relevo se reemplazó «expediente ingresado» por «expediente admitido». Casos ingresados con documentos faltantes aún no están admitidos. ¿Qué confirma la transferencia de conocimiento?",
+    "opciones": {
+      "A": "Pedir al equipo receptor que aplique ambos términos a expedientes concretos y contrastar el resultado con el equipo emisor y operaciones.",
+      "B": "Revisar solo que el nuevo término se use de forma uniforme.",
+      "C": "Revisar sinónimos en un diccionario general.",
+      "D": "Usar el término nuevo como etiqueta, conservando un estado único."
+    }
+  },
+  {
+    "id": "MC19",
+    "origen": "banco",
+    "caso": "Clases 10 y 11 · Lenguaje del dominio y LEL",
+    "microcaso": false,
+    "tema": "Clase 11, guía 1, 6 y 7",
+    "texto": "La cátedra pide representar qué documentos pueden acreditar domicilio, qué entidad los emite y qué tipos caducan. ¿Qué artefacto responde a las consultas de relación?",
+    "opciones": {
+      "A": "Diccionario general con las acepciones de domicilio.",
+      "B": "Ontología del dominio con tipos, relaciones de emisión y propiedades de vigencia.",
+      "C": "Glosario que solo enumere definiciones, ordenadas por nombre.",
+      "D": "Lista de pantallas donde se cargan los documentos."
+    }
+  },
+  {
+    "id": "MC20",
+    "origen": "banco",
+    "caso": "Clases 10 y 11 · Lenguaje del dominio y LEL",
+    "microcaso": false,
+    "tema": "Clase 11, guía 3, 6 y 9",
+    "texto": "En el LEL, «Estado observado» corresponde a expediente con documentación incompleta. Mientras permanece así, Mesa de Entrada solicita subsanación. ¿Qué par expresa noción e impacto?",
+    "opciones": {
+      "A": "Noción: solicitar subsanación. Impacto: expediente con documentación incompleta.",
+      "B": "Noción: estado guardado en un booleano. Impacto: se muestra en amarillo.",
+      "C": "Noción: expediente cerrado y sin deuda. Impacto: Mesa de Entrada emite constancia.",
+      "D": "Noción: situación de un expediente con documentación incompleta. Impacto: Mesa de Entrada solicita subsanación."
+    }
+  },
+  {
+    "id": "MC21",
+    "origen": "banco",
+    "caso": "Clases 12 a 14 · Validación, comportamiento y gestión",
+    "microcaso": false,
+    "tema": "Clase 12, guía 5 y 7 a 10",
+    "texto": "El modelo de acreditación exige impresora láser para todo ingreso. Los operadores muestran ingresos ordinarios con credencial digital y casos de contingencia con ticket. ¿Qué intervención valida mejor el alcance de esa obligación?",
+    "opciones": {
+      "A": "Probar una impresora láser con todos los formatos.",
+      "B": "Recorrer ambos casos con operadores usando un prototipo y revisar si el soporte físico corresponde solo a contingencias.",
+      "C": "Verificar que el texto diga «láser» en todos los documentos.",
+      "D": "Aumentar el número de impresoras para cubrir ambos circuitos."
+    }
+  },
+  {
+    "id": "MC22",
+    "origen": "banco",
+    "caso": "Clases 12 a 14 · Validación, comportamiento y gestión",
+    "microcaso": false,
+    "tema": "Clase 13, guía 4 a 10",
+    "texto": "Para completar un retiro, hay dos medios válidos para acreditar identidad. Si ninguno acredita, el sistema termina sin entregar. ¿Cómo se modela?",
+    "opciones": {
+      "A": "Ambos medios son excepciones porque usan recursos distintos.",
+      "B": "El rechazo es un camino alternativo exitoso porque termina el caso de uso.",
+      "C": "Un único escenario acumula todos los condicionales y toma todos los caminos.",
+      "D": "Los dos medios válidos ofrecen caminos exitosos; el rechazo es excepcional. Se pueden narrar como escenarios concretos."
+    }
+  },
+  {
+    "id": "MC23",
+    "origen": "banco",
+    "caso": "Clases 12 a 14 · Validación, comportamiento y gestión",
+    "microcaso": false,
+    "tema": "Clase 14, guía 1 a 6 y 10",
+    "texto": "La línea base fija que dos revisores deben autorizar una devolución. Un pedido de cambio a un revisor fue rechazado por auditoría, y reaparece en el sprint siguiente. ¿Qué evidencia utilizar primero?",
+    "opciones": {
+      "A": "La última historia del sprint, porque es el documento más reciente.",
+      "B": "La nueva estimación técnica para sobreescribir la decisión anterior.",
+      "C": "La línea base y el registro del rechazo con su fundamento, para evaluar si cambió el contexto antes de decidir.",
+      "D": "La prueba automatizada para determinar quién tiene autoridad de cambio."
+    }
+  },
+  {
+    "id": "MC24",
+    "origen": "banco",
+    "caso": "Clases 12 a 14 · Validación, comportamiento y gestión",
+    "microcaso": false,
+    "tema": "Clase 14, guía 6 a 9",
+    "texto": "Un sistema de depósito necesita cancelar órdenes sin borrar su historial. Quedan 5 puntos. Cancelación cuesta 3, historial auditable obligatorio cuesta 2, y exportar el historial a PDF cuesta 2. ¿Qué selección entrega la capacidad acordada y respeta la dependencia?",
+    "opciones": {
+      "A": "Cancelación e historial auditable.",
+      "B": "Cancelación y exportación PDF.",
+      "C": "Historial auditable y exportación PDF.",
+      "D": "Solo cancelación y reservar 2 puntos para la siguiente revisión."
     }
   }
 ]

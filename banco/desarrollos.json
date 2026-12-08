@@ -1,0 +1,68 @@
+[
+  {
+    "id": "B01",
+    "origen": "final2026",
+    "titulo": "B01 · Alcance, actores y elicitación",
+    "consigna": "Citá el problema y una fuente de tu TP. Identificá un actor con poder de decisión y otro que soporte el impacto de una regla discutida. Señalá una tarea que quede de cada lado de la frontera. Formulá una hipótesis sobre el problema y proponé dos técnicas complementarias de elicitación, indicando con quién o con qué fuentes las aplicarías y qué hallazgo te haría modificar el alcance."
+  },
+  {
+    "id": "B02",
+    "origen": "final2026",
+    "titulo": "B02 · Lenguaje, requisitos y calidad",
+    "consigna": "Elegí un término de tu dominio cuya interpretación cambie una decisión. Citá un ejemplo de uso y escribí una entrada LEL con noción e impacto usando otros términos de tu léxico cuando corresponda. Derivá un RF y un RNF ligados al problema. Indicá un supuesto sobre el entorno que haga viable uno de ellos y cómo lo comprobarías. Escribí para el RF un criterio con condición y resultado observables y, para el RNF, una medida, un umbral justificado y las condiciones de medición."
+  },
+  {
+    "id": "B03",
+    "origen": "final2026",
+    "titulo": "B03 · Historia, escenario y caso de uso",
+    "consigna": "Tomá un RF del TP y citá la evidencia que lo justifica. Escribí una historia con rol, capacidad y valor, y un escenario concreto con contexto, actores, recursos y episodios. Derivá un caso de uso del mismo objetivo con flujo principal y una excepción plausible. Especificá la condición que dispara la excepción, el estado final y una prueba de aceptación que distinguiría ambas salidas."
+  },
+  {
+    "id": "B04",
+    "origen": "final2026",
+    "titulo": "B04 · Trazabilidad, verificación y validación",
+    "consigna": "Elegí un requisito de tu TP y reconstruí su cadena fuente → necesidad → requisito → modelo → criterio → prueba. Marcá qué vínculos existen en la entrega y cuáles reconstruiste. Escribí un resultado posible que pase la verificación y que, aun así, lleve al usuario a rechazar la solución. Describí quién participaría en la validación, qué evidencia observarías y qué elemento revisarías si aparece el rechazo."
+  },
+  {
+    "id": "B05",
+    "origen": "final2026",
+    "titulo": "B05 · Gestión del cambio, priorización y defensa",
+    "consigna": "El responsable solicita incorporar una nueva excepción al flujo principal después de aprobar la línea base. Solo queda capacidad para esa excepción o para un requisito ya planificado. Definí la excepción en términos de tu TP, citá dos artefactos que afectaría y una dependencia concreta. Decidí qué incluir, qué posponer y quién debe aprobarlo. Explicá cómo registrarías y comunicarías la decisión y defendela con un dato del TP y una condición que podría cambiar tu prioridad."
+  },
+  {
+    "id": "D01",
+    "origen": "banco",
+    "titulo": "D01 · Actores y elicitación (clases 1, 2, 4 y 6)",
+    "consigna": "En un centro cultural, el director solicita un formulario web porque «se pierde el 30 % de las reservas». El registro cuenta duplicados y no identifica abandonos en papel. Definí una hipótesis, dos técnicas, un límite inicial y una señal que obligue a revisarlo. Para usarlo en el final, sustituí el centro cultural por el caso del TP y pedí dos referencias internas."
+  },
+  {
+    "id": "D02",
+    "origen": "banco",
+    "titulo": "D02 · WRSPM y RNF (clases 5, 8 y 9)",
+    "consigna": "El TP usa datos de una fuente externa. Identificá W, R, S, P y M, indicá un supuesto que pueda fallar y redactá un RNF con medida, umbral y condiciones. Si el TP carece de fuente externa, usá un hecho del dominio que un actor deba confirmar."
+  },
+  {
+    "id": "D03",
+    "origen": "banco",
+    "titulo": "D03 · SRS y lenguaje (clases 9 a 11)",
+    "consigna": "Tomá una expresión ambigua de tu TP. Mostrá dos interpretaciones, redactá una entrada LEL y un requisito observable. Ubicá el término y el requisito en la SRS trabajada."
+  },
+  {
+    "id": "D04",
+    "origen": "banco",
+    "titulo": "D04 · Validación y escenarios (clases 3, 12 y 13)",
+    "consigna": "Elegí una historia del TP. Proponé un escenario exitoso y otro excepcional, y describí una prueba verificable y una sesión de validación que puedan producir conclusiones distintas."
+  },
+  {
+    "id": "D05",
+    "origen": "banco",
+    "titulo": "D05 · Trazabilidad y cambio (clases 4, 9 y 14)",
+    "consigna": "Con una versión del TP, seguí un criterio hasta su fuente y hasta la evidencia de prueba. Simulá que la autoridad cambia el umbral y enumerá dependencias, decisión y registro actualizado."
+  },
+  {
+    "id": "D06",
+    "origen": "banco",
+    "titulo": "D06 · Priorización y defensa (clases 13 y 14, TP)",
+    "consigna": "Presentá dos elementos concretos del backlog del TP que compiten por capacidad. Uno depende de un requisito obligatorio. Estimá esfuerzo, definí un criterio común de comparación y justificá la elección ante un stakeholder que defiende el ítem pospuesto."
+  }
+]

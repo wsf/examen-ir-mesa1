@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrección docente — Final de Ingeniería de Requerimientos 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root { --ink:#16202b; --muted:#5b6a79; --line:#d6dee7; --brand:#12496b; --brand2:#1d6fa5;
+          --ok:#14683c; --okbg:#e8f5ed; --bad:#992020; --badbg:#fdecec; --warn:#7d5400; --warnbg:#fff6e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f6f9; color:var(--ink); font:15px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 16px; }
+  header { background:linear-gradient(135deg,#7d1f1f,#b03a3a); color:#fff; padding:18px 0; }
+  header h1 { margin:0 0 4px; font-size:19px; }
+  header p { margin:0; font-size:13px; opacity:.94; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:16px 0; box-shadow:0 1px 2px rgba(16,32,48,.06); }
+  .card h2 { margin:0 0 10px; font-size:16px; color:var(--brand); }
+  .card h3 { margin:14px 0 6px; font-size:14px; }
+  .hint { color:var(--muted); font-size:13px; }
+  textarea { width:100%; min-height:110px; padding:10px; border:1px solid var(--line); border-radius:8px; font:13px/1.5 ui-monospace,Menlo,Consolas,monospace; }
+  input[type=file] { font-size:13px; }
+  button { appearance:none; border:1px solid var(--brand); background:var(--brand); color:#fff; padding:9px 16px;
+           border-radius:8px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  button:hover { background:var(--brand2); border-color:var(--brand2); }
+  button.ghost { background:#fff; color:var(--brand); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px; }
+  th,td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1f6fa; color:var(--brand); font-size:12px; }
+  td.c { text-align:center; }
+  .ok { color:var(--ok); font-weight:700; }
+  .bad { color:var(--bad); font-weight:700; }
+  .aviso { background:var(--warnbg); border:1px solid #e8c98a; color:var(--warn); border-radius:8px; padding:10px 12px; font-size:13.5px; margin:10px 0; }
+  .aviso.rojo { background:var(--badbg); border-color:#eec0c0; color:var(--bad); }
+  .nota { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  .nota .big { font-size:28px; font-weight:700; color:var(--brand); line-height:1; }
+  .nota .lbl { font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+  select { padding:4px 6px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:13px; }
+  .bloque { border:1px solid var(--line); border-radius:9px; padding:12px; margin:10px 0; background:#fbfcfe; }
+  .bloque .texto { white-space:pre-wrap; background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; font-size:13.5px; margin:6px 0; }
+  .crit { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; padding:5px 0; border-top:1px dashed var(--line); font-size:13.5px; }
+  details summary { cursor:pointer; font-size:13px; color:var(--brand2); }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:2px 6px; }
+  .acciones { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Corrección docente — <span id="titulo"></span></h1>
+    <p>Material privado de cátedra. Contiene la clave, el baremo y la rúbrica: no publicar ni subir a repositorios.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="card">
+    <h2>1 · Clave y baremo</h2>
+    <p class="hint" id="baremo"></p>
+    <p>Cadena de respuestas: <code id="cadena"></code></p>
+    <details><summary>Ver la clave ítem por ítem</summary><div id="tablaClave"></div></details>
+    <details><summary>Ver la rúbrica de la Parte B</summary><div id="tablaRubrica"></div></details>
+  </div>
+
+  <div class="card">
+    <h2>2 · Cargar entregas</h2>
+    <p class="hint">Aceptá el JSON que exporta la app del alumno (botón «Descargar JSON de entrega»). Podés cargar varios de una vez.</p>
+    <div class="acciones">
+      <input type="file" id="archivos" accept=".json,application/json" multiple>
+      <button class="ghost" id="btnPegar">Corregir lo pegado abajo</button>
+      <button class="ghost" id="btnLimpiar">Vaciar listado</button>
+      <button class="ghost" id="btnCsv">Exportar CSV</button>
+      <button class="ghost" id="btnMd">Informe .md</button>
+    </div>
+    <textarea id="pegado" placeholder="…o pegá acá el JSON de una entrega"></textarea>
+    <div id="mensajes"></div>
+  </div>
+
+  <div class="card" id="cardEntrega" hidden>
+    <h2>3 · Corrección de la entrega seleccionada</h2>
+    <div id="panelEntrega"></div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Entregas corregidas</h2>
+    <div id="listado"></div>
+  </div>
+</main>
+
+<script>
+/* Datos privados inyectados por build.js: clave, baremo, rúbrica y modelos */
+var DOCENTE = /*__DOCENTE_JSON__*/null;
+</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var LS = "ir-final2026:correcciones";
+  var P = DOCENTE.examen.puntaje || { parteA_total:4, parteA_por_acierto:0.2, parteB_total:6, parteB_por_consigna:1.2 };
+  var APROB = DOCENTE.examen.config.puntaje_aprobacion || 6;
+  var CRIT = DOCENTE.rubricaB || {};
+  var entregas = [];
+  var seleccion = -1;
+
+  try { entregas = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (e) { entregas = []; }
+  var guardar = function () { try { localStorage.setItem(LS, JSON.stringify(entregas)); } catch (e) {} };
+
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]; }); };
+  var n2 = function (x) { return (Math.round(x * 100) / 100).toFixed(2); };
+
+  function iniciar() {
+    $("#titulo").textContent = DOCENTE.examen.titulo;
+    $("#baremo").textContent = DOCENTE.baremo;
+    $("#cadena").textContent = DOCENTE.cadenaClave;
+    $("#tablaClave").innerHTML = "<table><thead><tr><th>#</th><th>Ítem</th><th class='c'>Resp</th><th>Tema</th><th>Justificación</th></tr></thead><tbody>" +
+      DOCENTE.preguntas.map(function (q) {
+        var k = DOCENTE.clave[q.id] || {};
+        return "<tr><td>" + q.n + "</td><td>" + q.id + "</td><td class='c'><b>" + esc(k.letra) + "</b></td><td>" +
+          esc(k.tema || q.tema) + "</td><td>" + esc(k.justificacion || "") + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    $("#tablaRubrica").innerHTML = "<table><thead><tr><th>Consigna</th><th>Criterio 1</th><th>Criterio 2</th><th>Criterio 3</th></tr></thead><tbody>" +
+      Object.keys(CRIT).map(function (k) {
+        return "<tr><td>" + k + "</td><td>" + esc(CRIT[k][0]) + "</td><td>" + esc(CRIT[k][1]) + "</td><td>" + esc(CRIT[k][2]) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+
+    $("#archivos").addEventListener("change", function (ev) {
+      Array.prototype.forEach.call(ev.target.files, function (f) {
+        var r = new FileReader();
+        r.onload = function () { ingerir(r.result, f.name); };
+        r.readAsText(f);
+      });
+      ev.target.value = "";
+    });
+    $("#btnPegar").addEventListener("click", function () {
+      if (!$("#pegado").value.trim()) { mensaje("Pegá primero el JSON de la entrega.", true); return; }
+      ingerir($("#pegado").value, "pegado");
+      $("#pegado").value = "";
+    });
+    $("#btnLimpiar").addEventListener("click", function () {
+      if (!confirm("¿Vaciar el listado de correcciones de este navegador?")) return;
+      entregas = []; seleccion = -1; guardar(); pintarListado(); $("#cardEntrega").hidden = true;
+    });
+    $("#btnCsv").addEventListener("click", exportarCsv);
+    $("#btnMd").addEventListener("click", exportarMd);
+    pintarListado();
+  }
+
+  function mensaje(t, malo) {
+    $("#mensajes").innerHTML = '<div class="aviso' + (malo ? " rojo" : "") + '">' + esc(t) + "</div>";
+  }
+
+  function ingerir(texto, origen) {
+    var d;
+    try { d = JSON.parse(texto); } catch (e) { mensaje("No pude leer el JSON (" + origen + "): " + e.message, true); return; }
+    if (!d || !d.respuestas) { mensaje("El archivo " + origen + " no tiene el formato de entrega esperado.", true); return; }
+    var ya = entregas.some(function (e) { return e.payload.comprobante && d.comprobante && e.payload.comprobante.id === d.comprobante.id; });
+    if (ya) { mensaje("El intento " + d.comprobante.id + " ya estaba cargado: no lo dupliqué.", true); return; }
+    entregas.push({ payload: d, rubrica: {}, origen: origen });
+    seleccion = entregas.length - 1;
+    guardar(); pintarListado(); pintarEntrega();
+    mensaje("Cargada la entrega de " + ((d.alumno && d.alumno.nombre) || "(sin nombre)") + " (intento " + (d.comprobante && d.comprobante.id) + ").");
+  }
+
+  function corregirA(e) {
+    var resp = e.payload.respuestas || {};
+    return DOCENTE.preguntas.map(function (q) {
+      var alumno = (resp[q.id] || "").toUpperCase();
+      var correcta = (DOCENTE.clave[q.id] || {}).letra;
+      return { id: q.id, n: q.n, tema: q.tema, alumno: alumno, correcta: correcta, ok: alumno === correcta };
+    });
+  }
+  function puntajeA(detalle) {
+    return detalle.filter(function (d) { return d.ok; }).length * P.parteA_por_acierto;
+  }
+  function puntajeB(e) {
+    var r = e.rubrica || {};
+    var total = 0;
+    DOCENTE.desarrollos.forEach(function (d) {
+      var c = r[d.id] || [0, 0, 0];
+      total += (Number(c[0]) + Number(c[1]) + Number(c[2]));
+    });
+    return total;
+  }
+
+  function pintarEntrega() {
+    var e = entregas[seleccion];
+    if (!e) { $("#cardEntrega").hidden = true; return; }
+    $("#cardEntrega").hidden = false;
+    var detalle = corregirA(e);
+    var A = puntajeA(detalle), B = puntajeB(e), total = A + B;
+    var p = e.payload;
+
+    var html = '<div class="nota">' +
+      '<div><div class="big">' + n2(A) + " / " + P.parteA_total + '</div><div class="lbl">Parte A</div></div>' +
+      '<div><div class="big">' + n2(B) + " / " + P.parteB_total + '</div><div class="lbl">Parte B</div></div>' +
+      '<div><div class="big">' + n2(total) + ' / 10</div><div class="lbl">Total</div></div>' +
+      '<div><div class="big ' + (total >= APROB ? "ok" : "bad") + '">' + (total >= APROB ? "✓ Aprobado" : "✗ No aprobado") +
+      '</div><div class="lbl">Corte ' + APROB + '</div></div></div>';
+
+    html += "<p><b>" + esc((p.alumno && p.alumno.nombre) || "(sin nombre)") + "</b> · legajo " + esc((p.alumno && p.alumno.legajo) || "—") +
+      " · " + esc((p.alumno && p.alumno.comision) || "—") + " · intento <code>" + esc((p.comprobante && p.comprobante.id) || "") +
+      "</code> · huella <code>" + esc((p.comprobante && p.comprobante.hash) || "") + "</code> · entregado " +
+      esc(p.entregado ? new Date(p.entregado).toLocaleString("es-AR") : "—") +
+      " · respondidas " + (p.comprobante ? p.comprobante.respondidas + "/" + p.comprobante.total : "—") + "</p>";
+    if (p.blancos && p.blancos.length) html += '<div class="aviso">En blanco: ' + esc(p.blancos.join(", ")) + "</div>";
+    if (p.marcadas && p.marcadas.length) html += '<div class="aviso">El alumno marcó para revisar: ' + esc(p.marcadas.join(", ")) + "</div>";
+
+    html += "<h3>Parte A · " + n2(A) + " puntos</h3><table><thead><tr><th>#</th><th>Ítem</th><th>Tema</th><th class='c'>Alumno</th><th class='c'>Clave</th><th class='c'>Resultado</th></tr></thead><tbody>" +
+      detalle.map(function (d) {
+        return "<tr><td>" + d.n + "</td><td>" + d.id + "</td><td>" + esc(d.tema || "") + "</td><td class='c'>" +
+          (d.alumno || "—") + "</td><td class='c'>" + d.correcta + "</td><td class='c " + (d.ok ? "ok" : "bad") + "'>" +
+          (d.ok ? "✓ acierto" : "✗ error") + "</td></tr>";
+      }).join("") + "</tbody></table>";
+
+    html += "<h3>Parte B · " + n2(B) + " puntos (rúbrica: 0,40 completo · 0,20 parcial · 0 incompleto por criterio)</h3>";
+    DOCENTE.desarrollos.forEach(function (d) {
+      var texto = (e.payload.desarrollos && e.payload.desarrollos[d.id]) || "";
+      var r = e.rubrica[d.id] || [0, 0, 0];
+      var crits = CRIT[d.id] || ["Criterio 1", "Criterio 2", "Criterio 3"];
+      html += '<div class="bloque"><b>' + esc(d.titulo) + '</b><div class="hint">' + esc(d.consigna) + "</div>" +
+        '<div class="texto">' + (texto ? esc(texto) : "<i>en blanco</i>") + "</div>";
+      crits.forEach(function (c, i) {
+        html += '<div class="crit"><span>' + esc(c) + '</span><select data-id="' + d.id + '" data-c="' + i + '">' +
+          [["0", "0 — falta o incorrecto"], ["0.2", "0,20 — parcial"], ["0.4", "0,40 — completo"]].map(function (o) {
+            return '<option value="' + o[0] + '"' + (String(r[i]) === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+          }).join("") + "</select></div>";
+      });
+      var mod = DOCENTE.modelos && DOCENTE.modelos[d.id];
+      if (mod) html += "<details><summary>Ver respuesta modelo (banco docente)</summary><div class='texto'>" + esc(mod) + "</div></details>";
+      html += "</div>";
+    });
+    $("#panelEntrega").innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll("#panelEntrega select"), function (s) {
+      s.addEventListener("change", function () {
+        var id = s.dataset.id, i = Number(s.dataset.c);
+        var arr = e.rubrica[id] || [0, 0, 0];
+        arr[i] = Number(s.value);
+        e.rubrica[id] = arr;
+        guardar(); pintarEntrega(); pintarListado();
+      });
+    });
+  }
+
+  function pintarListado() {
+    if (!entregas.length) { $("#listado").innerHTML = '<p class="hint">Todavía no hay entregas cargadas.</p>'; return; }
+    $("#listado").innerHTML = "<table><thead><tr><th>#</th><th>Alumno</th><th>Legajo</th><th>Intento</th><th class='c'>A</th><th class='c'>B</th>" +
+      "<th class='c'>Total</th><th class='c'>Estado</th><th class='c'>Ver</th></tr></thead><tbody>" +
+      entregas.map(function (e, i) {
+        var det = corregirA(e), A = puntajeA(det), B = puntajeB(e), t = A + B;
+        return "<tr><td>" + (i + 1) + "</td><td>" + esc((e.payload.alumno && e.payload.alumno.nombre) || "(sin nombre)") + "</td><td>" +
+          esc((e.payload.alumno && e.payload.alumno.legajo) || "—") + "</td><td>" + esc((e.payload.comprobante && e.payload.comprobante.id) || "") +
+          "</td><td class='c'>" + n2(A) + "</td><td class='c'>" + n2(B) + "</td><td class='c'><b>" + n2(t) + "</b></td><td class='c " +
+          (t >= APROB ? "ok" : "bad") + "'>" + (t >= APROB ? "✓ aprobado" : "✗ no aprobado") +
+          "</td><td class='c'><button class='ghost' data-i='" + i + "' style='padding:3px 9px;font-size:12.5px'>abrir</button></td></tr>";
+      }).join("") + "</tbody></table>";
+    Array.prototype.forEach.call(document.querySelectorAll("#listado button"), function (b) {
+      b.addEventListener("click", function () { seleccion = Number(b.dataset.i); pintarEntrega(); $("#cardEntrega").scrollIntoView({ behavior: "smooth" }); });
+    });
+  }
+
+  function exportarCsv() {
+    var head = ["#", "Alumno", "Legajo", "Comision", "Intento", "Huella", "Entregado", "ParteA", "ParteB", "Total", "Estado"]
+      .concat(DOCENTE.preguntas.map(function (q) { return q.id; }))
+      .concat(DOCENTE.desarrollos.map(function (d) { return d.id + "_puntaje"; }));
+    var filas = [head.join(";")];
+    entregas.forEach(function (e, i) {
+      var det = corregirA(e), A = puntajeA(det), B = puntajeB(e), t = A + B;
+      var fila = [i + 1, (e.payload.alumno && e.payload.alumno.nombre) || "", (e.payload.alumno && e.payload.alumno.legajo) || "",
+        (e.payload.alumno && e.payload.alumno.comision) || "", (e.payload.comprobante && e.payload.comprobante.id) || "",
+        (e.payload.comprobante && e.payload.comprobante.hash) || "", e.payload.entregado || "",
+        n2(A), n2(B), n2(t), t >= APROB ? "aprobado" : "no aprobado"]
+        .concat(det.map(function (d) { return d.alumno + (d.ok ? "" : "(" + d.correcta + ")"); }))
+        .concat(DOCENTE.desarrollos.map(function (d) {
+          var r = e.rubrica[d.id] || [0, 0, 0];
+          return n2(Number(r[0]) + Number(r[1]) + Number(r[2]));
+        }));
+      filas.push(fila.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(";"));
+    });
+    bajar("correccion-final2026.csv", "\uFEFF" + filas.join("\n"), "text/csv;charset=utf-8");
+  }
+
+  function exportarMd() {
+    var md = "# Corrección — " + DOCENTE.examen.titulo + "\n\n";
+    md += "Baremo: " + DOCENTE.baremo + "\n\nClave: `" + DOCENTE.cadenaClave + "`\n\n";
+    md += "| # | Alumno | Legajo | Intento | Parte A | Parte B | Total | Estado |\n|---|---|---|---|---|---|---|---|\n";
+    entregas.forEach(function (e, i) {
+      var det = corregirA(e), A = puntajeA(det), B = puntajeB(e), t = A + B;
+      md += "| " + (i + 1) + " | " + ((e.payload.alumno && e.payload.alumno.nombre) || "(s/n)") + " | " +
+        ((e.payload.alumno && e.payload.alumno.legajo) || "—") + " | " + ((e.payload.comprobante && e.payload.comprobante.id) || "") +
+        " | " + n2(A) + " | " + n2(B) + " | **" + n2(t) + "** | " + (t >= APROB ? "aprobado" : "no aprobado") + " |\n";
+    });
+    md += "\n## Detalle\n";
+    entregas.forEach(function (e, i) {
+      var det = corregirA(e);
+      md += "\n### " + (i + 1) + ". " + ((e.payload.alumno && e.payload.alumno.nombre) || "(sin nombre)") + "\n\n";
+      md += "| # | Ítem | Alumno | Clave | Resultado |\n|---|---|---|---|---|\n";
+      det.forEach(function (d) { md += "| " + d.n + " | " + d.id + " | " + (d.alumno || "—") + " | " + d.correcta + " | " + (d.ok ? "✓" : "✗") + " |\n"; });
+      DOCENTE.desarrollos.forEach(function (d) {
+        var texto = (e.payload.desarrollos && e.payload.desarrollos[d.id]) || "";
+        var r = e.rubrica[d.id] || [0, 0, 0];
+        md += "\n**" + d.id + " — " + d.titulo + "** (puntaje " + n2(Number(r[0]) + Number(r[1]) + Number(r[2])) + "/1,20)\n\n> " +
+          (texto ? texto.replace(/\n/g, "\n> ") : "_en blanco_") + "\n";
+      });
+    });
+    bajar("informe-correccion-final2026.md", md, "text/markdown;charset=utf-8");
+  }
+
+  function bajar(nombre, contenido, tipo) {
+    var b = new Blob([contenido], { type: tipo });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = nombre;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+
+  document.addEventListener("DOMContentLoaded", iniciar);
+})();
+</script>
+</body>
+</html>

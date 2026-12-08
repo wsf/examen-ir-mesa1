@@ -1,84 +1,102 @@
-# Ingeniería de Requerimientos — Examen Final · Mesa 1
+# Ingeniería de Requerimientos — Exámenes interactivos
 
-Página web interactiva para **resolver y corregir** el examen final de Ingeniería de Requerimientos (Facultad de Tecnología Informática — Ing. en Sistemas Informáticos).
+Aplicaciones web (HTML + CSS + JavaScript) para **tomar y corregir** exámenes de Ingeniería de
+Requerimientos — Facultad de Tecnología Informática, Ing. en Sistemas Informáticos,
+Prof. Alejandro Sartorio.
 
-- **Asignatura:** Ingeniería de Requerimientos · Curso T1-23-21
-- **Profesor:** Alejandro Sartorio
-- **Contenido:** 20 preguntas de opción múltiple + coloquio individual con caso (3 consignas)
+| Página | Qué es |
+|---|---|
+| `/final-2026/` | **Final de Ingeniería de Requerimientos 2026** (vigente): 20 preguntas de opción múltiple sobre 5 casos + 5 consignas de desarrollo sobre el TP integrador |
+| `/recuperatorio-mesa1/` | Recuperatorio de IR (instancia anterior): 20 preguntas + coloquio con caso |
 
-## Cómo se usa
+## Cómo se usa la app del final
 
-### Alumno/a — pestaña «Resolver el examen»
-1. Completa apellido y nombre, legajo y fecha.
-2. Responde las 20 preguntas (una sola opción cada una). Las respuestas **se guardan solas** en el navegador: podés recargar sin perder nada.
-3. Desarrolla las 3 consignas del coloquio (caso de la clínica).
-4. Pulsa **Generar entrega**: se produce un **código** (y un archivo `.json` descargable) que debe enviarse al profesor.
+**Alumno/a** — completa sus datos, responde una pregunta por vez (con el caso de su bloque
+siempre a la vista), puede retroceder, marcar ítems para revisar, ver un resumen con los ítems
+en blanco y confirmar. Al confirmar obtiene un **comprobante** (intento + huella) y descarga el
+**JSON de entrega**, que envía por el medio institucional. Las respuestas se guardan solas en el
+navegador: se puede cerrar y retomar.
 
-### Profesor — pestaña «Corrección»
-1. Carga la **clave** una sola vez: pegá la cadena de 20 letras (A-D) o usá los selectores. Queda guardada en el navegador (localStorage).
-2. Pega el **código de entrega** del alumno → corrige al instante: correctas, nota (escala 0-10) y detalle pregunta por pregunta.
-3. Las entregas se acumulan en una tabla; se pueden exportar a **CSV** (planilla) o a un **informe Markdown** con el detalle y las respuestas del coloquio.
-4. El coloquio se evalúa con **rúbrica de 5 criterios** (0 a 3 puntos cada uno).
+**Profesor** — abre `docente/docente.html` (archivo local, **no publicado**) y carga los JSON de
+las entregas: corrige la Parte A por ID original, evalúa la Parte B con la rúbrica y exporta
+CSV e informe Markdown. También puede tomar el examen por **Telegram** (bot del agente
+`examenes`, skill `examen-ir-mesa1`).
 
-## Privacidad de la clave
+## Privacidad — regla dura
 
-La clave de respuestas **no está publicada en esta página**. La carga el profesor en su navegador y se guarda localmente (`localStorage`). Esto permite que el repositorio sea público sin filtrar las respuestas.
+Todo el material docente (clave, justificaciones, baremo, rúbrica y respuestas modelo) queda
+**fuera** de lo que recibe el navegador del alumno:
+
+- `banco/clave.json`, `banco/clave-desarrollos.json` y `docente/` están en `.gitignore`.
+- `build.js` **aborta** si detecta la cadena de la clave o cualquier campo docente
+  (`"correcta":`, `"baremo":`, `"rubricaB":`, `"modelos":`) dentro de `final-2026/exam-data.js`.
+- El JSON que exporta el alumno solo contiene sus respuestas por ID original, sus textos y el
+  comprobante: nunca la clave ni la devolución.
 
 ## Estructura
 
 ```
-banco/preguntas.json   TODAS las preguntas, sin respuestas  [público]
-banco/clave.json       respuesta correcta por pregunta      [PRIVADO — gitignore]
-examenes/mesa1.json    qué preguntas forman el examen + meta + coloquio
-build.js               genera exam-data.js (web) y las referencias del bot
-exam-data.js           GENERADO — lo consume index.html/app.js
-index.html             Interfaz (3 pestañas: alumno, corrección, RA)
-styles.css             Estilos (con soporte de impresión / PDF)
-app.js                 Lógica: estado, autoguardado, entregas, corrección, exportaciones
-build_standalone.py    Genera la versión de archivo único (offline)
-codificar_entrega.py   Código de entrega IR1- ↔ JSON (para la CLI / el bot)
+banco/preguntas.json          TODAS las preguntas, sin respuestas            [público]
+banco/desarrollos.json        consignas de desarrollo                        [público]
+banco/clave.json              respuesta correcta + justificación              [PRIVADO]
+banco/clave-desarrollos.json  respuestas modelo + baremo + rúbrica            [PRIVADO]
+examenes/final2026.json       composición del examen (casos, ids, config)     [público]
+build.js                      compila la app del alumno + la app docente + la skill del bot
+final-2026/                   app del alumno (index.html, app.js, styles.css, exam-data.js GENERADO)
+herramientas/parsear_fuentes.py    parsea los .md docentes -> banco/*.json
+herramientas/plantilla-docente.html plantilla de la app docente (recibe la clave en el build)
+herramientas/build-recuperatorio.js build del examen anterior
+docente/docente.html          app de corrección del profesor                [PRIVADO, generado]
+recuperatorio-mesa1/          examen anterior (se conserva como referencia)
+codificar_entrega.py          código IR1- <-> JSON (CLI / bot)
 ```
 
-## Reajustar el examen (batería de preguntas)
+## Reajustar los exámenes (batería de preguntas)
 
-Una sola fuente alimenta **la página web y el bot de Telegram**:
+Una sola fuente alimenta **la app del alumno, la app docente y el bot de Telegram**:
 
-1. **Agregar o editar preguntas** → `banco/preguntas.json`
-   ```json
-   { "id": "IR-021", "tema": "Trazabilidad",
-     "texto": "¿…?",
-     "opciones": { "A": "…", "B": "…", "C": "…", "D": "…" } }
-   ```
-   La respuesta correcta **no** va acá (el repo es público): va en `banco/clave.json`
-   (`{"IR-021": "C"}`), que está en `.gitignore`.
-2. **Armar el examen** → `examenes/mesa1.json`: la lista `preguntas` define el orden y la
-   selección de ids. Para otro examen, copiá el archivo como `examenes/mesa2.json`.
-3. **Compilar y publicar**:
+1. **Preguntas nuevas** → `banco/preguntas.json` (id, tema, texto, opciones A-D). La respuesta
+   correcta va en `banco/clave.json` (`{"IR-021": {"letra": "C", "tema": "…", "justificacion": "…"}}`),
+   nunca en el archivo público.
+2. **Desarrollos** → `banco/desarrollos.json`; su respuesta modelo, en `banco/clave-desarrollos.json`.
+3. **Armar el examen** → `examenes/final2026.json`: `casos`, la lista `preguntas` (define orden y
+   selección), `desarrollos` y `config` (fecha, duración, puntaje de aprobación, política de IA).
+4. **Compilar y publicar**:
    ```bash
-   node build.js --examen mesa1 --skill ~/.hermes/profiles/examenes/skills/examen-ir-mesa1
-   python3 build_standalone.py
+   node build.js --examen final2026 --skill ~/.hermes/profiles/examenes/skills/examen-ir-mesa1
    git add -A && git commit -m "..." && git push
    ```
-   `build.js` valida ids, opciones A-D, que la clave esté completa y **aborta si detecta la
-   clave dentro de `exam-data.js`**.
 
-## Formato del código de entrega
+Si la cátedra entrega un Markdown nuevo (formato `FINAL_…_PROFE_V2.md` + `BANCO_…_PROFE.md`),
+`python3 herramientas/parsear_fuentes.py` regenera el banco desde esos archivos sin transcribir
+nada a mano.
 
-`IR1-<base64url(JSON)>` con el siguiente contenido:
+## IDs estables y orden de opciones
+
+- Cada ítem y cada opción tiene ID estable: `A01` es la pregunta, `A01-B` es el **texto B
+  original** de esa pregunta. Se guarda y se corrige por ID original.
+- El orden de las opciones se baraja por intento con una semilla derivada de
+  `intento + id de pregunta`: cambia entre intentos y **queda igual al recargar**. La letra que
+  ve el alumno es la posición en pantalla, no el ID original.
+
+## Formato del JSON de entrega
 
 ```json
 {
-  "v": 1,
-  "examen": "IR-FINAL-MESA1",
-  "alumno": { "nombre": "...", "legajo": "...", "fecha": "..." },
-  "respuestas": { "1": "A", "2": "B", "...": "" },
-  "coloquio": { "1": "...", "2": "...", "3": "..." },
-  "faltantes": [],
-  "entregado": "2026-12-08T12:00:00.000Z"
+  "v": 1, "examen": "final2026", "intento": "F26-XXXXXXXX",
+  "alumno": { "nombre": "…", "legajo": "…", "comision": "…" },
+  "iniciado": "…", "entregado": "…",
+  "respuestas": { "A01": "B", "A02": "D" },
+  "desarrollos": { "B01": "…" },
+  "blancos": ["A05"], "marcadas": ["A01"],
+  "orden_opciones": { "A01": ["B", "A", "D", "C"] },
+  "comprobante": { "id": "F26-…", "hash": "hXXXXXXXX", "respondidas": 25, "total": 25, "blancos": 0 }
 }
 ```
 
-El mismo examen puede tomarse también por **Telegram**: el bot del agente `examenes` presenta las preguntas de a una, recibe las respuestas y devuelve la corrección.
+El prototipo no tiene servidor: el comprobante se genera localmente y la entrega oficial es el
+JSON. Reintentar la descarga produce **la misma** entrega (mismo intento y misma huella), así que
+no se duplica.
 
 ---
 Facultad de Tecnología Informática · Rosario · 2026
