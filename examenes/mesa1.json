@@ -1,0 +1,82 @@
+{
+  "id": "mesa1",
+  "titulo": "Examen Final · Mesa 1",
+  "meta": {
+    "institucion": "FACULTAD Tecnología Informática",
+    "carrera": "Ingeniería en Sistemas Informáticos",
+    "asignatura": "Ingeniería de Requerimientos",
+    "examen": "Examen Final · Mesa 1",
+    "curso": "T1-23-21",
+    "profesor": "Alejandro Sartorio",
+    "sede": "Rosario",
+    "localizacion": "Rosario",
+    "turno": "TM",
+    "fecha": "____ / ____ / 2026",
+    "tiempo": "Según cronograma",
+    "modalidad": "Escrito y coloquio individual"
+  },
+  "resultados": [
+    {
+      "id": "RA1",
+      "texto": "Obtiene conocimiento de un dominio para definir los requerimientos del software, utilizando técnicas de obtención, análisis y validación."
+    },
+    {
+      "id": "RA2",
+      "texto": "Elicita requerimientos funcionales y no funcionales para desarrollar un sistema de información, utilizando buenas prácticas establecidas."
+    },
+    {
+      "id": "RA3",
+      "texto": "Especifica las reglas de negocio aplicando el estándar IEEE para garantizar la usabilidad de los sistemas de software, utilizando el Léxico Extendido del Lenguaje (LEL), casos de uso e historias de usuario."
+    }
+  ],
+  "unidades": "Modelos de proceso, elicitación e interesados, especificación y calidad de requerimientos, trazabilidad y gestión de cambios.",
+  "consigna": "Resolvé las 20 preguntas de forma individual. Marcá una sola opción por pregunta. El coloquio con el profesor forma parte del examen.",
+  "preguntas": [
+    "IR-001",
+    "IR-002",
+    "IR-003",
+    "IR-004",
+    "IR-005",
+    "IR-006",
+    "IR-007",
+    "IR-008",
+    "IR-009",
+    "IR-010",
+    "IR-011",
+    "IR-012",
+    "IR-013",
+    "IR-014",
+    "IR-015",
+    "IR-016",
+    "IR-017",
+    "IR-018",
+    "IR-019",
+    "IR-020"
+  ],
+  "coloquio": {
+    "intro": "El profesor seleccionará una respuesta de tu examen escrito. Explicá el concepto con tus palabras, justificá la opción que marcaste y explicá por qué descartarías una de las otras opciones.",
+    "casoTitulo": "Caso para el coloquio",
+    "caso": "Una clínica quiere habilitar la reserva de turnos en línea. Recepción pide conservar el control de algunas agendas. Los pacientes piden que la búsqueda sea rápida. La clínica también debe actualizar su política de privacidad.",
+    "consignas": [
+      {
+        "n": 1,
+        "texto": "Identificá dos interesados, indicá qué información necesitás de cada uno y justificá una técnica para obtenerla."
+      },
+      {
+        "n": 2,
+        "texto": "Formulá un requerimiento funcional y uno no funcional. Explicá cómo comprobarías el no funcional e indicá qué datos del caso asumiste."
+      },
+      {
+        "n": 3,
+        "texto": "Planteá una regla de negocio sobre la disponibilidad de turnos. Si cambia la política de privacidad, explicá cómo usarías la trazabilidad para decidir qué requerimientos, componentes y pruebas revisar."
+      }
+    ],
+    "criterios": [
+      "Precisión conceptual",
+      "Fundamentación de las respuestas",
+      "Pertinencia de la técnica de elicitación",
+      "Verificabilidad de los requerimientos",
+      "Coherencia del análisis de impacto"
+    ]
+  }
+}

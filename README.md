@@ -27,11 +27,40 @@ La clave de respuestas **no está publicada en esta página**. La carga el profe
 ## Estructura
 
 ```
-index.html       Interfaz (3 pestañas: alumno, corrección, RA)
-styles.css       Estilos (con soporte de impresión / PDF)
-exam-data.js     Enunciado completo del examen (sin clave)
-app.js           Lógica: estado, autoguardado, codificación de entregas, corrección, exportaciones
+banco/preguntas.json   TODAS las preguntas, sin respuestas  [público]
+banco/clave.json       respuesta correcta por pregunta      [PRIVADO — gitignore]
+examenes/mesa1.json    qué preguntas forman el examen + meta + coloquio
+build.js               genera exam-data.js (web) y las referencias del bot
+exam-data.js           GENERADO — lo consume index.html/app.js
+index.html             Interfaz (3 pestañas: alumno, corrección, RA)
+styles.css             Estilos (con soporte de impresión / PDF)
+app.js                 Lógica: estado, autoguardado, entregas, corrección, exportaciones
+build_standalone.py    Genera la versión de archivo único (offline)
+codificar_entrega.py   Código de entrega IR1- ↔ JSON (para la CLI / el bot)
 ```
+
+## Reajustar el examen (batería de preguntas)
+
+Una sola fuente alimenta **la página web y el bot de Telegram**:
+
+1. **Agregar o editar preguntas** → `banco/preguntas.json`
+   ```json
+   { "id": "IR-021", "tema": "Trazabilidad",
+     "texto": "¿…?",
+     "opciones": { "A": "…", "B": "…", "C": "…", "D": "…" } }
+   ```
+   La respuesta correcta **no** va acá (el repo es público): va en `banco/clave.json`
+   (`{"IR-021": "C"}`), que está en `.gitignore`.
+2. **Armar el examen** → `examenes/mesa1.json`: la lista `preguntas` define el orden y la
+   selección de ids. Para otro examen, copiá el archivo como `examenes/mesa2.json`.
+3. **Compilar y publicar**:
+   ```bash
+   node build.js --examen mesa1 --skill ~/.hermes/profiles/examenes/skills/examen-ir-mesa1
+   python3 build_standalone.py
+   git add -A && git commit -m "..." && git push
+   ```
+   `build.js` valida ids, opciones A-D, que la clave esté completa y **aborta si detecta la
+   clave dentro de `exam-data.js`**.
 
 ## Formato del código de entrega
 
