@@ -9,7 +9,7 @@ const skillDir = process.argv[2];
 if (!skillDir) { console.error("falta la ruta de la skill"); process.exit(2); }
 const EXAM = require(path.join(__dirname, "exam-data.js"));
 
-const CLAVE = "AABCACBCACACCDACDBCD";
+const CLAVE = "AABCCACBCACCDACBDCBC";
 if (CLAVE.length !== EXAM.preguntas.length) { console.error("clave de largo incorrecto"); process.exit(1); }
 
 const JUST = {
