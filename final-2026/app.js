@@ -64,7 +64,7 @@
   }
   var estado = cargar() || {
     version: 1, examen: EXAM.examenId, intento: nuevoIntento(),
-    alumno: { nombre: "", legajo: "", comision: "" },
+    alumno: { nombre: "", legajo: "", comision: "", condicion: "" },
     iniciado: ahora(), respuestas: {}, desarrollos: {}, ia: {}, marcadas: {},
     guardado: null, entrega: null, indice: 0
   };
@@ -233,15 +233,20 @@
     var blancos = PASOS.filter(function (p) { return !respondida(p); }).map(function (p) { return p.id; });
     var marcadas = PASOS.filter(function (p) { return estado.marcadas[p.id]; }).map(function (p) { return p.id; });
     var box = $("#blancos");
+    var faltaCondicion = !estado.alumno.condicion;
+    var avisoCondicion = faltaCondicion
+      ? ' <b>Falta la condición de cursada</b> (Regular, Globalizador o Promovido): completala en la portada.'
+      : "";
     if (blancos.length) {
       box.hidden = false;
       box.className = "aviso fuerte";
       box.innerHTML = "⚠ Hay <b>" + blancos.length + " ítem(s) en blanco</b>: " + blancos.join(", ") +
-        ". Podés volver a completarlos antes de confirmar.";
+        ". Podés volver a completarlos antes de confirmar." + avisoCondicion;
     } else {
       box.hidden = false; box.className = "aviso calmo";
       box.innerHTML = "✓ Los 25 ítems tienen respuesta. " +
-        (marcadas.length ? "Tenés " + marcadas.length + " marcado(s) para revisar: " + marcadas.join(", ") + "." : "No hay ítems marcados para revisar.");
+        (marcadas.length ? "Tenés " + marcadas.length + " marcado(s) para revisar: " + marcadas.join(", ") + "." : "No hay ítems marcados para revisar.") +
+        avisoCondicion;
     }
     $("#tablaResumen").innerHTML = PASOS.map(function (p, i) {
       var est = !respondida(p) ? "blanco" : (estado.marcadas[p.id] ? "marcada" : "respondida");
@@ -301,6 +306,7 @@
       "<div><dt>Alumno/a</dt><dd>" + esc(p.alumno.nombre || "(sin nombre)") + "</dd></div>" +
       "<div><dt>Legajo</dt><dd>" + esc(p.alumno.legajo || "—") + "</dd></div>" +
       "<div><dt>Comisión / equipo</dt><dd>" + esc(p.alumno.comision || "—") + "</dd></div>" +
+      "<div><dt>Condición de cursada</dt><dd>" + esc(p.alumno.condicion || "—") + "</dd></div>" +
       "<div><dt>Entregado</dt><dd>" + esc(new Date(p.entregado).toLocaleString("es-AR")) + "</dd></div>" +
       "<div><dt>Respondidas</dt><dd>" + p.comprobante.respondidas + " de " + p.comprobante.total +
       (p.comprobante.blancos ? " (en blanco: " + p.comprobante.blancos + ")" : "") + "</dd></div>" +
@@ -370,6 +376,15 @@
     }
   }
 
+  function datosAlumno() {
+    return {
+      nombre: $("#alumnoNombre").value.trim(),
+      legajo: $("#alumnoLegajo").value.trim(),
+      comision: $("#alumnoComision").value.trim(),
+      condicion: $("#alumnoCondicion") ? $("#alumnoCondicion").value : ""
+    };
+  }
+
   /* ---------- inicio ---------- */
   function iniciar() {
     pintarCabecera();
@@ -377,14 +392,10 @@
     $("#alumnoNombre").value = estado.alumno.nombre || "";
     $("#alumnoLegajo").value = estado.alumno.legajo || "";
     $("#alumnoComision").value = estado.alumno.comision || "";
-    ["alumnoNombre", "alumnoLegajo", "alumnoComision"].forEach(function (id) {
-      $("#" + id).addEventListener("change", function () {
-        estado.alumno = {
-          nombre: $("#alumnoNombre").value.trim(), legajo: $("#alumnoLegajo").value.trim(),
-          comision: $("#alumnoComision").value.trim()
-        };
-        persistir();
-      });
+    if ($("#alumnoCondicion")) $("#alumnoCondicion").value = estado.alumno.condicion || "";
+    ["alumnoNombre", "alumnoLegajo", "alumnoComision", "alumnoCondicion"].forEach(function (id) {
+      var el = $("#" + id);
+      if (el) el.addEventListener("change", function () { estado.alumno = datosAlumno(); persistir(); });
     });
     if (respondidas() > 0 || estado.entrega) {
       $("#avisoReanudar").textContent = "Hay un intento en curso (" + respondidas() + " de " + TOTAL +
@@ -394,10 +405,7 @@
     if (estado.entrega) { pintarEntrega(); vista("entrega"); }
 
     $("#btnEmpezar").addEventListener("click", function () {
-      estado.alumno = {
-        nombre: $("#alumnoNombre").value.trim(), legajo: $("#alumnoLegajo").value.trim(),
-        comision: $("#alumnoComision").value.trim()
-      };
+      estado.alumno = datosAlumno();
       persistir(true); vista("examen"); pintarPaso();
     });
     $("#btnAnterior").addEventListener("click", function () { irA(estado.indice - 1); });

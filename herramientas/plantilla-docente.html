@@ -154,8 +154,16 @@ var DOCENTE = /*__DOCENTE_JSON__*/null;
     var d;
     try { d = JSON.parse(texto); } catch (e) { mensaje("No pude leer el JSON (" + origen + "): " + e.message, true); return; }
     if (!d || !d.respuestas) { mensaje("El archivo " + origen + " no tiene el formato de entrega esperado.", true); return; }
-    var ya = entregas.some(function (e) { return e.payload.comprobante && d.comprobante && e.payload.comprobante.id === d.comprobante.id; });
-    if (ya) { mensaje("El intento " + d.comprobante.id + " ya estaba cargado: no lo dupliqué.", true); return; }
+    var ya = -1;
+    entregas.forEach(function (e, i) {
+      if (e.payload.comprobante && d.comprobante && e.payload.comprobante.id === d.comprobante.id) ya = i;
+    });
+    if (ya >= 0) {
+      seleccion = ya;
+      guardar(); pintarListado(); pintarEntrega();
+      mensaje("El intento " + d.comprobante.id + " ya estaba cargado: abro la corrección existente (no lo dupliqué).");
+      return;
+    }
     entregas.push({ payload: d, rubrica: {}, origen: origen });
     seleccion = entregas.length - 1;
     guardar(); pintarListado(); pintarEntrega();
@@ -199,7 +207,8 @@ var DOCENTE = /*__DOCENTE_JSON__*/null;
       '</div><div class="lbl">Corte ' + APROB + '</div></div></div>';
 
     html += "<p><b>" + esc((p.alumno && p.alumno.nombre) || "(sin nombre)") + "</b> · legajo " + esc((p.alumno && p.alumno.legajo) || "—") +
-      " · " + esc((p.alumno && p.alumno.comision) || "—") + " · intento <code>" + esc((p.comprobante && p.comprobante.id) || "") +
+      " · condición <b>" + esc((p.alumno && p.alumno.condicion) || "—") + "</b> · " +
+      esc((p.alumno && p.alumno.comision) || "—") + " · intento <code>" + esc((p.comprobante && p.comprobante.id) || "") +
       "</code> · huella <code>" + esc((p.comprobante && p.comprobante.hash) || "") + "</code> · entregado " +
       esc(p.entregado ? new Date(p.entregado).toLocaleString("es-AR") : "—") +
       " · respondidas " + (p.comprobante ? p.comprobante.respondidas + "/" + p.comprobante.total : "—") + "</p>";
@@ -244,12 +253,13 @@ var DOCENTE = /*__DOCENTE_JSON__*/null;
 
   function pintarListado() {
     if (!entregas.length) { $("#listado").innerHTML = '<p class="hint">Todavía no hay entregas cargadas.</p>'; return; }
-    $("#listado").innerHTML = "<table><thead><tr><th>#</th><th>Alumno</th><th>Legajo</th><th>Intento</th><th class='c'>A</th><th class='c'>B</th>" +
+    $("#listado").innerHTML = "<table><thead><tr><th>#</th><th>Alumno</th><th>Legajo</th><th>Condición</th><th>Intento</th><th class='c'>A</th><th class='c'>B</th>" +
       "<th class='c'>Total</th><th class='c'>Estado</th><th class='c'>Ver</th></tr></thead><tbody>" +
       entregas.map(function (e, i) {
         var det = corregirA(e), A = puntajeA(det), B = puntajeB(e), t = A + B;
         return "<tr><td>" + (i + 1) + "</td><td>" + esc((e.payload.alumno && e.payload.alumno.nombre) || "(sin nombre)") + "</td><td>" +
-          esc((e.payload.alumno && e.payload.alumno.legajo) || "—") + "</td><td>" + esc((e.payload.comprobante && e.payload.comprobante.id) || "") +
+          esc((e.payload.alumno && e.payload.alumno.legajo) || "—") + "</td><td><b>" +
+          esc((e.payload.alumno && e.payload.alumno.condicion) || "—") + "</b></td><td>" + esc((e.payload.comprobante && e.payload.comprobante.id) || "") +
           "</td><td class='c'>" + n2(A) + "</td><td class='c'>" + n2(B) + "</td><td class='c'><b>" + n2(t) + "</b></td><td class='c " +
           (t >= APROB ? "ok" : "bad") + "'>" + (t >= APROB ? "✓ aprobado" : "✗ no aprobado") +
           "</td><td class='c'><button class='ghost' data-i='" + i + "' style='padding:3px 9px;font-size:12.5px'>abrir</button></td></tr>";
@@ -260,14 +270,15 @@ var DOCENTE = /*__DOCENTE_JSON__*/null;
   }
 
   function exportarCsv() {
-    var head = ["#", "Alumno", "Legajo", "Comision", "Intento", "Huella", "Entregado", "ParteA", "ParteB", "Total", "Estado"]
+    var head = ["#", "Alumno", "Legajo", "Condicion", "Comision", "Intento", "Huella", "Entregado", "ParteA", "ParteB", "Total", "Estado"]
       .concat(DOCENTE.preguntas.map(function (q) { return q.id; }))
       .concat(DOCENTE.desarrollos.map(function (d) { return d.id + "_puntaje"; }));
     var filas = [head.join(";")];
     entregas.forEach(function (e, i) {
       var det = corregirA(e), A = puntajeA(det), B = puntajeB(e), t = A + B;
       var fila = [i + 1, (e.payload.alumno && e.payload.alumno.nombre) || "", (e.payload.alumno && e.payload.alumno.legajo) || "",
-        (e.payload.alumno && e.payload.alumno.comision) || "", (e.payload.comprobante && e.payload.comprobante.id) || "",
+        (e.payload.alumno && e.payload.alumno.condicion) || "", (e.payload.alumno && e.payload.alumno.comision) || "",
+        (e.payload.comprobante && e.payload.comprobante.id) || "",
         (e.payload.comprobante && e.payload.comprobante.hash) || "", e.payload.entregado || "",
         n2(A), n2(B), n2(t), t >= APROB ? "aprobado" : "no aprobado"]
         .concat(det.map(function (d) { return d.alumno + (d.ok ? "" : "(" + d.correcta + ")"); }))
@@ -283,11 +294,12 @@ var DOCENTE = /*__DOCENTE_JSON__*/null;
   function exportarMd() {
     var md = "# Corrección — " + DOCENTE.examen.titulo + "\n\n";
     md += "Baremo: " + DOCENTE.baremo + "\n\nClave: `" + DOCENTE.cadenaClave + "`\n\n";
-    md += "| # | Alumno | Legajo | Intento | Parte A | Parte B | Total | Estado |\n|---|---|---|---|---|---|---|---|\n";
+    md += "| # | Alumno | Legajo | Condición | Intento | Parte A | Parte B | Total | Estado |\n|---|---|---|---|---|---|---|---|---|\n";
     entregas.forEach(function (e, i) {
       var det = corregirA(e), A = puntajeA(det), B = puntajeB(e), t = A + B;
       md += "| " + (i + 1) + " | " + ((e.payload.alumno && e.payload.alumno.nombre) || "(s/n)") + " | " +
-        ((e.payload.alumno && e.payload.alumno.legajo) || "—") + " | " + ((e.payload.comprobante && e.payload.comprobante.id) || "") +
+        ((e.payload.alumno && e.payload.alumno.legajo) || "—") + " | " + ((e.payload.alumno && e.payload.alumno.condicion) || "—") + " | " +
+        ((e.payload.comprobante && e.payload.comprobante.id) || "") +
         " | " + n2(A) + " | " + n2(B) + " | **" + n2(t) + "** | " + (t >= APROB ? "aprobado" : "no aprobado") + " |\n";
     });
     md += "\n## Detalle\n";

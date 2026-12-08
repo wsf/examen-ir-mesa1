@@ -57,7 +57,8 @@ desarrollos = {
 payload = {
     "v": 1, "examen": examen["id"], "titulo": examen["titulo"],
     "intento": "F26-DEMO0001",
-    "alumno": {"nombre": "Alumno/a de prueba (ficticio)", "legajo": "0000", "comision": "Demo · Equipo 0"},
+    "alumno": {"nombre": "Alumno/a de prueba (ficticio)", "legajo": "0000",
+               "comision": "Demo · Equipo 0", "condicion": "Regular"},
     "iniciado": "2026-12-08T10:00:00.000Z",
     "entregado": datetime.now().isoformat(timespec="seconds"),
     "respuestas": respuestas, "desarrollos": desarrollos, "uso_ia": {},

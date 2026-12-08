@@ -57,15 +57,16 @@ main { padding: 20px 0 40px; }
 .hint { color: var(--muted); font-size: 13px; }
 
 /* ---------- formularios ---------- */
-.campos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.campos { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 900px) { .campos { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 720px) { .campos { grid-template-columns: 1fr; } }
 label.field { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
-label.field input, label.field textarea {
+label.field input, label.field textarea, label.field select {
   display: block; width: 100%; margin-top: 4px; padding: 9px 10px; border: 1px solid var(--line);
   border-radius: 8px; font: inherit; font-size: 14px; background: #fbfcfe; color: var(--ink);
 }
+label.field input:focus, label.field textarea:focus, label.field select:focus { outline: 2px solid #bcd8ee; border-color: var(--brand2); }
 label.field textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
-label.field input:focus, label.field textarea:focus { outline: 2px solid #bcd8ee; border-color: var(--brand2); }
 
 .aviso { border-radius: 8px; padding: 11px 13px; font-size: 13.5px; margin: 12px 0; background: var(--warn-bg); border: 1px solid #e8c98a; color: var(--warn); }
 .aviso.fuerte { background: var(--bad-bg); border-color: #eec0c0; color: var(--bad); font-weight: 600; }
