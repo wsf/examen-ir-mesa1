@@ -1,0 +1,5 @@
+# Archivos locales que NO se publican en GitHub
+clave-profesor*
+*.local.*
+*.local
+.DS_Store

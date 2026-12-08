@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingeniería de Requerimientos · Examen Final Mesa 1</title>
+<meta name="description" content="Examen final de Ingeniería de Requerimientos (Mesa 1) — 20 preguntas de opción múltiple, coloquio con caso y corrección automática.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Ingeniería de Requerimientos — Examen Final · Mesa 1</h1>
+    <div class="sub" id="metaSub"></div>
+    <div class="meta-grid" id="metaGrid"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap" role="tablist">
+    <button id="tabbtn-alumno" role="tab" aria-selected="true" data-tab="alumno">📝 Resolver el examen</button>
+    <button id="tabbtn-profesor" role="tab" aria-selected="false" data-tab="profesor">✅ Corrección (profesor)</button>
+    <button id="tabbtn-info" role="tab" aria-selected="false" data-tab="info">📋 Resultados de aprendizaje</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= ALUMNO ================= -->
+  <section id="tab-alumno">
+    <div class="card">
+      <h2>Datos del alumno/a</h2>
+      <div class="datos">
+        <label class="field">Apellido y nombre
+          <input id="alumnoNombre" type="text" placeholder="Ej.: Pérez, Juan" autocomplete="name">
+        </label>
+        <label class="field">Legajo / DNI
+          <input id="alumnoLegajo" type="text" placeholder="Ej.: 1234567" inputmode="numeric">
+        </label>
+        <label class="field">Fecha
+          <input id="alumnoFecha" type="date">
+        </label>
+      </div>
+      <div class="progressbar" style="margin-top:14px">
+        <span id="progTxt">0 / 20 respondidas</span>
+        <span class="bar"><i id="progBar"></i></span>
+        <span id="clock" class="hint">⏱ 00:00</span>
+      </div>
+      <p class="hint" style="margin-bottom:0">Las respuestas se guardan automáticamente en este navegador: podés recargar la página sin perder nada.</p>
+    </div>
+
+    <div class="card">
+      <h2>Instancia escrita</h2>
+      <p class="hint" id="consignaTxt"></p>
+    </div>
+
+    <div id="preguntas"></div>
+
+    <div class="card">
+      <h2>Coloquio individual con el profesor</h2>
+      <p class="hint" id="coloquioIntro"></p>
+      <h3 id="casoTitulo"></h3>
+      <div class="case" id="casoTxt"></div>
+      <div id="consignasColoquio"></div>
+      <h3>Criterios de evaluación del coloquio</h3>
+      <ul class="ra-list" id="criteriosList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Cerrar y generar entrega</h2>
+      <p class="hint">Al generar la entrega se produce un <b>código de respuestas</b> que el profesor usa para corregir. También podés descargar el archivo <code>.json</code> y enviarlo.</p>
+      <div class="actions">
+        <button class="btn" id="btnGenerar">Generar entrega</button>
+        <button class="btn ghost" id="btnDescargar" disabled>Descargar .json</button>
+        <button class="btn ghost" id="btnLimpiar">Limpiar todo</button>
+      </div>
+      <div id="entregaBox" class="entrega hidden">
+        <b>Entrega de <span id="entregaQuien"></span></b>
+        <div class="hint" id="entregaResumen"></div>
+        <code id="entregaCode"></code>
+        <div class="actions">
+          <button class="btn ghost" id="btnCopiar">Copiar código</button>
+          <button class="btn ghost" id="btnImprimir">Imprimir / PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROFESOR ================= -->
+  <section id="tab-profesor" class="hidden">
+    <div class="card">
+      <h2>1 · Clave de corrección</h2>
+      <p class="hint">La clave <b>no está publicada</b> en esta página: se carga una vez y queda guardada en este navegador (localStorage). Pegá la cadena de 20 letras o usá los selectores.</p>
+      <div class="actions">
+        <input id="keyPaste" type="text" placeholder="Ej.: AABCACBCACACCDACDBCD" style="flex:1;min-width:280px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,monospace;letter-spacing:2px">
+        <button class="btn" id="btnKeyPaste">Cargar clave</button>
+        <button class="btn ghost" id="btnKeyClear">Borrar clave</button>
+      </div>
+      <div class="keygrid" id="keyGrid"></div>
+      <div id="keyStatus" class="note warn">Sin clave cargada.</div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Corregir una entrega</h2>
+      <p class="hint">Pegá el <b>código de entrega</b> que envió el alumno (o el contenido del archivo .json).</p>
+      <textarea id="entregaInput" placeholder="IR1-... (código) o { ...json... }"></textarea>
+      <div class="actions">
+        <button class="btn" id="btnCorregir">Corregir y agregar al listado</button>
+        <button class="btn ghost" id="btnCsv" disabled>Exportar CSV</button>
+        <button class="btn ghost" id="btnMd" disabled>Exportar informe .md</button>
+        <button class="btn ghost" id="btnVaciarRes">Vaciar listado</button>
+      </div>
+      <div id="resBox"></div>
+      <div id="tablaWrap"></div>
+    </div>
+
+    <div class="card">
+      <h2>3 · Coloquio (evaluación manual)</h2>
+      <p class="hint">El coloquio se evalúa con criterios, no con clave. Marcá el nivel alcanzado por el alumno seleccionado en el listado.</p>
+      <div class="rubric" id="rubricBox"></div>
+      <div class="actions">
+        <button class="btn ghost" id="btnGuardarRubrica">Guardar evaluación del coloquio</button>
+      </div>
+      <div id="rubricaStatus" class="hint"></div>
+    </div>
+  </section>
+
+  <!-- ================= INFO ================= -->
+  <section id="tab-info" class="hidden">
+    <div class="card">
+      <h2>Resultados de aprendizaje</h2>
+      <ul class="ra-list" id="raList"></ul>
+      <h3>Unidades y temas a evaluar</h3>
+      <p id="unidadesTxt" class="hint"></p>
+    </div>
+    <div class="card">
+      <h2>Modalidad y escala</h2>
+      <p class="hint">
+        <b>Instancia escrita:</b> 20 preguntas de opción múltiple, una sola opción por pregunta.<br>
+        <b>Coloquio individual:</b> obligatorio, con caso y tres consignas de desarrollo.<br>
+        <b>Escala sugerida:</b> nota = (correctas / 20) × 10, con un decimal. El coloquio se pondera aparte según criterios.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  Ingeniería de Requerimientos · Examen Final Mesa 1 · Prof. Alejandro Sartorio — Facultad de Tecnología Informática
+</footer>
+
+<script src="exam-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
