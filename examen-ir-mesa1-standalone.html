@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Versión de archivo único: no requiere servidor ni internet -->
+<title>Ingeniería de Requerimientos · Examen Final Mesa 1</title>
+<meta name="description" content="Examen final de Ingeniería de Requerimientos (Mesa 1) — 20 preguntas de opción múltiple, coloquio con caso y corrección automática.">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --ink: #16202b;
+  --muted: #5d6b7a;
+  --line: #d8e0e8;
+  --brand: #12496b;
+  --brand-2: #1d6fa5;
+  --ok: #17703f;
+  --ok-bg: #e7f5ec;
+  --bad: #a32020;
+  --bad-bg: #fdeaea;
+  --warn: #8a5a00;
+  --warn-bg: #fff6e0;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(16, 32, 48, .06), 0 8px 24px rgba(16, 32, 48, .06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+header.top {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #fff;
+  padding: 22px 20px 18px;
+}
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 4px; }
+
+header.top h1 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  letter-spacing: .2px;
+}
+
+header.top .sub { opacity: .92; font-size: 13.5px; }
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 4px 18px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  border-top: 1px solid rgba(255, 255, 255, .28);
+  padding-top: 12px;
+}
+
+.meta-grid span b { font-weight: 600; opacity: .85; }
+
+nav.tabs {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 8px rgba(16, 32, 48, .05);
+}
+
+nav.tabs .wrap { display: flex; gap: 4px; flex-wrap: wrap; }
+
+nav.tabs button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 13px 16px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+nav.tabs button:hover { color: var(--brand-2); }
+
+nav.tabs button[aria-selected="true"] {
+  color: var(--brand);
+  border-bottom-color: var(--brand-2);
+  font-weight: 600;
+}
+
+main { padding: 22px 0 80px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--brand);
+}
+
+.card h3 { margin: 18px 0 8px; font-size: 14.5px; }
+
+.hint { color: var(--muted); font-size: 13px; }
+
+.badge {
+  display: inline-block;
+  background: #eef4f9;
+  color: var(--brand);
+  border: 1px solid #cfe0ee;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.badge.tema { background: #f3f0fa; border-color: #ddd5f0; color: #4b3a80; }
+
+.ra-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+
+/* ---------- alumno ---------- */
+.datos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+@media (max-width: 700px) { .datos { grid-template-columns: 1fr; } }
+
+label.field { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+label.field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  background: #fbfcfe;
+}
+label.field input:focus { outline: 2px solid #bcd8ee; border-color: var(--brand-2); }
+
+.progressbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.bar { flex: 1; height: 8px; background: #e6ecf2; border-radius: 999px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand-2), #3ba3d0); transition: width .25s; }
+
+.q {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q.answered { border-color: #bcd8ee; background: #fbfdff; }
+.q.unanswered-flag { border-color: #e8c98a; background: var(--warn-bg); }
+
+.q .qhead { display: flex; gap: 10px; align-items: baseline; }
+.q .num {
+  font-weight: 700;
+  color: var(--brand);
+  min-width: 26px;
+  font-size: 15px;
+}
+.q .qtext { font-weight: 600; font-size: 14.5px; }
+
+.opts { margin: 10px 0 0; display: grid; gap: 6px; }
+
+.opt {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.opt:hover { background: #f5f9fc; border-color: #dbe8f2; }
+.opt input { margin: 3px 0 0; accent-color: var(--brand-2); }
+.opt .letter { font-weight: 700; color: var(--muted); min-width: 14px; }
+.opt.sel { background: #eef6fc; border-color: #bcd8ee; }
+.opt.correct { background: var(--ok-bg); border-color: #b6ddc5; }
+.opt.wrong { background: var(--bad-bg); border-color: #eec0c0; }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+
+button.btn {
+  appearance: none;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.btn:hover { background: var(--brand-2); border-color: var(--brand-2); }
+button.btn.ghost { background: #fff; color: var(--brand); }
+button.btn.ghost:hover { background: #eef4f9; }
+button.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  background: #fbfcfe;
+  resize: vertical;
+}
+textarea:focus { outline: 2px solid #bcd8ee; border-color: var(--brand-2); }
+
+.case {
+  background: #f7fafc;
+  border-left: 4px solid var(--brand-2);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.entrega {
+  margin-top: 14px;
+  border: 1px dashed #b9cde0;
+  background: #f7fbff;
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.entrega code {
+  display: block;
+  word-break: break-all;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  max-height: 150px;
+  overflow: auto;
+  margin-top: 8px;
+}
+
+/* ---------- profesor ---------- */
+.keygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; margin-top: 10px; }
+.keycell { border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fbfcfe; }
+.keycell span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+.keycell select { width: 100%; padding: 5px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 13px; background: #fff; }
+
+table.res { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+table.res th, table.res td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
+table.res th { background: #f1f6fa; font-size: 12px; color: var(--brand); }
+table.res td.c { text-align: center; }
+table.res tr:nth-child(even) td { background: #fcfdfe; }
+
+.score {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 10px 0 4px;
+}
+.score .big { font-size: 30px; font-weight: 700; color: var(--brand); line-height: 1; }
+.score .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+.note {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  margin: 10px 0;
+}
+.note.ok { background: var(--ok-bg); border: 1px solid #b6ddc5; color: var(--ok); }
+.note.bad { background: var(--bad-bg); border: 1px solid #eec0c0; color: var(--bad); }
+.note.warn { background: var(--warn-bg); border: 1px solid #e8c98a; color: var(--warn); }
+
+.rubric { display: grid; gap: 6px; margin-top: 8px; }
+.rubric label { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.rubric select { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 13px; }
+
+footer.foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 18px 10px 30px;
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+}
+
+.hidden { display: none !important; }
+
+@media print {
+  nav.tabs, .actions, header.top { -webkit-print-color-adjust: exact; }
+  body { background: #fff; }
+  .card { box-shadow: none; break-inside: avoid; }
+  nav.tabs { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Ingeniería de Requerimientos — Examen Final · Mesa 1</h1>
+    <div class="sub" id="metaSub"></div>
+    <div class="meta-grid" id="metaGrid"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap" role="tablist">
+    <button id="tabbtn-alumno" role="tab" aria-selected="true" data-tab="alumno">📝 Resolver el examen</button>
+    <button id="tabbtn-profesor" role="tab" aria-selected="false" data-tab="profesor">✅ Corrección (profesor)</button>
+    <button id="tabbtn-info" role="tab" aria-selected="false" data-tab="info">📋 Resultados de aprendizaje</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= ALUMNO ================= -->
+  <section id="tab-alumno">
+    <div class="card">
+      <h2>Datos del alumno/a</h2>
+      <div class="datos">
+        <label class="field">Apellido y nombre
+          <input id="alumnoNombre" type="text" placeholder="Ej.: Pérez, Juan" autocomplete="name">
+        </label>
+        <label class="field">Legajo / DNI
+          <input id="alumnoLegajo" type="text" placeholder="Ej.: 1234567" inputmode="numeric">
+        </label>
+        <label class="field">Fecha
+          <input id="alumnoFecha" type="date">
+        </label>
+      </div>
+      <div class="progressbar" style="margin-top:14px">
+        <span id="progTxt">0 / 20 respondidas</span>
+        <span class="bar"><i id="progBar"></i></span>
+        <span id="clock" class="hint">⏱ 00:00</span>
+      </div>
+      <p class="hint" style="margin-bottom:0">Las respuestas se guardan automáticamente en este navegador: podés recargar la página sin perder nada.</p>
+    </div>
+
+    <div class="card">
+      <h2>Instancia escrita</h2>
+      <p class="hint" id="consignaTxt"></p>
+    </div>
+
+    <div id="preguntas"></div>
+
+    <div class="card">
+      <h2>Coloquio individual con el profesor</h2>
+      <p class="hint" id="coloquioIntro"></p>
+      <h3 id="casoTitulo"></h3>
+      <div class="case" id="casoTxt"></div>
+      <div id="consignasColoquio"></div>
+      <h3>Criterios de evaluación del coloquio</h3>
+      <ul class="ra-list" id="criteriosList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Cerrar y generar entrega</h2>
+      <p class="hint">Al generar la entrega se produce un <b>código de respuestas</b> que el profesor usa para corregir. También podés descargar el archivo <code>.json</code> y enviarlo.</p>
+      <div class="actions">
+        <button class="btn" id="btnGenerar">Generar entrega</button>
+        <button class="btn ghost" id="btnDescargar" disabled>Descargar .json</button>
+        <button class="btn ghost" id="btnLimpiar">Limpiar todo</button>
+      </div>
+      <div id="entregaBox" class="entrega hidden">
+        <b>Entrega de <span id="entregaQuien"></span></b>
+        <div class="hint" id="entregaResumen"></div>
+        <code id="entregaCode"></code>
+        <div class="actions">
+          <button class="btn ghost" id="btnCopiar">Copiar código</button>
+          <button class="btn ghost" id="btnImprimir">Imprimir / PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROFESOR ================= -->
+  <section id="tab-profesor" class="hidden">
+    <div class="card">
+      <h2>1 · Clave de corrección</h2>
+      <p class="hint">La clave <b>no está publicada</b> en esta página: se carga una vez y queda guardada en este navegador (localStorage). Pegá la cadena de 20 letras o usá los selectores.</p>
+      <div class="actions">
+        <input id="keyPaste" type="text" placeholder="Pegá las 20 letras de la clave (A-D)" style="flex:1;min-width:280px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,monospace;letter-spacing:2px">
+        <button class="btn" id="btnKeyPaste">Cargar clave</button>
+        <button class="btn ghost" id="btnKeyClear">Borrar clave</button>
+      </div>
+      <div class="keygrid" id="keyGrid"></div>
+      <div id="keyStatus" class="note warn">Sin clave cargada.</div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Corregir una entrega</h2>
+      <p class="hint">Pegá el <b>código de entrega</b> que envió el alumno (o el contenido del archivo .json).</p>
+      <textarea id="entregaInput" placeholder="IR1-... (código) o { ...json... }"></textarea>
+      <div class="actions">
+        <button class="btn" id="btnCorregir">Corregir y agregar al listado</button>
+        <button class="btn ghost" id="btnCsv" disabled>Exportar CSV</button>
+        <button class="btn ghost" id="btnMd" disabled>Exportar informe .md</button>
+        <button class="btn ghost" id="btnVaciarRes">Vaciar listado</button>
+      </div>
+      <div id="resBox"></div>
+      <div id="tablaWrap"></div>
+    </div>
+
+    <div class="card">
+      <h2>3 · Coloquio (evaluación manual)</h2>
+      <p class="hint">El coloquio se evalúa con criterios, no con clave. Marcá el nivel alcanzado por el alumno seleccionado en el listado.</p>
+      <div class="rubric" id="rubricBox"></div>
+      <div class="actions">
+        <button class="btn ghost" id="btnGuardarRubrica">Guardar evaluación del coloquio</button>
+      </div>
+      <div id="rubricaStatus" class="hint"></div>
+    </div>
+  </section>
+
+  <!-- ================= INFO ================= -->
+  <section id="tab-info" class="hidden">
+    <div class="card">
+      <h2>Resultados de aprendizaje</h2>
+      <ul class="ra-list" id="raList"></ul>
+      <h3>Unidades y temas a evaluar</h3>
+      <p id="unidadesTxt" class="hint"></p>
+    </div>
+    <div class="card">
+      <h2>Modalidad y escala</h2>
+      <p class="hint">
+        <b>Instancia escrita:</b> 20 preguntas de opción múltiple, una sola opción por pregunta.<br>
+        <b>Coloquio individual:</b> obligatorio, con caso y tres consignas de desarrollo.<br>
+        <b>Escala sugerida:</b> nota = (correctas / 20) × 10, con un decimal. El coloquio se pondera aparte según criterios.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  Ingeniería de Requerimientos · Examen Final Mesa 1 · Prof. Alejandro Sartorio — Facultad de Tecnología Informática
+</footer>
+
+<script>
+/* ============================================================
+   Ingeniería de Requerimientos — Examen Final / Mesa 1
+   Datos del examen (SIN clave de respuestas)
+   ============================================================ */
+
+const EXAM = {
+  meta: {
+    institucion: "FACULTAD Tecnología Informática",
+    carrera: "Ingeniería en Sistemas Informáticos",
+    asignatura: "Ingeniería de Requerimientos",
+    examen: "Examen Final · Mesa 1",
+    curso: "T1-23-21",
+    profesor: "Alejandro Sartorio",
+    sede: "Rosario",
+    localizacion: "Rosario",
+    turno: "TM",
+    fecha: "____ / ____ / 2026",
+    tiempo: "Según cronograma",
+    modalidad: "Escrito y coloquio individual"
+  },
+
+  resultados: [
+    { id: "RA1", texto: "Obtiene conocimiento de un dominio para definir los requerimientos del software, utilizando técnicas de obtención, análisis y validación." },
+    { id: "RA2", texto: "Elicita requerimientos funcionales y no funcionales para desarrollar un sistema de información, utilizando buenas prácticas establecidas." },
+    { id: "RA3", texto: "Especifica las reglas de negocio aplicando el estándar IEEE para garantizar la usabilidad de los sistemas de software, utilizando el Léxico Extendido del Lenguaje (LEL), casos de uso e historias de usuario." }
+  ],
+
+  unidades: "Modelos de proceso, elicitación e interesados, especificación y calidad de requerimientos, trazabilidad y gestión de cambios.",
+
+  consigna: "Resolvé las 20 preguntas de forma individual. Marcá una sola opción por pregunta. El coloquio con el profesor forma parte del examen.",
+
+  preguntas: [
+    {
+      n: 1,
+      tema: "Naturaleza del software",
+      texto: "¿Cuál descripción explica mejor por qué el software es más que un programa ejecutable?",
+      opciones: {
+        A: "Incluye programas, datos, documentación y conocimiento del dominio.",
+        B: "Es el conjunto de pantallas con el que interactúa el usuario.",
+        C: "Es el código fuente que se entrega para compilar.",
+        D: "Incluye sólo funciones visibles y pruebas automatizadas."
+      }
+    },
+    {
+      n: 2,
+      tema: "Definición de requisito",
+      texto: "Según la definición de requisito trabajada en clase, ¿qué conjunto reúne sus tres sentidos?",
+      opciones: {
+        A: "Condición necesaria, capacidad requerida y representación documentada.",
+        B: "Necesidad del usuario, diseño técnico y código.",
+        C: "Historia de usuario, caso de uso y prototipo.",
+        D: "Objetivo comercial, presupuesto y cronograma."
+      }
+    },
+    {
+      n: 3,
+      tema: "Dificultad esencial vs. accidental",
+      texto: "¿Qué diferencia una dificultad esencial de una accidental en el desarrollo de software?",
+      opciones: {
+        A: "La esencial se corrige con mejores herramientas; la accidental, con análisis.",
+        B: "La esencial proviene del problema; la accidental, de los medios usados para resolverlo.",
+        C: "La esencial aparece sólo en sistemas críticos; la accidental, en los demás.",
+        D: "La esencial corresponde al código; la accidental, a los interesados."
+      }
+    },
+    {
+      n: 4,
+      tema: "Interesados (stakeholders)",
+      texto: "Al identificar stakeholders de un sistema hospitalario, ¿qué información resulta más útil?",
+      opciones: {
+        A: "Una lista de nombres y cargos ordenada por jerarquía.",
+        B: "El organigrama formal y la antigüedad de cada persona.",
+        C: "Sus intereses, decisiones, conocimiento y relación con el sistema.",
+        D: "Un inventario de usuarios que accederán a la interfaz."
+      }
+    },
+    {
+      n: 5,
+      tema: "Gap semántico",
+      texto: "¿Qué práctica ayuda a reducir el gap semántico entre usuarios y equipo de desarrollo?",
+      opciones: {
+        A: "Concentrar la comunicación en un único documento final.",
+        B: "Evitar ejemplos para no condicionar la solución.",
+        C: "Acordar términos y validar escenarios con los interesados.",
+        D: "Reemplazar vocabulario clínico por términos técnicos."
+      }
+    },
+    {
+      n: 6,
+      tema: "Ciclo de vida como aprendizaje",
+      texto: "¿Por qué un ciclo de vida puede verse como una estrategia de aprendizaje?",
+      opciones: {
+        A: "Ordena investigación, decisiones, construcción y validación para corregir lo entendido.",
+        B: "Define sólo la secuencia de entregas sin considerar evidencia del usuario.",
+        C: "Traslada el análisis de requisitos a la etapa final del proyecto.",
+        D: "Fija desde el inicio todos los requisitos y evita revisiones posteriores."
+      }
+    },
+    {
+      n: 7,
+      tema: "Giro copernicano ágil",
+      texto: "En el giro copernicano ágil, ¿qué suele cambiar frente a un enfoque predictivo?",
+      opciones: {
+        A: "Se fija el diseño completo y se ajusta la cantidad de usuarios previstos.",
+        B: "Se fija el alcance y se eliminan las restricciones de costo del proyecto.",
+        C: "Se fija capacidad y tiempo; el alcance se ajusta según valor y aprendizaje.",
+        D: "Se fija la documentación final y se reduce la validación con interesados."
+      }
+    },
+    {
+      n: 8,
+      tema: "Modelo en V",
+      texto: "¿Qué relación caracteriza al modelo en V?",
+      opciones: {
+        A: "Cada requisito funcional se valida sólo al final del desarrollo.",
+        B: "Cada nivel de especificación prepara una comprobación correspondiente.",
+        C: "Cada iteración exige una nueva arquitectura del sistema.",
+        D: "Cada actividad de diseño sustituye una prueba prevista."
+      }
+    },
+    {
+      n: 9,
+      tema: "Modelo de Loucopoulos",
+      texto: "En el modelo de Loucopoulos, ¿cómo se relacionan elicitación, especificación y validación?",
+      opciones: {
+        A: "Funcionan como entregas cerradas sin retorno entre sí.",
+        B: "Se ejecutan únicamente después de construir el software.",
+        C: "Intercambian conocimiento, modelos y feedback de manera iterativa.",
+        D: "Son nombres distintos para una sola actividad de entrevistas."
+      }
+    },
+    {
+      n: 10,
+      tema: "Trazabilidad",
+      texto: "Si cambia una norma de privacidad, ¿para qué sirve la trazabilidad hacia adelante?",
+      opciones: {
+        A: "Para localizar diseño, código y pruebas afectados por el cambio.",
+        B: "Para reemplazar la validación de los requisitos modificados.",
+        C: "Para identificar quién redactó por primera vez la norma.",
+        D: "Para reconstruir la necesidad original de un requisito."
+      }
+    },
+    {
+      n: 11,
+      tema: "Necesidad, deseo y expectativa",
+      texto: "¿Cuál opción distingue mejor necesidad, deseo y expectativa?",
+      opciones: {
+        A: "Necesidad: requisito aprobado; deseo: defecto; expectativa: tarea de implementación.",
+        B: "Necesidad: dato medible; deseo: prueba; expectativa: diagrama del sistema.",
+        C: "Necesidad: problema a resolver; deseo: solución preferida; expectativa: resultado supuesto.",
+        D: "Necesidad: interfaz elegida; deseo: regla obligatoria; expectativa: norma vigente."
+      }
+    },
+    {
+      n: 12,
+      tema: "Modelo W, R, S, P y M",
+      texto: "En el modelo W, R, S, P y M, ¿qué expresa S?",
+      opciones: {
+        A: "La política de seguridad impuesta por la organización.",
+        B: "El procedimiento manual que reemplaza al software.",
+        C: "La especificación del comportamiento requerido al software.",
+        D: "El conjunto de situaciones del dominio que deben cambiar."
+      }
+    },
+    {
+      n: 13,
+      tema: "Requerimientos no funcionales verificables",
+      texto: "¿Cuál requisito no funcional está expresado de forma verificable?",
+      opciones: {
+        A: "El sistema debe ser rápido para todos los pacientes durante las horas de atención.",
+        B: "El servicio debe tener muy buena disponibilidad durante los días hábiles del mes.",
+        C: "La interfaz debe ser fácil de aprender para todos los usuarios de la clínica.",
+        D: "El 95 % de las búsquedas de turnos debe responder en menos de 2 segundos."
+      }
+    },
+    {
+      n: 14,
+      tema: "Producto de la elicitación",
+      texto: "¿Cuál es el producto inmediato de la elicitación?",
+      opciones: {
+        A: "Conocimiento obtenido sobre necesidades, reglas, contexto y conflictos.",
+        B: "Una arquitectura completa aceptada por todos los interesados.",
+        C: "Una lista definitiva e inmutable de requisitos del sistema.",
+        D: "Un conjunto de pruebas de aceptación ya ejecutadas."
+      }
+    },
+    {
+      n: 15,
+      tema: "Técnicas de elicitación",
+      texto: "¿Cuándo conviene una entrevista abierta?",
+      opciones: {
+        A: "Cuando ya se conocen todas las respuestas del dominio y sólo falta confirmarlas.",
+        B: "Cuando el tiempo impide formular preguntas de seguimiento.",
+        C: "Cuando se busca explorar un dominio poco conocido y descubrir temas nuevos.",
+        D: "Cuando se necesita comparar respuestas idénticas entre muchas personas de distintas áreas."
+      }
+    },
+    {
+      n: 16,
+      tema: "Brainstorming",
+      texto: "En una sesión de brainstorming, ¿qué regla favorece la generación inicial de ideas?",
+      opciones: {
+        A: "Permitir sólo intervenciones de responsables del proyecto.",
+        B: "Diferir la crítica y registrar propuestas antes de evaluarlas.",
+        C: "Descartar de inmediato las ideas técnicamente difíciles.",
+        D: "Cerrar la sesión al encontrar la primera solución viable."
+      }
+    },
+    {
+      n: 17,
+      tema: "SRS",
+      texto: "¿Cuál es la finalidad principal de una SRS?",
+      opciones: {
+        A: "Sustituir toda conversación posterior entre clientes y desarrolladores del sistema.",
+        B: "Describir exclusivamente componentes internos y tecnologías elegidas para la implementación.",
+        C: "Registrar sólo funciones de pantalla y nombres de datos usados por el programa.",
+        D: "Dejar una base acordada y revisable de lo que el software debe satisfacer."
+      }
+    },
+    {
+      n: 18,
+      tema: "IEEE/ANSI 830-1993",
+      texto: "Según el índice IEEE/ANSI 830-1993 visto en clase, ¿dónde se ubican las funciones generales del producto?",
+      opciones: {
+        A: "En 1.5 Overview de la SRS.",
+        B: "En 3 Requerimientos específicos del software.",
+        C: "En 2.2 Funciones del producto.",
+        D: "En 1.4 Referencias de la SRS."
+      }
+    },
+    {
+      n: 19,
+      tema: "Calidad: corrección y completitud",
+      texto: "¿Qué diferencia corrección de completitud en una SRS?",
+      opciones: {
+        A: "Corrección depende del formato de página; completitud, del orden alfabético.",
+        B: "Corrección refiere a necesidades reales; completitud, a ausencia de omisiones relevantes.",
+        C: "Corrección exige un diseño técnico detallado; completitud, el código ya terminado.",
+        D: "Corrección mide la extensión del documento; completitud mide su legibilidad."
+      }
+    },
+    {
+      n: 20,
+      tema: "Calidad: no ambigüedad",
+      texto: "¿Cuándo puede considerarse no ambiguo un requisito?",
+      opciones: {
+        A: "Cuando cada lector elige la interpretación que le resulta útil.",
+        B: "Cuando emplea suficientes términos técnicos, aunque no estén definidos.",
+        C: "Cuando las personas relevantes le atribuyen una misma interpretación.",
+        D: "Cuando evita toda mención al dominio del problema."
+      }
+    }
+  ],
+
+  coloquio: {
+    intro: "El profesor seleccionará una respuesta de tu examen escrito. Explicá el concepto con tus palabras, justificá la opción que marcaste y explicá por qué descartarías una de las otras opciones.",
+    casoTitulo: "Caso para el coloquio",
+    caso: "Una clínica quiere habilitar la reserva de turnos en línea. Recepción pide conservar el control de algunas agendas. Los pacientes piden que la búsqueda sea rápida. La clínica también debe actualizar su política de privacidad.",
+    consignas: [
+      { n: 1, texto: "Identificá dos interesados, indicá qué información necesitás de cada uno y justificá una técnica para obtenerla." },
+      { n: 2, texto: "Formulá un requerimiento funcional y uno no funcional. Explicá cómo comprobarías el no funcional e indicá qué datos del caso asumiste." },
+      { n: 3, texto: "Planteá una regla de negocio sobre la disponibilidad de turnos. Si cambia la política de privacidad, explicá cómo usarías la trazabilidad para decidir qué requerimientos, componentes y pruebas revisar." }
+    ],
+    criterios: [
+      "Precisión conceptual",
+      "Fundamentación de las respuestas",
+      "Pertinencia de la técnica de elicitación",
+      "Verificabilidad de los requerimientos",
+      "Coherencia del análisis de impacto"
+    ]
+  }
+};
+
+if (typeof module !== "undefined") { module.exports = EXAM; }
+
+</script>
+<script>
+/* ============================================================
+   Ingeniería de Requerimientos — Examen Final Mesa 1
+   Lógica de la aplicación (alumno + corrección del profesor)
+   ============================================================ */
+(() => {
+  "use strict";
+
+  const LS_ENTREGA = "ir-mesa1:entrega";
+  const LS_CLAVE   = "ir-mesa1:clave";
+  const LS_RESULT  = "ir-mesa1:resultados";
+  const N = EXAM.preguntas.length;
+
+  /* ---------- utilidades ---------- */
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function b64encode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64decode(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  function descargar(nombre, contenido, tipo) {
+    const blob = new Blob([contenido], { type: tipo || "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  const letras = ["A", "B", "C", "D"];
+
+  /* ---------- estado ---------- */
+  let st = load(LS_ENTREGA, null) || {
+    alumno: { nombre: "", legajo: "", fecha: new Date().toISOString().slice(0, 10) },
+    respuestas: {},
+    coloquio: {},
+    inicio: Date.now()
+  };
+  let clave = load(LS_CLAVE, null) || Array(N).fill("");
+  if (typeof clave === "string") clave = Array.from({ length: N }, (_, i) => clave[i] || "");
+  let resultados = load(LS_RESULT, []);
+  let selIdx = -1;
+
+  /* ---------- cabecera / info ---------- */
+  function pintarMeta() {
+    const m = EXAM.meta;
+    $("#metaSub").textContent = `${m.institucion} · ${m.carrera}`;
+    const items = [
+      ["Asignatura", m.asignatura], ["Examen", m.examen], ["Curso", m.curso],
+      ["Profesor", m.profesor], ["Sede", m.sede], ["Turno", m.turno],
+      ["Fecha", m.fecha], ["Tiempo de resolución", m.tiempo], ["Modalidad", m.modalidad]
+    ];
+    $("#metaGrid").innerHTML = items.map(([k, v]) => `<span><b>${esc(k)}:</b> ${esc(v)}</span>`).join("");
+    $("#consignaTxt").textContent = EXAM.consigna;
+    $("#raList").innerHTML = EXAM.resultados.map(r => `<li><b>${esc(r.id)}.</b> ${esc(r.texto)}</li>`).join("");
+    $("#unidadesTxt").textContent = EXAM.unidades;
+    $("#coloquioIntro").textContent = EXAM.coloquio.intro;
+    $("#casoTitulo").textContent = EXAM.coloquio.casoTitulo;
+    $("#casoTxt").textContent = EXAM.coloquio.caso;
+    $("#criteriosList").innerHTML = EXAM.coloquio.criterios.map(c => `<li>${esc(c)}</li>`).join("");
+  }
+
+  /* ---------- preguntas ---------- */
+  function pintarPreguntas() {
+    $("#preguntas").innerHTML = EXAM.preguntas.map(q => `
+      <div class="q" id="q${q.n}" data-n="${q.n}">
+        <div class="qhead">
+          <span class="num">${q.n}.</span>
+          <span class="qtext">${esc(q.texto)}</span>
+        </div>
+        <div style="margin:6px 0 0 36px"><span class="badge tema">${esc(q.tema)}</span></div>
+        <div class="opts">
+          ${letras.map(L => `
+            <label class="opt" data-n="${q.n}" data-l="${L}">
+              <input type="radio" name="q${q.n}" value="${L}">
+              <span class="letter">${L})</span>
+              <span>${esc(q.opciones[L])}</span>
+            </label>`).join("")}
+        </div>
+      </div>`).join("");
+
+    $$(".opt").forEach(lbl => {
+      const n = +lbl.dataset.n, L = lbl.dataset.l;
+      const inp = $("input", lbl);
+      inp.addEventListener("change", () => {
+        st.respuestas[n] = L;
+        persistir(); marcar(n); progreso();
+      });
+    });
+
+    // restaurar
+    Object.entries(st.respuestas).forEach(([n, L]) => {
+      const inp = $(`input[name="q${n}"][value="${L}"]`);
+      if (inp) { inp.checked = true; marcar(+n); }
+    });
+    progreso();
+  }
+
+  function marcar(n) {
+    const box = $(`#q${n}`); if (!box) return;
+    const L = st.respuestas[n];
+    $$(".opt", box).forEach(o => {
+      const on = o.dataset.l === L;
+      o.classList.toggle("sel", on);
+      $("input", o).checked = on;
+    });
+    box.classList.toggle("answered", !!L);
+    box.classList.remove("unanswered-flag");
+  }
+
+  function progreso() {
+    const c = Object.keys(st.respuestas).length;
+    $("#progTxt").textContent = `${c} / ${N} respondidas`;
+    $("#progBar").style.width = (c / N * 100) + "%";
+  }
+
+  /* ---------- coloquio ---------- */
+  function pintarColoquio() {
+    $("#consignasColoquio").innerHTML = EXAM.coloquio.consignas.map(c => `
+      <h3>Consigna ${c.n}</h3>
+      <p class="hint" style="margin-top:-4px">${esc(c.texto)}</p>
+      <textarea data-c="${c.n}" placeholder="Desarrollá tu respuesta…"></textarea>
+    `).join("");
+    $$("#consignasColoquio textarea").forEach(t => {
+      const k = t.dataset.c;
+      t.value = st.coloquio[k] || "";
+      t.addEventListener("input", () => { st.coloquio[k] = t.value; persistir(); });
+    });
+  }
+
+  /* ---------- persistencia / timer ---------- */
+  function persistir() {
+    st.alumno = {
+      nombre: $("#alumnoNombre").value.trim(),
+      legajo: $("#alumnoLegajo").value.trim(),
+      fecha: $("#alumnoFecha").value
+    };
+    save(LS_ENTREGA, st);
+  }
+  function pintarDatos() {
+    $("#alumnoNombre").value = st.alumno.nombre || "";
+    $("#alumnoLegajo").value = st.alumno.legajo || "";
+    $("#alumnoFecha").value = st.alumno.fecha || new Date().toISOString().slice(0, 10);
+    ["alumnoNombre", "alumnoLegajo", "alumnoFecha"].forEach(id => $("#" + id).addEventListener("change", persistir));
+  }
+  setInterval(() => {
+    const s = Math.floor((Date.now() - (st.inicio || Date.now())) / 1000);
+    $("#clock").textContent = "⏱ " + String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }, 1000);
+
+  /* ---------- entrega ---------- */
+  function armarPayload() {
+    persistir();
+    const faltan = EXAM.preguntas.map(q => q.n).filter(n => !st.respuestas[n]);
+    return {
+      v: 1,
+      examen: "IR-FINAL-MESA1",
+      alumno: st.alumno,
+      respuestas: st.respuestas,
+      coloquio: st.coloquio,
+      faltantes: faltan,
+      entregado: new Date().toISOString()
+    };
+  }
+
+  function generar() {
+    const p = armarPayload();
+    if (p.faltantes.length) {
+      const ok = confirm(`Faltan ${p.faltantes.length} pregunta(s) sin responder: ${p.faltantes.join(", ")}.\n\n¿Generar la entrega igual?`);
+      if (!ok) { p.faltantes.forEach(n => $(`#q${n}`)?.classList.add("unanswered-flag")); $(`#q${p.faltantes[0]}`)?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    }
+    const json = JSON.stringify(p);
+    const code = "IR1-" + b64encode(json);
+    $("#entregaBox").classList.remove("hidden");
+    $("#entregaQuien").textContent = p.alumno.nombre || "(sin nombre)";
+    $("#entregaResumen").textContent =
+      `Legajo: ${p.alumno.legajo || "—"} · Fecha: ${p.alumno.fecha || "—"} · ` +
+      `Respondidas: ${N - p.faltantes.length}/${N} · Coloquio: ${Object.values(p.coloquio).filter(t => t && t.trim()).length}/3 consignas escritas`;
+    $("#entregaCode").textContent = code;
+    $("#btnDescargar").disabled = false;
+    $("#btnDescargar").dataset.json = json;
+    $("#btnDescargar").dataset.nombre = `entrega-IR-mesa1-${(p.alumno.nombre || "alumno").replace(/[^\w]+/g, "_")}.json`;
+    $("#btnCopiar").dataset.code = code;
+    $("#entregaBox").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* ---------- clave del profesor ---------- */
+  function pintarKeyGrid() {
+    $("#keyGrid").innerHTML = EXAM.preguntas.map(q => `
+      <div class="keycell">
+        <span>${q.n}</span>
+        <select data-k="${q.n}">
+          <option value="">—</option>
+          ${letras.map(L => `<option value="${L}">${L}</option>`).join("")}
+        </select>
+      </div>`).join("");
+    $$("#keyGrid select").forEach(s => {
+      const k = +s.dataset.k;
+      s.value = clave[k - 1] || "";
+      s.addEventListener("change", () => { clave[k - 1] = s.value || ""; guardarClave(); });
+    });
+  }
+  function guardarClave() {
+    save(LS_CLAVE, clave);
+    const filled = clave.filter(Boolean).length;
+    const completa = filled === N;
+    const box = $("#keyStatus");
+    box.className = "note " + (completa ? "ok" : "warn");
+    box.textContent = completa ? `Clave cargada: ${clave.join("")}` : `Clave incompleta (${filled}/${N} definidas).`;
+  }
+  function aplicarClavePegada() {
+    const raw = $("#keyPaste").value.toUpperCase().replace(/[^ABCD]/g, "");
+    if (raw.length !== N) { alert(`La clave debe tener exactamente ${N} letras (A-D). Recibí ${raw.length}.`); return; }
+    clave = raw.split("");
+    $$("#keyGrid select").forEach((s, i) => s.value = raw[i]);
+    guardarClave();
+    $("#keyPaste").value = "";
+  }
+
+  /* ---------- corrección ---------- */
+  function parseEntrega(txt) {
+    txt = (txt || "").trim();
+    if (!txt) throw new Error("Pegá un código de entrega o un JSON.");
+    let obj = null;
+    const m = txt.match(/IR1-([A-Za-z0-9\-_]+)/);
+    if (m) {
+      try { obj = JSON.parse(b64decode(m[1])); } catch (e) { throw new Error("El código de entrega está dañado o incompleto."); }
+    } else {
+      try { obj = JSON.parse(txt); } catch (e) { throw new Error("No pude interpretarlo: ni código IR1-… ni JSON válido."); }
+    }
+    if (!obj || typeof obj !== "object" || !obj.respuestas) throw new Error("El contenido no tiene respuestas.");
+    return obj;
+  }
+
+  function corregir() {
+    let ent;
+    try { ent = parseEntrega($("#entregaInput").value); }
+    catch (e) { $("#resBox").innerHTML = `<div class="note bad">${esc(e.message)}</div>`; return; }
+
+    const k = clave.join("");
+    if (k.length !== N || /[^ABCD]/.test(k)) { $("#resBox").innerHTML = `<div class="note warn">Cargá primero la clave completa (${N} respuestas) en el paso 1.</div>`; return; }
+
+    const detalle = EXAM.preguntas.map(q => {
+      const alumno = (ent.respuestas[q.n] || ent.respuestas[String(q.n)] || "").toUpperCase();
+      const correcta = k[q.n - 1];
+      return { n: q.n, tema: q.tema, alumno: alumno || "—", correcta, ok: alumno === correcta };
+    });
+    const bien = detalle.filter(d => d.ok).length;
+    const nota = (bien / N * 10).toFixed(1);
+
+    const reg = {
+      alumno: ent.alumno || {},
+      bien, total: N, nota,
+      faltantes: ent.faltantes || [],
+      coloquio: ent.coloquio || {},
+      entregado: ent.entregado || "",
+      detalle,
+      rubrica: null
+    };
+    resultados.push(reg);
+    selIdx = resultados.length - 1;
+    save(LS_RESULT, resultados);
+    pintarResultado(reg, true);
+    pintarTabla();
+    pintarRubrica();
+  }
+
+  function pintarResultado(reg, conDetalle) {
+    const nombre = reg.alumno.nombre || "(sin nombre)";
+    const aprob = parseFloat(reg.nota) >= 6 ? "ok" : "bad";
+    let html = `
+      <div class="note ${aprob}">
+        <b>${esc(nombre)}</b> — legajo ${esc(reg.alumno.legajo || "—")} — ${esc(reg.alumno.fecha || "s/f")}
+      </div>
+      <div class="score">
+        <div><div class="big">${reg.bien}/${reg.total}</div><div class="lbl">Correctas</div></div>
+        <div><div class="big">${reg.nota}</div><div class="lbl">Nota (0-10)</div></div>
+        <div><div class="big">${Object.values(reg.coloquio).filter(t => t && String(t).trim()).length}/3</div><div class="lbl">Coloquio escrito</div></div>
+      </div>`;
+    if (conDetalle) {
+      html += `<table class="res"><thead><tr><th>#</th><th>Tema</th><th class="c">Alumno</th><th class="c">Clave</th><th class="c">Resultado</th></tr></thead><tbody>`
+        + reg.detalle.map(d => `<tr><td>${d.n}</td><td>${esc(d.tema)}</td><td class="c">${esc(d.alumno)}</td><td class="c">${d.correcta}</td>
+            <td class="c" style="color:${d.ok ? "var(--ok)" : "var(--bad)"};font-weight:700">${d.ok ? "✓" : "✗"}</td></tr>`).join("")
+        + `</tbody></table>`;
+      const respuestasCol = EXAM.coloquio.consignas.map(c => {
+        const t = reg.coloquio[c.n] || reg.coloquio[String(c.n)] || "";
+        return `<h3>Coloquio ${c.n}</h3><div class="case">${t ? esc(t).replace(/\n/g, "<br>") : "<i>sin respuesta</i>"}</div>`;
+      }).join("");
+      html += `<h3>Respuestas del coloquio</h3>${respuestasCol}`;
+    }
+    $("#resBox").innerHTML = html;
+  }
+
+  function pintarTabla() {
+    if (!resultados.length) { $("#tablaWrap").innerHTML = ""; $("#btnCsv").disabled = true; $("#btnMd").disabled = true; return; }
+    $("#btnCsv").disabled = false; $("#btnMd").disabled = false;
+    const rows = resultados.map((r, i) => {
+      const rub = r.rubrica ? Object.values(r.rubrica).reduce((a, b) => a + (+b || 0), 0) : null;
+      return `<tr data-i="${i}" style="${i === selIdx ? "outline:2px solid #bcd8ee" : ""};cursor:pointer">
+        <td>${i + 1}</td>
+        <td>${esc(r.alumno.nombre || "(sin nombre)")}</td>
+        <td>${esc(r.alumno.legajo || "—")}</td>
+        <td class="c">${r.bien}/${r.total}</td>
+        <td class="c"><b>${r.nota}</b></td>
+        <td class="c">${rub === null ? "—" : rub + "/" + (EXAM.coloquio.criterios.length * 3)}</td>
+        <td class="c">${r.faltantes && r.faltantes.length ? "⚠ " + r.faltantes.length : "✓"}</td>
+      </tr>`;
+    }).join("");
+    $("#tablaWrap").innerHTML = `<table class="res"><thead><tr>
+        <th>#</th><th>Alumno</th><th>Legajo</th><th class="c">Correctas</th><th class="c">Nota</th><th class="c">Coloquio</th><th class="c">Completo</th>
+      </tr></thead><tbody>${rows}</tbody></table>`;
+    $$("#tablaWrap tbody tr").forEach(tr => tr.addEventListener("click", () => {
+      selIdx = +tr.dataset.i; pintarResultado(resultados[selIdx], true); pintarTabla(); pintarRubrica();
+    }));
+  }
+
+  /* ---------- rúbrica del coloquio ---------- */
+  const NIVELES = ["—", "No alcanzado (0)", "En proceso (1)", "Alcanzado (2)", "Destacado (3)"];
+  function pintarRubrica() {
+    const r = resultados[selIdx];
+    $("#rubricBox").innerHTML = EXAM.coloquio.criterios.map((c, i) => `
+      <label>${esc(c)}
+        <select data-r="${i}">
+          ${NIVELES.map((n, v) => `<option value="${v}" ${r && r.rubrica && +r.rubrica[i] === v ? "selected" : ""}>${esc(n)}</option>`).join("")}
+        </select>
+      </label>`).join("");
+    $("#rubricaStatus").textContent = r ? `Evaluando a: ${r.alumno.nombre || "(sin nombre)"}` : "Corregí una entrega para habilitar la rúbrica.";
+  }
+  function guardarRubrica() {
+    if (!resultados[selIdx]) { alert("Primero corregí una entrega."); return; }
+    const rub = {};
+    $$("#rubricBox select").forEach(s => rub[s.dataset.r] = +s.value);
+    resultados[selIdx].rubrica = rub;
+    save(LS_RESULT, resultados);
+    pintarTabla();
+    $("#rubricaStatus").textContent = `✓ Guardado para ${resultados[selIdx].alumno.nombre || "(sin nombre)"}: ${Object.values(rub).reduce((a, b) => a + b, 0)} / ${EXAM.coloquio.criterios.length * 3} puntos.`;
+  }
+
+  /* ---------- exportaciones ---------- */
+  function exportarCsv() {
+    const head = ["#", "Alumno", "Legajo", "Fecha", "Correctas", "Total", "Nota", "Sin responder",
+      ...EXAM.coloquio.criterios.map((c, i) => "Coloquio: " + c), "Coloquio total",
+      ...EXAM.preguntas.map(q => "P" + q.n)];
+    const lines = [head.map(csvCell).join(";")];
+    resultados.forEach((r, i) => {
+      const rub = r.rubrica || {};
+      const tot = Object.values(rub).reduce((a, b) => a + (+b || 0), 0);
+      const row = [i + 1, r.alumno.nombre || "", r.alumno.legajo || "", r.alumno.fecha || "", r.bien, r.total, r.nota,
+        (r.faltantes || []).join(" "), ...EXAM.coloquio.criterios.map((c, k) => rub[k] != null ? rub[k] : ""),
+        tot, ...r.detalle.map(d => d.alumno + (d.ok ? "" : "(" + d.correcta + ")"))];
+      lines.push(row.map(csvCell).join(";"));
+    });
+    descargar("correccion-IR-mesa1.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+  }
+  const csvCell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+
+  function exportarMd() {
+    const k = clave.join("");
+    let md = `# Ingeniería de Requerimientos — Examen Final Mesa 1\n\n`;
+    md += `**Corrección** · ${resultados.length} entrega(s) · clave: \`${k}\`\n\n`;
+    md += `| # | Alumno | Legajo | Correctas | Nota | Coloquio | Sin responder |\n|---|---|---|---|---|---|---|\n`;
+    resultados.forEach((r, i) => {
+      const rub = r.rubrica || {};
+      const tot = Object.values(rub).reduce((a, b) => a + (+b || 0), 0);
+      md += `| ${i + 1} | ${r.alumno.nombre || "(s/n)"} | ${r.alumno.legajo || "—"} | ${r.bien}/${r.total} | **${r.nota}** | ${tot}/${EXAM.coloquio.criterios.length * 3} | ${(r.faltantes || []).join(", ") || "—"} |\n`;
+    });
+    md += `\n## Detalle por alumno\n`;
+    resultados.forEach((r, i) => {
+      md += `\n### ${i + 1}. ${r.alumno.nombre || "(sin nombre)"} — ${r.nota}/10\n`;
+      md += `\n| # | Resp. | Clave | ✓ |\n|---|---|---|---|\n`;
+      md += r.detalle.map(d => `| ${d.n} | ${d.alumno} | ${d.correcta} | ${d.ok ? "✓" : "✗"} |`).join("\n") + "\n";
+      const col = EXAM.coloquio.consignas.map(c => {
+        const t = r.coloquio[c.n] || r.coloquio[String(c.n)] || "";
+        return `\n**Coloquio ${c.n}.** ${EXAM.coloquio.consignas[c.n - 1].texto}\n\n> ${t ? t.replace(/\n/g, "\n> ") : "_sin respuesta_"}\n`;
+      }).join("");
+      md += col;
+      if (r.rubrica) {
+        md += `\n**Rúbrica del coloquio:** ` + EXAM.coloquio.criterios.map((c, k2) => `${c}: ${NIVELES[r.rubrica[k2] || 0]}`).join(" · ") + "\n";
+      }
+    });
+    descargar("informe-correccion-IR-mesa1.md", md, "text/markdown;charset=utf-8");
+  }
+
+  /* ---------- tabs ---------- */
+  function tab(name) {
+    $$("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+    ["alumno", "profesor", "info"].forEach(t => $("#tab-" + t).classList.toggle("hidden", t !== name));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    pintarMeta(); pintarDatos(); pintarPreguntas(); pintarColoquio();
+    pintarKeyGrid(); guardarClave(); pintarTabla(); pintarRubrica();
+
+    $$("nav.tabs button").forEach(b => b.addEventListener("click", () => tab(b.dataset.tab)));
+    $("#btnGenerar").addEventListener("click", generar);
+    $("#btnDescargar").addEventListener("click", e => descargar(e.target.dataset.nombre, e.target.dataset.json, "application/json"));
+    $("#btnCopiar").addEventListener("click", e => {
+      navigator.clipboard.writeText(e.target.dataset.code).then(
+        () => { e.target.textContent = "✓ Copiado"; setTimeout(() => e.target.textContent = "Copiar código", 1500); },
+        () => alert("Copiá el código manualmente (seleccioná el texto)."));
+    });
+    $("#btnImprimir").addEventListener("click", () => window.print());
+    $("#btnLimpiar").addEventListener("click", () => {
+      if (!confirm("¿Borrar todas las respuestas cargadas en este navegador?")) return;
+      localStorage.removeItem(LS_ENTREGA);
+      location.reload();
+    });
+    $("#btnKeyPaste").addEventListener("click", aplicarClavePegada);
+    $("#btnKeyClear").addEventListener("click", () => {
+      clave = ""; save(LS_CLAVE, clave);
+      $$("#keyGrid select").forEach(s => s.value = ""); guardarClave();
+    });
+    $("#btnCorregir").addEventListener("click", corregir);
+    $("#btnCsv").addEventListener("click", exportarCsv);
+    $("#btnMd").addEventListener("click", exportarMd);
+    $("#btnVaciarRes").addEventListener("click", () => {
+      if (!confirm("¿Vaciar el listado de correcciones?")) return;
+      resultados = []; selIdx = -1; save(LS_RESULT, resultados);
+      $("#resBox").innerHTML = ""; pintarTabla(); pintarRubrica();
+    });
+    $("#btnGuardarRubrica").addEventListener("click", guardarRubrica);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+</script>
+</body>
+</html>
