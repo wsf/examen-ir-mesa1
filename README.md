@@ -25,6 +25,12 @@ Para corregir en lote las entregas ya descargadas puede abrir `docente/docente.h
 **no publicado**). También puede tomar el examen por **Telegram** (bot del agente `examenes`,
 skill `examen-ir-mesa1`).
 
+> **Imprimir / PDF:** funciona en una pestaña normal del navegador. Si la app se ve dentro de un panel
+> de vista previa (iframe), el diálogo de impresión está bloqueado y el botón descarga el
+> **comprobante en HTML** listo para imprimir (Imprimir → Guardar como PDF). Los assets van
+> versionados (`app.js?v=<hash>`) para que el navegador no sirva una versión vieja: si cambiás algo y
+> no lo ves, recargá con ⌘⇧R.
+
 ## Referencias de estudio por ítem
 
 Cada pregunta y cada consigna muestra, **arriba del enunciado**, su **Tema evaluado**, la
