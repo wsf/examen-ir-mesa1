@@ -7,12 +7,18 @@
     "asignatura": "Ingeniería de Requerimientos",
     "examen": "Examen Final · Mesa 1",
     "profesor": "Alejandro Sartorio",
-    "sede": "Rosario"
+    "sede": "Rosario",
+    "sitio": "https://teo-req-uai.netlify.app/"
   },
   "config": {
     "fecha": "____ / ____ / 2026",
     "duracion_min": 120,
     "puntaje_aprobacion": 6.0,
+    "modo": "cerrada",
+    "referencias": {
+      "mostrar": true,
+      "enlazar_al_entregar": true
+    },
     "politica_ia": "Uso de IA permitido solo como apoyo de redacción; las respuestas deben citar evidencia del TP del equipo. Declarar su uso al final de cada consigna."
   },
   "consigna": "Resolvé las 20 preguntas de opción múltiple. Marcá una sola respuesta por pregunta y usá los datos del caso correspondiente. Respondé las cinco consignas de desarrollo en forma individual, con evidencia del TP que entregó tu equipo. Identificá cada artefacto con su ID o nombre de sección y la versión o fecha que figure en la entrega. Si el artefacto falta, indicá el faltante y distinguí tu propuesta nueva de la evidencia disponible. Usá referencias internas y anonimización para evitar copiar datos personales.",

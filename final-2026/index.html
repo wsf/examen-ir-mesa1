@@ -26,6 +26,7 @@
     <span class="prog" role="progressbar" aria-labelledby="chipAvance" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><i id="progBar"></i></span>
     <span class="chip" id="chipGuardado" aria-live="polite">Sin cambios aún</span>
     <span class="chip" id="chipReloj" aria-live="off">—</span>
+    <button class="btn ghost chico" id="btnModoDocente" hidden>Modo docente</button>
   </div>
 </div>
 
@@ -92,6 +93,7 @@
         <span class="chip" id="pregTema"></span>
         <button class="btn ghost chico" id="btnMarcar" aria-pressed="false">Marcar para revisar</button>
       </div>
+      <div class="ref" id="pregRef" hidden></div>
       <p class="enunciado" id="pregTexto"></p>
       <fieldset class="opciones" id="opciones">
         <legend class="oculto">Opciones de respuesta</legend>
@@ -104,6 +106,7 @@
         <span class="idq" id="desId"></span>
         <button class="btn ghost chico" id="btnMarcarB" aria-pressed="false">Marcar para revisar</button>
       </div>
+      <div class="ref" id="desRef" hidden></div>
       <p class="enunciado" id="desTexto"></p>
       <label class="field">Tu respuesta
         <textarea id="desRespuesta" rows="14" placeholder="Desarrollá tu respuesta citando evidencia del TP (artefacto, ID o sección, versión o fecha)…"></textarea>
@@ -117,21 +120,35 @@
     </div>
   </section>
 
-  <!-- ======================= RESUMEN ======================= -->
+  <!-- ======================= RESUMEN (con clave docente) ======================= -->
   <section id="vista-resumen" hidden>
-    <div class="card">
-      <h2>Resumen antes de confirmar</h2>
-      <p class="hint">Revisá el estado de los 25 ítems. Podés volver a cualquiera antes de entregar.</p>
-      <div id="blancos" class="aviso" hidden></div>
-      <div class="tabla-scroll">
-        <table class="tabla">
-          <thead><tr><th>#</th><th>Ítem</th><th>Parte</th><th>Estado</th><th>Ir</th></tr></thead>
-          <tbody id="tablaResumen"></tbody>
-        </table>
-      </div>
+    <div class="card" id="gate">
+      <h2>Resumen y confirmación</h2>
+      <p class="hint">Para ver el resumen y confirmar la entrega, el profesor debe ingresar su clave.
+        Con esa clave también se habilitan la nota y los resultados.</p>
       <div class="acciones">
-        <button class="btn ghost" id="btnVolverExamen">← Volver al examen</button>
-        <button class="btn" id="btnConfirmar">Confirmar entrega</button>
+        <input id="claveDocente" type="password" autocomplete="off" placeholder="Clave docente"
+               style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:220px">
+        <button class="btn" id="btnDesbloquear">Desbloquear</button>
+      </div>
+      <div id="gateMsg" class="hint"></div>
+    </div>
+
+    <div id="resumenContenido" hidden>
+      <div class="card">
+        <h2>Resumen antes de confirmar</h2>
+        <p class="hint">Revisá el estado de los 25 ítems. Podés volver a cualquiera antes de entregar.</p>
+        <div id="blancos" class="aviso" hidden></div>
+        <div class="tabla-scroll">
+          <table class="tabla">
+            <thead><tr><th>#</th><th>Ítem</th><th>Parte</th><th>Estado</th><th>Ir</th></tr></thead>
+            <tbody id="tablaResumen"></tbody>
+          </table>
+        </div>
+        <div class="acciones">
+          <button class="btn ghost" id="btnVolverExamen">← Volver al examen</button>
+          <button class="btn" id="btnConfirmar">Confirmar entrega</button>
+        </div>
       </div>
     </div>
   </section>
@@ -151,6 +168,30 @@
     <div class="card">
       <h2>Detalle de lo entregado</h2>
       <div id="detalleEntrega"></div>
+    </div>
+  </section>
+
+  <!-- ======================= MODO DOCENTE ======================= -->
+  <section id="vista-docente" hidden>
+    <div class="card">
+      <h2>Modo docente · nota y resultados</h2>
+      <p class="hint">Cargá el <b>JSON de entrega</b> del alumno: se corrige acá mismo, en este navegador,
+        contra la clave de la cátedra. Nada se envía a ningún servidor.</p>
+      <div class="acciones">
+        <input type="file" id="docArchivo" accept=".json,application/json" multiple>
+        <button class="btn" id="docCorregir">Corregir lo pegado</button>
+        <button class="btn ghost" id="docCsv">Exportar CSV</button>
+        <button class="btn ghost" id="docMd">Informe .md</button>
+        <button class="btn ghost" id="docLimpiar">Vaciar listado</button>
+      </div>
+      <textarea id="docPegado" placeholder="…o pegá acá el JSON de una entrega" style="margin-top:10px;min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px"></textarea>
+      <div id="docMensajes"></div>
+      <p class="hint" id="docBaremo"></p>
+    </div>
+    <div id="docPanel"></div>
+    <div class="card">
+      <h2>Entregas corregidas</h2>
+      <div id="docListado"></div>
     </div>
   </section>
 

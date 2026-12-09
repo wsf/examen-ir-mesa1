@@ -23,12 +23,36 @@ las entregas: corrige la Parte A por ID original, evalúa la Parte B con la rúb
 CSV e informe Markdown. También puede tomar el examen por **Telegram** (bot del agente
 `examenes`, skill `examen-ir-mesa1`).
 
+## Referencias de estudio por ítem
+
+Cada pregunta y cada consigna muestra, **arriba del enunciado**, su **Tema evaluado**, la
+**Clase(s)** y la **Referencia de estudio** (enlace al [sitio de cátedra](https://teo-req-uai.netlify.app/)):
+
+- **Toma cerrada** (`config.modo = "cerrada"`): la referencia se muestra como texto y el enlace se
+  habilita **al entregar**.
+- **Modo práctica** (`config.modo = "practica"`): el enlace está activo desde el inicio.
+
+## Clave docente (cierre y corrección)
+
+El **resumen**, la **confirmación de la entrega** y el panel **Modo docente** (nota y resultados)
+piden la clave de la cátedra. La clave se define al compilar y **no se guarda en el repo**:
+
+```bash
+node build.js --examen final2026 --skill <ruta-skill> --clave-docente '<clave>'
+```
+
+Con esa clave, `build.js` genera `final-2026/docente-cifrado.json` con la clave de respuestas, la
+rúbrica y el baremo cifrados (AES-256-GCM + PBKDF2-SHA256, 210.000 iteraciones). El texto plano
+nunca llega al repositorio ni a lo que descarga el navegador del alumno; se descifra en memoria, en
+el navegador del profesor, cuando escribe la clave.
+
 ## Privacidad — regla dura
 
 Todo el material docente (clave, justificaciones, baremo, rúbrica y respuestas modelo) queda
 **fuera** de lo que recibe el navegador del alumno:
 
 - `banco/clave.json`, `banco/clave-desarrollos.json` y `docente/` están en `.gitignore`.
+- La clave de respuestas viaja **cifrada** en `final-2026/docente-cifrado.json` (solo cifrado).
 - `build.js` **aborta** si detecta la cadena de la clave o cualquier campo docente
   (`"correcta":`, `"baremo":`, `"rubricaB":`, `"modelos":`) dentro de `final-2026/exam-data.js`.
 - El JSON que exporta el alumno solo contiene sus respuestas por ID original, sus textos y el

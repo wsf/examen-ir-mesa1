@@ -4,7 +4,14 @@
     "origen": "final2026",
     "caso": "C1",
     "microcaso": false,
-    "tema": "Problema, objetivo y frontera",
+    "tema": "Objetivo de negocio y frontera",
+    "clases": "2 y 5",
+    "referencia": [
+      {
+        "texto": "Clase 2: mapa de actores; Clase 5: perspectivas",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "¿Qué recorte inicial permite evaluar el objetivo y respeta la frontera acordada?",
     "opciones": {
       "A": "Medir el tiempo de carga en el portal y dejar la notificación en el proceso manual actual.",
@@ -18,7 +25,14 @@
     "origen": "final2026",
     "caso": "C1",
     "microcaso": false,
-    "tema": "Actores, elicitación, sesgo de selección",
+    "tema": "Elicitación y fuentes",
+    "clases": "2 y 6",
+    "referencia": [
+      {
+        "texto": "Clase 6: preguntas 3 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "¿Cómo averiguar si la digitalización mantendría el acceso de quienes hoy presentan documentación por partes?",
     "opciones": {
       "A": "Entrevistar a operadores y encuestar únicamente a quienes completaron el trámite.",
@@ -32,7 +46,14 @@
     "origen": "final2026",
     "caso": "C1",
     "microcaso": false,
-    "tema": "Ciclo de vida, Scrum, giro copernicano",
+    "tema": "Ciclo de vida y alcance",
+    "clases": "3",
+    "referencia": [
+      {
+        "texto": "Clase 3: preguntas 1 a 4",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "Con dos sprints de duración fija y una proyección de capacidad limitada, ¿qué decisión refleja un enfoque adaptativo de alcance variable?",
     "opciones": {
       "A": "Entregar primero recepción parcial y notificación, revisar el incremento con usuarios y reordenar las excepciones del backlog.",
@@ -46,7 +67,14 @@
     "origen": "final2026",
     "caso": "C1",
     "microcaso": false,
-    "tema": "Comunicación, lenguaje compartido y validación temprana",
+    "tema": "Comunicación y lenguaje compartido",
+    "clases": "2 y 10",
+    "referencia": [
+      {
+        "texto": "Clase 2: pregunta 7; Clase 10: preguntas 4 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "La oficina remota usa “pendiente” tanto para “falta documentación” como para “espera revisión”. ¿Qué acción reduce el riesgo de que QA pruebe el estado equivocado?",
     "opciones": {
       "A": "Usar un solo estado en la SRS y describir la diferencia en el manual del operador.",
@@ -60,7 +88,14 @@
     "origen": "final2026",
     "caso": "C2",
     "microcaso": false,
-    "tema": "RF/RNF, calidad del producto",
+    "tema": "RF y atributos de calidad",
+    "clases": "5 y 8",
+    "referencia": [
+      {
+        "texto": "Clase 5: pregunta 7; Clase 8: devolución sobre RF y RNF",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "¿Cuál es el par de requisito funcional (RF) y no funcional (RNF) que conserva el acuerdo?",
     "opciones": {
       "A": "RF: habilitar el retiro si se registra la llegada antes del vencimiento. RNF: mostrar la confirmación con p95 ≤ 2 s a 40 solicitudes/min durante 30 min.",
@@ -74,7 +109,14 @@
     "origen": "final2026",
     "caso": "C2",
     "microcaso": false,
-    "tema": "Verificabilidad, criterios y pruebas de borde",
+    "tema": "Pruebas de aceptación",
+    "clases": "3 y 9",
+    "referencia": [
+      {
+        "texto": "Clase 3: pregunta 5; Clase 9: pregunta 6",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "¿Qué par de observaciones detecta una implementación que compara la hora de atención con la hora límite o acepta indebidamente el instante exacto del vencimiento? Ejecutá los casos por separado con reservas equivalentes a R17.",
     "opciones": {
       "A": "Lunes 17:59, atendido 17:59, habilitado. Lunes 18:01, atendido 18:03, rechazado.",
@@ -88,7 +130,14 @@
     "origen": "final2026",
     "caso": "C2",
     "microcaso": true,
-    "tema": "SRS, estructura IEEE/ANSI 830",
+    "tema": "Estructura de la SRS",
+    "clases": "9",
+    "referencia": [
+      {
+        "texto": "Clase 9: índice IEEE/ANSI 830, secciones 1 y 2",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "La SRS de un préstamo de proyectores incorpora tres entradas: «Folio: identificador único del préstamo»; «la aplicación de préstamos consulta inventario externo, según el diagrama de contexto»; «el estudiante puede consultar disponibilidad», como resumen de capacidad. ¿Dónde van, en ese orden?",
     "opciones": {
       "A": "2.3 Características de usuarios; 2.2 Funciones; 1.3 Definiciones.",
@@ -103,6 +152,13 @@
     "caso": "C2",
     "microcaso": false,
     "tema": "Verificación y validación",
+    "clases": "3 y 12",
+    "referencia": [
+      {
+        "texto": "Clase 12: preguntas 1 y 2",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "Con la carga y duración pactadas, una corrida da media 1,5 s, p95 2,3 s y máximo 2,9 s. Una bibliotecaria confirma con un prototipo que el flujo le sirve. ¿Qué conclusión corresponde?",
     "opciones": {
       "A": "Cumple el RNF y el prototipo valida toda la SRS.",
@@ -116,7 +172,14 @@
     "origen": "final2026",
     "caso": "C3",
     "microcaso": false,
-    "tema": "Lenguaje del dominio, LEL, noción e impacto",
+    "tema": "Noción e impacto en el LEL",
+    "clases": "11",
+    "referencia": [
+      {
+        "texto": "Clase 11: preguntas 2, 3 y 6",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "¿Cuál es una entrada de Léxico Extendido del Lenguaje (LEL) que representa el sentido de Ventas?",
     "opciones": {
       "A": "Autorizar pedido. Noción: confirmación firmada de entrega del bulto. Impacto: Ventas habilita la preparación.",
@@ -130,7 +193,14 @@
     "origen": "final2026",
     "caso": "C3",
     "microcaso": true,
-    "tema": "Perspectivas y WRSPM",
+    "tema": "Modelo W–R–S–P–M",
+    "clases": "5",
+    "referencia": [
+      {
+        "texto": "Clase 5: pregunta 5",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "La comuna necesita que solo residentes vigentes cobren un descuento. La especificación consulta un padrón publicado cada noche. El programa lo consulta correctamente. El área informa que las bajas llegan con 72 horas de demora. ¿Qué explica que R pueda fallar aunque P cumpla S?",
     "opciones": {
       "A": "El supuesto de W sobre la actualidad del padrón no sostiene la garantía de R con esa S.",
@@ -144,7 +214,14 @@
     "origen": "final2026",
     "caso": "C3",
     "microcaso": false,
-    "tema": "LEL, circularidad y vocabulario mínimo",
+    "tema": "Principios de escritura del LEL",
+    "clases": "10 y 11",
+    "referencia": [
+      {
+        "texto": "Clase 11: pautas de redacción del LEL",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "¿Qué reformulación aplica circularidad y vocabulario mínimo al impacto “una vez expedito, se habilita su acondicionamiento”? En el LEL ya figuran “Autorizar pedido”, “Depósito” y “Preparar bulto”.",
     "opciones": {
       "A": "Al despachar el bulto, Depósito prepara el bulto.",
@@ -158,7 +235,14 @@
     "origen": "final2026",
     "caso": "C3",
     "microcaso": true,
-    "tema": "Validación, consistencia externa y sobreespecificación",
+    "tema": "Validación del modelo",
+    "clases": "12",
+    "referencia": [
+      {
+        "texto": "Clase 12: preguntas 5, 7 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "El modelo de acreditación exige impresora láser para todo ingreso. Los operadores muestran ingresos ordinarios con credencial digital y casos de contingencia con ticket. ¿Qué intervención valida mejor el alcance de esa obligación?",
     "opciones": {
       "A": "Probar una impresora láser con todos los formatos.",
@@ -172,7 +256,14 @@
     "origen": "final2026",
     "caso": "C4",
     "microcaso": false,
-    "tema": "User Stories y frontera",
+    "tema": "Historias de usuario y valor",
+    "clases": "13",
+    "referencia": [
+      {
+        "texto": "Clase 13: preguntas 1 a 3",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "¿Qué historia expresa el valor para el paciente y mantiene la responsabilidad dentro de la frontera del portal?",
     "opciones": {
       "A": "Como paciente, quiero reprogramar mi turno conservando el original hasta confirmar el nuevo, para contar con un turno mientras busco otro horario.",
@@ -186,7 +277,14 @@
     "origen": "final2026",
     "caso": "C4",
     "microcaso": false,
-    "tema": "Caso de uso, extensión y estados finales",
+    "tema": "Extensiones del caso de uso",
+    "clases": "13",
+    "referencia": [
+      {
+        "texto": "Clase 13: preguntas 4 y 5",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "En M7, el horario que el paciente seleccionó se ocupa antes de confirmar. ¿Qué extensión del caso de uso conserva las reglas?",
     "opciones": {
       "A": "Bloquear la reprogramación por haber llegado al límite de 24 horas y conservar el horario anterior.",
@@ -200,7 +298,14 @@
     "origen": "final2026",
     "caso": "C4",
     "microcaso": false,
-    "tema": "Escenarios, reglas y casos de prueba",
+    "tema": "Escenarios y reglas de negocio",
+    "clases": "13",
+    "referencia": [
+      {
+        "texto": "Clase 13: preguntas 6 a 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "¿Cuál es un escenario que somete a prueba simultáneamente la competencia por el horario y la conservación del turno original?",
     "opciones": {
       "A": "Una persona confirma un horario libre mientras otra cancela un turno diferente.",
@@ -214,7 +319,14 @@
     "origen": "final2026",
     "caso": "C4",
     "microcaso": false,
-    "tema": "Modelo en V, pruebas y validación",
+    "tema": "Modelo en V y aceptación",
+    "clases": "3 y 12",
+    "referencia": [
+      {
+        "texto": "Clase 3: preguntas 5 y 7; Clase 12: pregunta 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "Un equipo prepara la aceptación siguiendo el modelo en V. ¿Qué conjunto de evidencias cubre la obligación técnica de exclusividad y el objetivo de conservar acceso al turno?",
     "opciones": {
       "A": "Prueba unitaria del botón de confirmación y capacitación del personal sobre el portal.",
@@ -228,7 +340,14 @@
     "origen": "final2026",
     "caso": "C5",
     "microcaso": false,
-    "tema": "Priorización, restricción y dependencia",
+    "tema": "Priorización y dependencias",
+    "clases": "14",
+    "referencia": [
+      {
+        "texto": "Clase 14: preguntas 7 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "Para el próximo incremento, el objetivo acordado es avisar al responsable de stock antes del quiebre. ¿Qué alcance logra ese objetivo y respeta la capacidad y la condición de liberación?",
     "opciones": {
       "A": "Envío automático y registro auditable, posponiendo alertas.",
@@ -242,7 +361,14 @@
     "origen": "final2026",
     "caso": "C5",
     "microcaso": false,
-    "tema": "Impacto, interfaces y dependencias",
+    "tema": "Impacto de un cambio",
+    "clases": "14",
+    "referencia": [
+      {
+        "texto": "Clase 14: pregunta 3",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "Antes de decidir sobre el envío automático, ¿qué análisis de impacto es más completo?",
     "opciones": {
       "A": "Rastrear RF-07 a N-02 y su fuente; evaluar CU-03, permisos, interfaz con proveedor, criterios, pruebas y responsables afectados.",
@@ -256,7 +382,14 @@
     "origen": "final2026",
     "caso": "C5",
     "microcaso": false,
-    "tema": "Trazabilidad bidireccional, evidencia de defensa",
+    "tema": "Trazabilidad bidireccional",
+    "clases": "4 y 9",
+    "referencia": [
+      {
+        "texto": "Clase 4: pregunta 8; Clase 9: pregunta 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "La cátedra pide evidencia de trazabilidad en ambas direcciones para defender CA-07. ¿Qué demostración la satisface?",
     "opciones": {
       "A": "Leer las últimas versiones de CA-07 y RF-07 en orden cronológico y señalar que ambas se aprobaron.",
@@ -270,7 +403,14 @@
     "origen": "final2026",
     "caso": "C5",
     "microcaso": false,
-    "tema": "Gestión del cambio, línea base y CMMI",
+    "tema": "Línea base y CMMI",
+    "clases": "14",
+    "referencia": [
+      {
+        "texto": "Clase 14: CMMI y preguntas 2 y 10",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
     "texto": "El registro de cambios dice “pendiente”, el backlog marca el envío automático como comprometido y QA ya retiró CA-07. ¿Qué acción restablece la coherencia entre requisitos, planes y productos de trabajo según las prácticas de gestión vistas en CMMI y en las guías de IR?",
     "opciones": {
       "A": "Tomar el backlog como autorización y actualizar el historial y la línea base cuando se entregue.",
@@ -284,7 +424,15 @@
     "origen": "banco",
     "caso": "Clases 1 y 2 · Software, calidad, complejidad y actores",
     "microcaso": false,
-    "tema": "Clase 1, guía 1 y 3",
+    "tema": "Software y artefactos de entrega",
+    "clases": "1",
+    "referencia": [
+      {
+        "texto": "Clase 1, guía 1 y 3",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 1, guía 1 y 3",
     "texto": "Dos proveedores entregan el mismo ejecutable de facturación social. Uno entrega además la tabla vigente de exenciones y el instructivo para revertir una liquidación. Una nueva operadora debe revertir un cobro antes de las 17:00. ¿Qué conviene incluir en la revisión de entrega?",
     "opciones": {
       "A": "La identidad binaria y la fecha de compilación.",
@@ -298,7 +446,15 @@
     "origen": "banco",
     "caso": "Clases 1 y 2 · Software, calidad, complejidad y actores",
     "microcaso": false,
-    "tema": "Clase 1, guía 4 y 5",
+    "tema": "Cualidades internas",
+    "clases": "1",
+    "referencia": [
+      {
+        "texto": "Clase 1, guía 4 y 5",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 1, guía 4 y 5",
     "texto": "En admisión, los operadores completan el trámite en 35 s. Un cambio de regla obliga a tocar seis módulos. Las revisiones de cambio quedan registradas en un formulario. Si se discute el costo de corregir una regla mañana, ¿qué evidencia mide más directamente la cualidad interna relevante?",
     "opciones": {
       "A": "Tiempo de trámite en el mostrador.",
@@ -312,7 +468,15 @@
     "origen": "banco",
     "caso": "Clases 1 y 2 · Software, calidad, complejidad y actores",
     "microcaso": false,
-    "tema": "Clase 2, guía 1 y 2",
+    "tema": "Dificultad esencial",
+    "clases": "2",
+    "referencia": [
+      {
+        "texto": "Clase 2, guía 1 y 2",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 2, guía 1 y 2",
     "texto": "Dos convenios vigentes fijan distintos límites para la misma beca y una pantalla obliga a reingresar el DNI. ¿Qué intervención aborda primero la dificultad esencial?",
     "opciones": {
       "A": "Acordar con quienes aplican ambos convenios cuál prevalece en el caso de doble elegibilidad.",
@@ -326,7 +490,15 @@
     "origen": "banco",
     "caso": "Clases 1 y 2 · Software, calidad, complejidad y actores",
     "microcaso": false,
-    "tema": "Clase 2, guía 3, 5, 6 y 8",
+    "tema": "Perspectivas y actores",
+    "clases": "2",
+    "referencia": [
+      {
+        "texto": "Clase 2, guía 3, 5, 6 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 2, guía 3, 5, 6 y 8",
     "texto": "La gerencia aprueba políticas, operadores registran excepciones y solicitantes reciben los rechazos. El diagrama de gerencia excluye excepciones. ¿Qué revisión permite usarlo para especificar rechazos?",
     "opciones": {
       "A": "Aprobarlo con gerencia y usarlo para todos los propósitos.",
@@ -340,7 +512,15 @@
     "origen": "banco",
     "caso": "Clases 3 y 4 · Ciclo de vida y proceso de IR",
     "microcaso": false,
-    "tema": "Clase 3, guía 1 y 2",
+    "tema": "RUP e iteraciones",
+    "clases": "3",
+    "referencia": [
+      {
+        "texto": "Clase 3, guía 1 y 2",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 3, guía 1 y 2",
     "texto": "En RUP, iniciación definió la visión de reintegros. En elaboración un prototipo mostró que el padrón no permite identificar personas a cargo. ¿Qué decisión aprovecha la iteración?",
     "opciones": {
       "A": "Cerrar la arquitectura y mover la discrepancia a transición.",
@@ -354,7 +534,15 @@
     "origen": "banco",
     "caso": "Clases 3 y 4 · Ciclo de vida y proceso de IR",
     "microcaso": false,
-    "tema": "Clase 3, guía 5 y 8",
+    "tema": "Modelo en V y pruebas",
+    "clases": "3",
+    "referencia": [
+      {
+        "texto": "Clase 3, guía 5 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 3, guía 5 y 8",
     "texto": "El requisito exige que el pago duplicado nunca genere un segundo recibo. La revisión detecta que el criterio prueba dos pagos diferentes. ¿Qué cambio alinea especificación y prueba?",
     "opciones": {
       "A": "Mantener el mismo identificador de pago en dos intentos y comprobar que exista un único recibo.",
@@ -368,7 +556,15 @@
     "origen": "banco",
     "caso": "Clases 3 y 4 · Ciclo de vida y proceso de IR",
     "microcaso": false,
-    "tema": "Clase 4, guía 1, 2 y 6",
+    "tema": "Loucopoulos y retroalimentación",
+    "clases": "4",
+    "referencia": [
+      {
+        "texto": "Clase 4, guía 1, 2 y 6",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 4, guía 1, 2 y 6",
     "texto": "Al validar el modelo de retiro remoto, una operadora muestra un caso en que el pedido cambia de titular. ¿Qué recorrido sigue el hallazgo en el ciclo de Loucopoulos?",
     "opciones": {
       "A": "Registrar el hallazgo como defecto de implementación y congelar el modelo.",
@@ -382,7 +578,15 @@
     "origen": "banco",
     "caso": "Clases 3 y 4 · Ciclo de vida y proceso de IR",
     "microcaso": false,
-    "tema": "Clase 4, guía 4, 7 y 8",
+    "tema": "Trazabilidad del cambio",
+    "clases": "4",
+    "referencia": [
+      {
+        "texto": "Clase 4, guía 4, 7 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 4, guía 4, 7 y 8",
     "texto": "Una ordenanza cambia la edad mínima de una bonificación. La SRS enlaza la regla con la norma y con dos pruebas. ¿Qué recorrido localiza el cambio y sus efectos?",
     "opciones": {
       "A": "Desde las pruebas a la interfaz y del diseño a los responsables.",
@@ -396,7 +600,15 @@
     "origen": "banco",
     "caso": "Clases 5 y 6 · Perspectivas, WRSPM y elicitación",
     "microcaso": false,
-    "tema": "Clase 5, guía 4 y 5",
+    "tema": "W–R–S–P–M",
+    "clases": "5",
+    "referencia": [
+      {
+        "texto": "Clase 5, guía 4 y 5",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 5, guía 4 y 5",
     "texto": "La comuna necesita que solo residentes vigentes cobren un descuento. La especificación consulta un padrón publicado cada noche. El programa lo consulta correctamente. El área informa que las bajas llegan con 72 horas de demora. ¿Qué explica que R pueda fallar aunque P cumpla S?",
     "opciones": {
       "A": "Falló M por consultar el padrón cada noche.",
@@ -410,7 +622,15 @@
     "origen": "banco",
     "caso": "Clases 5 y 6 · Perspectivas, WRSPM y elicitación",
     "microcaso": false,
-    "tema": "Clase 5, guía 2 y 8",
+    "tema": "Necesidad e hipótesis",
+    "clases": "5",
+    "referencia": [
+      {
+        "texto": "Clase 5, guía 2 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 5, guía 2 y 8",
     "texto": "Ventas quiere una app. En 18 reclamos, 15 mencionan falta de confirmación y 3, demora. Los clientes esperan obtener un comprobante sin tener que llamar. ¿Qué hipótesis conviene probar primero?",
     "opciones": {
       "A": "La falta de confirmación impulsa las llamadas; ofrecer comprobante por el canal actual debería reducirlas.",
@@ -424,7 +644,15 @@
     "origen": "banco",
     "caso": "Clases 5 y 6 · Perspectivas, WRSPM y elicitación",
     "microcaso": false,
-    "tema": "Clase 6, guía 4 y 5",
+    "tema": "Entrevista abierta y estructurada",
+    "clases": "6",
+    "referencia": [
+      {
+        "texto": "Clase 6, guía 4 y 5",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 6, guía 4 y 5",
     "texto": "La supervisora desconoce qué criterios informales usa cada turno para aprobar excepciones. Después quiere comparar respuestas sobre cuatro excepciones ya identificadas. ¿Qué secuencia sirve?",
     "opciones": {
       "A": "Encuesta cerrada para descubrir reglas y ranking libre para medir diferencias.",
@@ -438,7 +666,15 @@
     "origen": "banco",
     "caso": "Clases 5 y 6 · Perspectivas, WRSPM y elicitación",
     "microcaso": false,
-    "tema": "Clase 6, guía 6 a 8",
+    "tema": "Survey y muestreo",
+    "clases": "6",
+    "referencia": [
+      {
+        "texto": "Clase 6, guía 6 a 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 6, guía 6 a 8",
     "texto": "Se quiere estimar la tasa de abandono entre postulantes, incluidos quienes empiezan en papel. Un formulario voluntario se envió solo a quienes terminaron online. ¿Qué diseño mejora la estimación?",
     "opciones": {
       "A": "Más preguntas para que el formulario voluntario produzca resultados representativos.",
@@ -452,7 +688,15 @@
     "origen": "banco",
     "caso": "Clases 8 y 9 · Devolución del parcial y SRS",
     "microcaso": false,
-    "tema": "Clases 8 y 9, índice IEEE/ANSI 830 trabajado",
+    "tema": "Índice IEEE/ANSI 830",
+    "clases": "8 y 9",
+    "referencia": [
+      {
+        "texto": "Clases 8 y 9, índice IEEE/ANSI 830 trabajado",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clases 8 y 9, índice IEEE/ANSI 830 trabajado",
     "texto": "La SRS de un préstamo de proyectores incorpora tres entradas: «Folio: identificador único del préstamo»; «la aplicación de préstamos consulta inventario externo, según el diagrama de contexto»; «el estudiante puede consultar disponibilidad», como resumen de capacidad. ¿Dónde van, en ese orden?",
     "opciones": {
       "A": "1.3 Definiciones; 2.1 Perspectiva; 2.2 Funciones del producto.",
@@ -466,7 +710,15 @@
     "origen": "banco",
     "caso": "Clases 8 y 9 · Devolución del parcial y SRS",
     "microcaso": false,
-    "tema": "Clase 9, guía 3 a 6",
+    "tema": "Completitud de la SRS",
+    "clases": "9",
+    "referencia": [
+      {
+        "texto": "Clase 9, guía 3 a 6",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 9, guía 3 a 6",
     "texto": "La SRS coincide con todas las reglas confirmadas, pero no indica qué pasa si el lector no reconoce el documento. En operación ya ocurrieron 19 rechazos de lectura. ¿Cuál es el defecto demostrado?",
     "opciones": {
       "A": "Inconsistencia interna entre dos requisitos de lectura.",
@@ -480,7 +732,15 @@
     "origen": "banco",
     "caso": "Clases 8 y 9 · Devolución del parcial y SRS",
     "microcaso": false,
-    "tema": "Clase 8, devolución sobre RNF",
+    "tema": "Verificación de un RNF",
+    "clases": "8",
+    "referencia": [
+      {
+        "texto": "Clase 8, devolución sobre RNF",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 8, devolución sobre RNF",
     "texto": "Para 60 cargas por minuto durante 20 min, se exige que el 95 % de las confirmaciones aparezca en 3 s o menos. Las tres últimas corridas tienen 97 %, 94 % y 96 %. Si cada corrida debe cumplir, ¿cómo se registra?",
     "opciones": {
       "A": "Cumple, porque el promedio supera 95 %.",
@@ -494,7 +754,15 @@
     "origen": "banco",
     "caso": "Clases 8 y 9 · Devolución del parcial y SRS",
     "microcaso": false,
-    "tema": "Clase 9, guía 7 y 8",
+    "tema": "Modificabilidad y trazabilidad",
+    "clases": "9",
+    "referencia": [
+      {
+        "texto": "Clase 9, guía 7 y 8",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 9, guía 7 y 8",
     "texto": "Una política cambia el máximo de 2 a 3 reservas. La cifra aparece en una regla identificada, dos copias sin vínculo y cuatro pruebas derivadas de la regla. ¿Qué medida deja mejor preparada la edición siguiente?",
     "opciones": {
       "A": "Reemplazar todo número 2 por 3 en los documentos.",
@@ -508,7 +776,15 @@
     "origen": "banco",
     "caso": "Clases 10 y 11 · Lenguaje del dominio y LEL",
     "microcaso": false,
-    "tema": "Clase 10, guía 4 a 9",
+    "tema": "Oraciones núcleo y ambigüedad",
+    "clases": "10",
+    "referencia": [
+      {
+        "texto": "Clase 10, guía 4 a 9",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 10, guía 4 a 9",
     "texto": "Recepción lee «será liberado rápidamente tras su revisión». Allí «liberar» significa habilitar; en caja, significa devolver dinero. Se confirma que recepción habilita el retiro hasta 5 min después de revisar documentación. ¿Qué redacción captura ese acuerdo?",
     "opciones": {
       "A": "El retiro será liberado en un lapso razonable tras revisión.",
@@ -522,7 +798,15 @@
     "origen": "banco",
     "caso": "Clases 10 y 11 · Lenguaje del dominio y LEL",
     "microcaso": false,
-    "tema": "Clase 10, guía 9 y 10",
+    "tema": "Transferencia de conocimiento",
+    "clases": "10",
+    "referencia": [
+      {
+        "texto": "Clase 10, guía 9 y 10",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 10, guía 9 y 10",
     "texto": "En un relevo se reemplazó «expediente ingresado» por «expediente admitido». Casos ingresados con documentos faltantes aún no están admitidos. ¿Qué confirma la transferencia de conocimiento?",
     "opciones": {
       "A": "Pedir al equipo receptor que aplique ambos términos a expedientes concretos y contrastar el resultado con el equipo emisor y operaciones.",
@@ -536,7 +820,15 @@
     "origen": "banco",
     "caso": "Clases 10 y 11 · Lenguaje del dominio y LEL",
     "microcaso": false,
-    "tema": "Clase 11, guía 1, 6 y 7",
+    "tema": "Ontología y glosario",
+    "clases": "11",
+    "referencia": [
+      {
+        "texto": "Clase 11, guía 1, 6 y 7",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 11, guía 1, 6 y 7",
     "texto": "La cátedra pide representar qué documentos pueden acreditar domicilio, qué entidad los emite y qué tipos caducan. ¿Qué artefacto responde a las consultas de relación?",
     "opciones": {
       "A": "Diccionario general con las acepciones de domicilio.",
@@ -550,7 +842,15 @@
     "origen": "banco",
     "caso": "Clases 10 y 11 · Lenguaje del dominio y LEL",
     "microcaso": false,
-    "tema": "Clase 11, guía 3, 6 y 9",
+    "tema": "Noción e impacto de un estado",
+    "clases": "11",
+    "referencia": [
+      {
+        "texto": "Clase 11, guía 3, 6 y 9",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 11, guía 3, 6 y 9",
     "texto": "En el LEL, «Estado observado» corresponde a expediente con documentación incompleta. Mientras permanece así, Mesa de Entrada solicita subsanación. ¿Qué par expresa noción e impacto?",
     "opciones": {
       "A": "Noción: solicitar subsanación. Impacto: expediente con documentación incompleta.",
@@ -564,7 +864,15 @@
     "origen": "banco",
     "caso": "Clases 12 a 14 · Validación, comportamiento y gestión",
     "microcaso": false,
-    "tema": "Clase 12, guía 5 y 7 a 10",
+    "tema": "Prototipos de validación",
+    "clases": "12",
+    "referencia": [
+      {
+        "texto": "Clase 12, guía 5 y 7 a 10",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 12, guía 5 y 7 a 10",
     "texto": "El modelo de acreditación exige impresora láser para todo ingreso. Los operadores muestran ingresos ordinarios con credencial digital y casos de contingencia con ticket. ¿Qué intervención valida mejor el alcance de esa obligación?",
     "opciones": {
       "A": "Probar una impresora láser con todos los formatos.",
@@ -578,7 +886,15 @@
     "origen": "banco",
     "caso": "Clases 12 a 14 · Validación, comportamiento y gestión",
     "microcaso": false,
-    "tema": "Clase 13, guía 4 a 10",
+    "tema": "Escenarios y flujos",
+    "clases": "13",
+    "referencia": [
+      {
+        "texto": "Clase 13, guía 4 a 10",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 13, guía 4 a 10",
     "texto": "Para completar un retiro, hay dos medios válidos para acreditar identidad. Si ninguno acredita, el sistema termina sin entregar. ¿Cómo se modela?",
     "opciones": {
       "A": "Ambos medios son excepciones porque usan recursos distintos.",
@@ -592,7 +908,15 @@
     "origen": "banco",
     "caso": "Clases 12 a 14 · Validación, comportamiento y gestión",
     "microcaso": false,
-    "tema": "Clase 14, guía 1 a 6 y 10",
+    "tema": "Línea base y registro de decisiones",
+    "clases": "14",
+    "referencia": [
+      {
+        "texto": "Clase 14, guía 1 a 6 y 10",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 14, guía 1 a 6 y 10",
     "texto": "La línea base fija que dos revisores deben autorizar una devolución. Un pedido de cambio a un revisor fue rechazado por auditoría, y reaparece en el sprint siguiente. ¿Qué evidencia utilizar primero?",
     "opciones": {
       "A": "La última historia del sprint, porque es el documento más reciente.",
@@ -606,7 +930,15 @@
     "origen": "banco",
     "caso": "Clases 12 a 14 · Validación, comportamiento y gestión",
     "microcaso": false,
-    "tema": "Clase 14, guía 6 a 9",
+    "tema": "Priorización y dependencias",
+    "clases": "14",
+    "referencia": [
+      {
+        "texto": "Clase 14, guía 6 a 9",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "subtitulo": "Clase 14, guía 6 a 9",
     "texto": "Un sistema de depósito necesita cancelar órdenes sin borrar su historial. Quedan 5 puntos. Cancelación cuesta 3, historial auditable obligatorio cuesta 2, y exportar el historial a PDF cuesta 2. ¿Qué selección entrega la capacidad acordada y respeta la dependencia?",
     "opciones": {
       "A": "Cancelación e historial auditable.",

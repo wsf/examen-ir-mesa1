@@ -13,12 +13,18 @@ const EXAM = {
     "asignatura": "Ingeniería de Requerimientos",
     "examen": "Examen Final · Mesa 1",
     "profesor": "Alejandro Sartorio",
-    "sede": "Rosario"
+    "sede": "Rosario",
+    "sitio": "https://teo-req-uai.netlify.app/"
   },
   "config": {
     "fecha": "____ / ____ / 2026",
     "duracion_min": 120,
     "puntaje_aprobacion": 6,
+    "modo": "cerrada",
+    "referencias": {
+      "mostrar": true,
+      "enlazar_al_entregar": true
+    },
     "politica_ia": "Uso de IA permitido solo como apoyo de redacción; las respuestas deben citar evidencia del TP del equipo. Declarar su uso al final de cada consigna."
   },
   "consigna": "Resolvé las 20 preguntas de opción múltiple. Marcá una sola respuesta por pregunta y usá los datos del caso correspondiente. Respondé las cinco consignas de desarrollo en forma individual, con evidencia del TP que entregó tu equipo. Identificá cada artefacto con su ID o nombre de sección y la versión o fecha que figure en la entrega. Si el artefacto falta, indicá el faltante y distinguí tu propuesta nueva de la evidencia disponible. Usá referencias internas y anonimización para evitar copiar datos personales.",
@@ -56,7 +62,14 @@ const EXAM = {
       "id": "A01",
       "caso": "C1",
       "microcaso": false,
-      "tema": "Problema, objetivo y frontera",
+      "tema": "Objetivo de negocio y frontera",
+      "clases": "2 y 5",
+      "referencia": [
+        {
+          "texto": "Clase 2: mapa de actores; Clase 5: perspectivas",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "¿Qué recorte inicial permite evaluar el objetivo y respeta la frontera acordada?",
       "opciones": {
         "A": "Medir el tiempo de carga en el portal y dejar la notificación en el proceso manual actual.",
@@ -70,7 +83,14 @@ const EXAM = {
       "id": "A02",
       "caso": "C1",
       "microcaso": false,
-      "tema": "Actores, elicitación, sesgo de selección",
+      "tema": "Elicitación y fuentes",
+      "clases": "2 y 6",
+      "referencia": [
+        {
+          "texto": "Clase 6: preguntas 3 y 8",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "¿Cómo averiguar si la digitalización mantendría el acceso de quienes hoy presentan documentación por partes?",
       "opciones": {
         "A": "Entrevistar a operadores y encuestar únicamente a quienes completaron el trámite.",
@@ -84,7 +104,14 @@ const EXAM = {
       "id": "A03",
       "caso": "C1",
       "microcaso": false,
-      "tema": "Ciclo de vida, Scrum, giro copernicano",
+      "tema": "Ciclo de vida y alcance",
+      "clases": "3",
+      "referencia": [
+        {
+          "texto": "Clase 3: preguntas 1 a 4",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "Con dos sprints de duración fija y una proyección de capacidad limitada, ¿qué decisión refleja un enfoque adaptativo de alcance variable?",
       "opciones": {
         "A": "Entregar primero recepción parcial y notificación, revisar el incremento con usuarios y reordenar las excepciones del backlog.",
@@ -98,7 +125,14 @@ const EXAM = {
       "id": "A04",
       "caso": "C1",
       "microcaso": false,
-      "tema": "Comunicación, lenguaje compartido y validación temprana",
+      "tema": "Comunicación y lenguaje compartido",
+      "clases": "2 y 10",
+      "referencia": [
+        {
+          "texto": "Clase 2: pregunta 7; Clase 10: preguntas 4 y 8",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "La oficina remota usa “pendiente” tanto para “falta documentación” como para “espera revisión”. ¿Qué acción reduce el riesgo de que QA pruebe el estado equivocado?",
       "opciones": {
         "A": "Usar un solo estado en la SRS y describir la diferencia en el manual del operador.",
@@ -112,7 +146,14 @@ const EXAM = {
       "id": "A05",
       "caso": "C2",
       "microcaso": false,
-      "tema": "RF/RNF, calidad del producto",
+      "tema": "RF y atributos de calidad",
+      "clases": "5 y 8",
+      "referencia": [
+        {
+          "texto": "Clase 5: pregunta 7; Clase 8: devolución sobre RF y RNF",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "¿Cuál es el par de requisito funcional (RF) y no funcional (RNF) que conserva el acuerdo?",
       "opciones": {
         "A": "RF: habilitar el retiro si se registra la llegada antes del vencimiento. RNF: mostrar la confirmación con p95 ≤ 2 s a 40 solicitudes/min durante 30 min.",
@@ -126,7 +167,14 @@ const EXAM = {
       "id": "A06",
       "caso": "C2",
       "microcaso": false,
-      "tema": "Verificabilidad, criterios y pruebas de borde",
+      "tema": "Pruebas de aceptación",
+      "clases": "3 y 9",
+      "referencia": [
+        {
+          "texto": "Clase 3: pregunta 5; Clase 9: pregunta 6",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "¿Qué par de observaciones detecta una implementación que compara la hora de atención con la hora límite o acepta indebidamente el instante exacto del vencimiento? Ejecutá los casos por separado con reservas equivalentes a R17.",
       "opciones": {
         "A": "Lunes 17:59, atendido 17:59, habilitado. Lunes 18:01, atendido 18:03, rechazado.",
@@ -140,7 +188,14 @@ const EXAM = {
       "id": "A07",
       "caso": "C2",
       "microcaso": true,
-      "tema": "SRS, estructura IEEE/ANSI 830",
+      "tema": "Estructura de la SRS",
+      "clases": "9",
+      "referencia": [
+        {
+          "texto": "Clase 9: índice IEEE/ANSI 830, secciones 1 y 2",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "La SRS de un préstamo de proyectores incorpora tres entradas: «Folio: identificador único del préstamo»; «la aplicación de préstamos consulta inventario externo, según el diagrama de contexto»; «el estudiante puede consultar disponibilidad», como resumen de capacidad. ¿Dónde van, en ese orden?",
       "opciones": {
         "A": "2.3 Características de usuarios; 2.2 Funciones; 1.3 Definiciones.",
@@ -155,6 +210,13 @@ const EXAM = {
       "caso": "C2",
       "microcaso": false,
       "tema": "Verificación y validación",
+      "clases": "3 y 12",
+      "referencia": [
+        {
+          "texto": "Clase 12: preguntas 1 y 2",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "Con la carga y duración pactadas, una corrida da media 1,5 s, p95 2,3 s y máximo 2,9 s. Una bibliotecaria confirma con un prototipo que el flujo le sirve. ¿Qué conclusión corresponde?",
       "opciones": {
         "A": "Cumple el RNF y el prototipo valida toda la SRS.",
@@ -168,7 +230,14 @@ const EXAM = {
       "id": "A09",
       "caso": "C3",
       "microcaso": false,
-      "tema": "Lenguaje del dominio, LEL, noción e impacto",
+      "tema": "Noción e impacto en el LEL",
+      "clases": "11",
+      "referencia": [
+        {
+          "texto": "Clase 11: preguntas 2, 3 y 6",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "¿Cuál es una entrada de Léxico Extendido del Lenguaje (LEL) que representa el sentido de Ventas?",
       "opciones": {
         "A": "Autorizar pedido. Noción: confirmación firmada de entrega del bulto. Impacto: Ventas habilita la preparación.",
@@ -182,7 +251,14 @@ const EXAM = {
       "id": "A10",
       "caso": "C3",
       "microcaso": true,
-      "tema": "Perspectivas y WRSPM",
+      "tema": "Modelo W–R–S–P–M",
+      "clases": "5",
+      "referencia": [
+        {
+          "texto": "Clase 5: pregunta 5",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "La comuna necesita que solo residentes vigentes cobren un descuento. La especificación consulta un padrón publicado cada noche. El programa lo consulta correctamente. El área informa que las bajas llegan con 72 horas de demora. ¿Qué explica que R pueda fallar aunque P cumpla S?",
       "opciones": {
         "A": "El supuesto de W sobre la actualidad del padrón no sostiene la garantía de R con esa S.",
@@ -196,7 +272,14 @@ const EXAM = {
       "id": "A11",
       "caso": "C3",
       "microcaso": false,
-      "tema": "LEL, circularidad y vocabulario mínimo",
+      "tema": "Principios de escritura del LEL",
+      "clases": "10 y 11",
+      "referencia": [
+        {
+          "texto": "Clase 11: pautas de redacción del LEL",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "¿Qué reformulación aplica circularidad y vocabulario mínimo al impacto “una vez expedito, se habilita su acondicionamiento”? En el LEL ya figuran “Autorizar pedido”, “Depósito” y “Preparar bulto”.",
       "opciones": {
         "A": "Al despachar el bulto, Depósito prepara el bulto.",
@@ -210,7 +293,14 @@ const EXAM = {
       "id": "A12",
       "caso": "C3",
       "microcaso": true,
-      "tema": "Validación, consistencia externa y sobreespecificación",
+      "tema": "Validación del modelo",
+      "clases": "12",
+      "referencia": [
+        {
+          "texto": "Clase 12: preguntas 5, 7 y 8",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "El modelo de acreditación exige impresora láser para todo ingreso. Los operadores muestran ingresos ordinarios con credencial digital y casos de contingencia con ticket. ¿Qué intervención valida mejor el alcance de esa obligación?",
       "opciones": {
         "A": "Probar una impresora láser con todos los formatos.",
@@ -224,7 +314,14 @@ const EXAM = {
       "id": "A13",
       "caso": "C4",
       "microcaso": false,
-      "tema": "User Stories y frontera",
+      "tema": "Historias de usuario y valor",
+      "clases": "13",
+      "referencia": [
+        {
+          "texto": "Clase 13: preguntas 1 a 3",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "¿Qué historia expresa el valor para el paciente y mantiene la responsabilidad dentro de la frontera del portal?",
       "opciones": {
         "A": "Como paciente, quiero reprogramar mi turno conservando el original hasta confirmar el nuevo, para contar con un turno mientras busco otro horario.",
@@ -238,7 +335,14 @@ const EXAM = {
       "id": "A14",
       "caso": "C4",
       "microcaso": false,
-      "tema": "Caso de uso, extensión y estados finales",
+      "tema": "Extensiones del caso de uso",
+      "clases": "13",
+      "referencia": [
+        {
+          "texto": "Clase 13: preguntas 4 y 5",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "En M7, el horario que el paciente seleccionó se ocupa antes de confirmar. ¿Qué extensión del caso de uso conserva las reglas?",
       "opciones": {
         "A": "Bloquear la reprogramación por haber llegado al límite de 24 horas y conservar el horario anterior.",
@@ -252,7 +356,14 @@ const EXAM = {
       "id": "A15",
       "caso": "C4",
       "microcaso": false,
-      "tema": "Escenarios, reglas y casos de prueba",
+      "tema": "Escenarios y reglas de negocio",
+      "clases": "13",
+      "referencia": [
+        {
+          "texto": "Clase 13: preguntas 6 a 8",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "¿Cuál es un escenario que somete a prueba simultáneamente la competencia por el horario y la conservación del turno original?",
       "opciones": {
         "A": "Una persona confirma un horario libre mientras otra cancela un turno diferente.",
@@ -266,7 +377,14 @@ const EXAM = {
       "id": "A16",
       "caso": "C4",
       "microcaso": false,
-      "tema": "Modelo en V, pruebas y validación",
+      "tema": "Modelo en V y aceptación",
+      "clases": "3 y 12",
+      "referencia": [
+        {
+          "texto": "Clase 3: preguntas 5 y 7; Clase 12: pregunta 8",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "Un equipo prepara la aceptación siguiendo el modelo en V. ¿Qué conjunto de evidencias cubre la obligación técnica de exclusividad y el objetivo de conservar acceso al turno?",
       "opciones": {
         "A": "Prueba unitaria del botón de confirmación y capacitación del personal sobre el portal.",
@@ -280,7 +398,14 @@ const EXAM = {
       "id": "A17",
       "caso": "C5",
       "microcaso": false,
-      "tema": "Priorización, restricción y dependencia",
+      "tema": "Priorización y dependencias",
+      "clases": "14",
+      "referencia": [
+        {
+          "texto": "Clase 14: preguntas 7 y 8",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "Para el próximo incremento, el objetivo acordado es avisar al responsable de stock antes del quiebre. ¿Qué alcance logra ese objetivo y respeta la capacidad y la condición de liberación?",
       "opciones": {
         "A": "Envío automático y registro auditable, posponiendo alertas.",
@@ -294,7 +419,14 @@ const EXAM = {
       "id": "A18",
       "caso": "C5",
       "microcaso": false,
-      "tema": "Impacto, interfaces y dependencias",
+      "tema": "Impacto de un cambio",
+      "clases": "14",
+      "referencia": [
+        {
+          "texto": "Clase 14: pregunta 3",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "Antes de decidir sobre el envío automático, ¿qué análisis de impacto es más completo?",
       "opciones": {
         "A": "Rastrear RF-07 a N-02 y su fuente; evaluar CU-03, permisos, interfaz con proveedor, criterios, pruebas y responsables afectados.",
@@ -308,7 +440,14 @@ const EXAM = {
       "id": "A19",
       "caso": "C5",
       "microcaso": false,
-      "tema": "Trazabilidad bidireccional, evidencia de defensa",
+      "tema": "Trazabilidad bidireccional",
+      "clases": "4 y 9",
+      "referencia": [
+        {
+          "texto": "Clase 4: pregunta 8; Clase 9: pregunta 8",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "La cátedra pide evidencia de trazabilidad en ambas direcciones para defender CA-07. ¿Qué demostración la satisface?",
       "opciones": {
         "A": "Leer las últimas versiones de CA-07 y RF-07 en orden cronológico y señalar que ambas se aprobaron.",
@@ -322,7 +461,14 @@ const EXAM = {
       "id": "A20",
       "caso": "C5",
       "microcaso": false,
-      "tema": "Gestión del cambio, línea base y CMMI",
+      "tema": "Línea base y CMMI",
+      "clases": "14",
+      "referencia": [
+        {
+          "texto": "Clase 14: CMMI y preguntas 2 y 10",
+          "url": "https://teo-req-uai.netlify.app/"
+        }
+      ],
       "texto": "El registro de cambios dice “pendiente”, el backlog marca el envío automático como comprometido y QA ya retiró CA-07. ¿Qué acción restablece la coherencia entre requisitos, planes y productos de trabajo según las prácticas de gestión vistas en CMMI y en las guías de IR?",
       "opciones": {
         "A": "Tomar el backlog como autorización y actualizar el historial y la línea base cuando se entregue.",
@@ -336,26 +482,86 @@ const EXAM = {
     {
       "id": "B01",
       "titulo": "B01 · Alcance, actores y elicitación",
+      "tema": "Alcance, actores y elicitación",
+      "clases": "2, 4 y 6",
+      "referencia": [
+        {
+          "texto": "Clases 2, 4 y 6: actores, dominios y técnicas; TP etapas 1 a 3",
+          "url": "https://teo-req-uai.netlify.app/"
+        },
+        {
+          "texto": "TP Integrador",
+          "url": "https://teo-req-uai.netlify.app/tp-integrador.html"
+        }
+      ],
       "consigna": "Citá el problema y una fuente de tu TP. Identificá un actor con poder de decisión y otro que soporte el impacto de una regla discutida. Señalá una tarea que quede de cada lado de la frontera. Formulá una hipótesis sobre el problema y proponé dos técnicas complementarias de elicitación, indicando con quién o con qué fuentes las aplicarías y qué hallazgo te haría modificar el alcance."
     },
     {
       "id": "B02",
       "titulo": "B02 · Lenguaje, requisitos y calidad",
+      "tema": "Lenguaje, requisitos y calidad",
+      "clases": "5, 9 y 11",
+      "referencia": [
+        {
+          "texto": "Clases 5, 9 y 11: WRSPM, verificabilidad y LEL; TP etapas 4 a 6",
+          "url": "https://teo-req-uai.netlify.app/"
+        },
+        {
+          "texto": "TP Integrador",
+          "url": "https://teo-req-uai.netlify.app/tp-integrador.html"
+        }
+      ],
       "consigna": "Elegí un término de tu dominio cuya interpretación cambie una decisión. Citá un ejemplo de uso y escribí una entrada LEL con noción e impacto usando otros términos de tu léxico cuando corresponda. Derivá un RF y un RNF ligados al problema. Indicá un supuesto sobre el entorno que haga viable uno de ellos y cómo lo comprobarías. Escribí para el RF un criterio con condición y resultado observables y, para el RNF, una medida, un umbral justificado y las condiciones de medición."
     },
     {
       "id": "B03",
       "titulo": "B03 · Historia, escenario y caso de uso",
+      "tema": "Historias, escenarios y casos de uso",
+      "clases": "13",
+      "referencia": [
+        {
+          "texto": "Clase 13: plantillas y relaciones; TP etapa 7",
+          "url": "https://teo-req-uai.netlify.app/"
+        },
+        {
+          "texto": "TP Integrador",
+          "url": "https://teo-req-uai.netlify.app/tp-integrador.html"
+        }
+      ],
       "consigna": "Tomá un RF del TP y citá la evidencia que lo justifica. Escribí una historia con rol, capacidad y valor, y un escenario concreto con contexto, actores, recursos y episodios. Derivá un caso de uso del mismo objetivo con flujo principal y una excepción plausible. Especificá la condición que dispara la excepción, el estado final y una prueba de aceptación que distinguiría ambas salidas."
     },
     {
       "id": "B04",
       "titulo": "B04 · Trazabilidad, verificación y validación",
+      "tema": "Trazabilidad y validación",
+      "clases": "4, 9 y 12",
+      "referencia": [
+        {
+          "texto": "Clases 4 y 9: trazabilidad; Clase 12: técnicas; TP etapa 8",
+          "url": "https://teo-req-uai.netlify.app/"
+        },
+        {
+          "texto": "TP Integrador",
+          "url": "https://teo-req-uai.netlify.app/tp-integrador.html"
+        }
+      ],
       "consigna": "Elegí un requisito de tu TP y reconstruí su cadena fuente → necesidad → requisito → modelo → criterio → prueba. Marcá qué vínculos existen en la entrega y cuáles reconstruiste. Escribí un resultado posible que pase la verificación y que, aun así, lleve al usuario a rechazar la solución. Describí quién participaría en la validación, qué evidencia observarías y qué elemento revisarías si aparece el rechazo."
     },
     {
       "id": "B05",
       "titulo": "B05 · Gestión del cambio, priorización y defensa",
+      "tema": "Priorización, cambio y defensa",
+      "clases": "14",
+      "referencia": [
+        {
+          "texto": "Clase 14: preguntas 2, 3, 8 y 10; TP etapas 9 y 10",
+          "url": "https://teo-req-uai.netlify.app/"
+        },
+        {
+          "texto": "TP Integrador",
+          "url": "https://teo-req-uai.netlify.app/tp-integrador.html"
+        }
+      ],
       "consigna": "El responsable solicita incorporar una nueva excepción al flujo principal después de aprobar la línea base. Solo queda capacidad para esa excepción o para un requisito ya planificado. Definí la excepción en términos de tu TP, citá dos artefactos que afectaría y una dependencia concreta. Decidí qué incluir, qué posponer y quién debe aprobarlo. Explicá cómo registrarías y comunicarías la decisión y defendela con un dato del TP y una condición que podría cambiar tu prioridad."
     }
   ],
