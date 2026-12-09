@@ -22,8 +22,6 @@
   var PUNTAJE = EXAM.puntaje || { parteA_total: 4, parteA_por_acierto: 0.2, parteB_total: 6, parteB_por_consigna: 1.2 };
 
   var SECRETO = null;        // material docente descifrado (solo en memoria)
-  var ENTREGAS = [];         // entregas corregidas en el modo docente
-  var SEL = -1;
 
   /* ---------- helpers ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -141,7 +139,7 @@
 
   /* ---------- vistas ---------- */
   function vista(nombre) {
-    ["portada", "examen", "resumen", "entrega", "docente"].forEach(function (v) {
+    ["portada", "examen", "resumen", "entrega"].forEach(function (v) {
       $("#vista-" + v).hidden = (v !== nombre);
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -290,12 +288,11 @@
     desbloquear(clave).then(function (sec) {
       SECRETO = sec;
       $("#claveDocente").value = "";
-      msg.className = "hint"; msg.textContent = "✓ Clave correcta. Resumen, entrega y corrección habilitados.";
+      msg.className = "hint"; msg.textContent = "✓ Clave correcta. Ya podés confirmar la entrega y ver la corrección.";
       $("#gate").hidden = true;
       $("#resumenContenido").hidden = false;
-      $("#btnModoDocente").hidden = false;
-      $("#docBaremo").textContent = sec.baremo || "";
-      pintarResumen();
+      if (estado.entrega) { pintarEntrega(estado.payload); vista("entrega"); }
+      else { pintarResumen(); }
     }).catch(function (e) {
       msg.className = "hint aviso-rojo";
       msg.textContent = "✗ " + (e.message || "No pude desbloquear.");
@@ -410,7 +407,14 @@
     var card = $("#cardCorreccion"), caja = $("#correccion");
     if (!SECRETO) {
       card.hidden = false;
-      caja.innerHTML = '<div class="aviso">La corrección se muestra cuando el docente desbloquea con su clave.</div>';
+      caja.innerHTML = '<div class="aviso">La corrección se muestra cuando el docente ingresa su clave.</div>' +
+        '<div class="acciones"><button class="btn" id="btnPedirClave">Ingresar clave docente y corregir</button></div>';
+      var bp = $("#btnPedirClave");
+      if (bp) bp.addEventListener("click", function () {
+        vista("resumen");
+        $("#gate").hidden = false; $("#resumenContenido").hidden = true;
+        $("#claveDocente").focus();
+      });
       return;
     }
     card.hidden = false;
@@ -425,7 +429,6 @@
 
     var html = '<div class="nota">' +
       '<div><div class="big">' + aciertos + " / " + det.length + '</div><div class="lbl">Aciertos (Parte A)</div></div>' +
-      '<div><div class="big">' + n2(puntosA) + " / " + PUNTAJE.parteA_total + '</div><div class="lbl">Puntos Parte A</div></div>' +
       '<div><div class="big">' + contestadas + " / " + det.length + '</div><div class="lbl">Respondidas</div></div>' +
       '<div><div class="big">' + bCompletas + " / " + EXAM.desarrollos.length + '</div><div class="lbl">Consignas B escritas</div></div>' +
       "</div>";
@@ -445,110 +448,16 @@
           "<td class='c " + clase + "'>" + res + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
-    html += "<h3>Parte B · lo que completó</h3><div class=\"tabla-scroll\"><table class=\"tabla\">" +
-      "<thead><tr><th>Consigna</th><th>Tema</th><th>Estado</th></tr></thead><tbody>" +
-      EXAM.desarrollos.map(function (d) {
-        var t = ((p.desarrollos || {})[d.id] || "").trim();
-        var pal = t ? t.split(/\s+/).length : 0;
-        return "<tr><td>" + esc(d.id) + "</td><td>" + esc(d.tema || "") + "</td><td>" +
-          (t ? "✓ escrita (" + pal + " palabras)" : "○ en blanco") + "</td></tr>";
-      }).join("") + "</tbody></table></div>";
-    html += '<div class="acciones"><button class="btn ghost chico" id="btnIrDocente">Puntuar la Parte B en Modo docente →</button></div>';
-    caja.innerHTML = html;
-    var b = $("#btnIrDocente");
-    if (b) b.addEventListener("click", function () {
-      vista("docente");
-      if (SECRETO) { $("#docBaremo").textContent = SECRETO.baremo || ""; }
-      docIngerir(JSON.stringify(p), "entrega actual");
-    });
-  }
-
-  function descargarEntrega() {
-    var p = estado.payload || armarPayload();
-    var nombre = "entrega-" + EXAM.examenId + "-" + (p.alumno.legajo || "s-legajo") + "-" + p.comprobante.id + ".json";
-    descargar(nombre, JSON.stringify(p, null, 2));
-  }
-
-  /* ---------- modo docente: corrección ---------- */
-  function docCorregirA(payload) {
-    var resp = payload.respuestas || {};
-    return EXAM.preguntas.map(function (q) {
-      var alumno = (resp[q.id] || "").toUpperCase();
-      var correcta = ((SECRETO.clave || {})[q.id] || {}).letra;
-      return { id: q.id, n: q.n, tema: q.tema, alumno: alumno, correcta: correcta, ok: alumno === correcta };
-    });
-  }
-  function docPuntajeA(det) { return det.filter(function (d) { return d.ok; }).length * PUNTAJE.parteA_por_acierto; }
-  function docPuntajeB(ent) {
-    var r = ent.rubrica || {}, t = 0;
+    html += "<h3>Parte B · puntaje con la rúbrica</h3>";
+    var rub = (estado.entrega && estado.entrega.rubrica) || {};
     EXAM.desarrollos.forEach(function (d) {
-      var c = r[d.id] || [0, 0, 0];
-      t += Number(c[0]) + Number(c[1]) + Number(c[2]);
-    });
-    return t;
-  }
-
-  function docIngerir(texto, origen) {
-    var d;
-    try { d = JSON.parse(texto); } catch (e) { docMensaje("No pude leer el JSON (" + origen + "): " + e.message, true); return; }
-    if (!d || !d.respuestas) { docMensaje("El archivo " + origen + " no tiene el formato de entrega esperado.", true); return; }
-    var ya = -1;
-    ENTREGAS.forEach(function (e, i) {
-      if (e.payload.comprobante && d.comprobante && e.payload.comprobante.id === d.comprobante.id) ya = i;
-    });
-    if (ya >= 0) {
-      SEL = ya; docPintarEntrega(); docPintarListado();
-      docMensaje("El intento " + d.comprobante.id + " ya estaba cargado: abro la corrección existente (no lo dupliqué).");
-      return;
-    }
-    ENTREGAS.push({ payload: d, rubrica: {}, origen: origen });
-    SEL = ENTREGAS.length - 1;
-    docPintarEntrega(); docPintarListado();
-    docMensaje("Corregida la entrega de " + ((d.alumno && d.alumno.nombre) || "(sin nombre)") + " (intento " + (d.comprobante && d.comprobante.id) + ").");
-  }
-  function docMensaje(t, malo) {
-    $("#docMensajes").innerHTML = '<div class="aviso' + (malo ? " fuerte" : " calmo") + '">' + esc(t) + "</div>";
-  }
-
-  function docPintarEntrega() {
-    var e = ENTREGAS[SEL];
-    if (!e) { $("#docPanel").innerHTML = ""; return; }
-    var det = docCorregirA(e.payload);
-    var A = docPuntajeA(det), B = docPuntajeB(e), total = A + B;
-    var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 6);
-    var p = e.payload;
-
-    var html = '<div class="card"><h2>Resultado</h2>' +
-      '<div class="nota">' +
-      '<div><div class="big">' + n2(A) + " / " + PUNTAJE.parteA_total + '</div><div class="lbl">Parte A</div></div>' +
-      '<div><div class="big">' + n2(B) + " / " + PUNTAJE.parteB_total + '</div><div class="lbl">Parte B</div></div>' +
-      '<div><div class="big">' + n2(total) + " / 10</div><div class=\"lbl\">Nota</div></div>" +
-      '<div><div class="big ' + (total >= aprob ? "ok" : "bad") + '">' + (total >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
-      '</div><div class="lbl">Corte ' + aprob + "</div></div></div>";
-    html += "<p><b>" + esc((p.alumno && p.alumno.nombre) || "(sin nombre)") + "</b> · legajo " +
-      esc((p.alumno && p.alumno.legajo) || "—") + " · condición <b>" + esc((p.alumno && p.alumno.condicion) || "—") +
-      "</b> · " + esc((p.alumno && p.alumno.comision) || "—") + " · intento <code>" +
-      esc((p.comprobante && p.comprobante.id) || "") + "</code> · huella <code>" +
-      esc((p.comprobante && p.comprobante.hash) || "") + "</code> · entregado " +
-      esc(p.entregado ? new Date(p.entregado).toLocaleString("es-AR") : "—") + "</p>";
-    if (p.blancos && p.blancos.length) html += '<div class="aviso">En blanco: ' + esc(p.blancos.join(", ")) + "</div>";
-    html += "</div>";
-
-    html += '<div class="card"><h3>Parte A · ' + n2(A) + ' puntos</h3><div class="tabla-scroll"><table class="tabla">' +
-      "<thead><tr><th>#</th><th>Ítem</th><th>Tema</th><th class='c'>Alumno</th><th class='c'>Clave</th><th class='c'>Resultado</th></tr></thead><tbody>" +
-      det.map(function (d) {
-        return "<tr><td>" + d.n + "</td><td>" + d.id + "</td><td>" + esc(d.tema || "") + "</td><td class='c'>" +
-          (d.alumno || "—") + "</td><td class='c'>" + d.correcta + "</td><td class='c " + (d.ok ? "ok" : "bad") + "'>" +
-          (d.ok ? "✓ acierto" : "✗ error") + "</td></tr>";
-      }).join("") + "</tbody></table></div></div>";
-
-    html += '<div class="card"><h3>Parte B · ' + n2(B) + ' puntos (0,40 completo · 0,20 parcial · 0 incompleto por criterio)</h3>';
-    EXAM.desarrollos.forEach(function (d) {
-      var texto = (e.payload.desarrollos && e.payload.desarrollos[d.id]) || "";
-      var r = e.rubrica[d.id] || [0, 0, 0];
+      var t = ((p.desarrollos || {})[d.id] || "").trim();
+      var pal = t ? t.split(/\s+/).length : 0;
+      var r = rub[d.id] || [0, 0, 0];
       var crits = (SECRETO.rubricaB || {})[d.id] || ["Criterio 1", "Criterio 2", "Criterio 3"];
-      html += '<div class="bloque"><b>' + esc(d.titulo) + '</b><div class="hint">' + esc(d.consigna) + "</div>" +
-        '<div class="texto">' + (texto ? esc(texto) : "<i>en blanco</i>") + "</div>";
+      html += '<div class="bloque"><b>' + esc(d.id) + " · " + esc(d.tema || "") + '</b> <span class="hint">' +
+        (t ? "✓ escrita (" + pal + " palabras)" : "○ en blanco") + "</span>" +
+        '<div class="texto">' + (t ? esc(t) : "<i>en blanco</i>") + "</div>";
       crits.forEach(function (c, i) {
         html += '<div class="crit"><span>' + esc(c) + '</span><select data-id="' + d.id + '" data-c="' + i + '">' +
           [["0", "0 — falta o incorrecto"], ["0.2", "0,20 — parcial"], ["0.4", "0,40 — completo"]].map(function (o) {
@@ -559,85 +468,113 @@
       if (mod) html += "<details><summary>Ver respuesta modelo (banco docente)</summary><div class='texto'>" + esc(mod) + "</div></details>";
       html += "</div>";
     });
-    html += "</div>";
-    $("#docPanel").innerHTML = html;
-    $$("#docPanel select").forEach(function (s) {
+
+    var B = docPuntajeB({ rubrica: rub });
+    var total = puntosA + B;
+    var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 6);
+    html += '<div class="nota">' +
+      '<div><div class="big">' + n2(puntosA) + " / " + PUNTAJE.parteA_total + '</div><div class="lbl">Parte A</div></div>' +
+      '<div><div class="big">' + n2(B) + " / " + PUNTAJE.parteB_total + '</div><div class="lbl">Parte B</div></div>' +
+      '<div><div class="big">' + n2(total) + ' / 10</div><div class="lbl">Nota final</div></div>' +
+      '<div><div class="big ' + (total >= aprob ? "ok" : "bad") + '">' + (total >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
+      '</div><div class="lbl">Corte ' + aprob + "</div></div></div>";
+    html += '<div class="acciones"><button class="btn ghost" id="btnCsvEntrega">Exportar CSV</button>' +
+      '<button class="btn ghost" id="btnMdEntrega">Informe .md</button>' +
+      '<button class="btn ghost" id="btnImprimirCorr">Imprimir / PDF</button></div>';
+    caja.innerHTML = html;
+
+    $$("#correccion select").forEach(function (s) {
       s.addEventListener("change", function () {
-        var id = s.dataset.id, i = Number(s.dataset.c);
-        var arr = e.rubrica[id] || [0, 0, 0];
-        arr[i] = Number(s.value);
-        e.rubrica[id] = arr;
-        docPintarEntrega(); docPintarListado();
+        if (!estado.entrega) estado.entrega = { entregado: p.entregado, comprobante: p.comprobante };
+        if (!estado.entrega.rubrica) estado.entrega.rubrica = {};
+        var arr = estado.entrega.rubrica[s.dataset.id] || [0, 0, 0];
+        arr[Number(s.dataset.c)] = Number(s.value);
+        estado.entrega.rubrica[s.dataset.id] = arr;
+        persistir();
+        pintarCorreccion(p);
       });
     });
+    var b1 = $("#btnCsvEntrega"), b2 = $("#btnMdEntrega"), b3 = $("#btnImprimirCorr");
+    if (b1) b1.addEventListener("click", docExportarCsv);
+    if (b2) b2.addEventListener("click", docExportarMd);
+    if (b3) b3.addEventListener("click", function () { window.print(); });
   }
 
-  function docPintarListado() {
-    if (!ENTREGAS.length) { $("#docListado").innerHTML = '<p class="hint">Todavía no hay entregas cargadas.</p>'; return; }
-    var aprob = Number(SECRETO.aprobacion || 6);
-    $("#docListado").innerHTML = '<div class="tabla-scroll"><table class="tabla">' +
-      "<thead><tr><th>#</th><th>Alumno</th><th>Legajo</th><th>Condición</th><th>Intento</th><th class='c'>A</th><th class='c'>B</th><th class='c'>Nota</th><th class='c'>Estado</th><th class='c'>Ver</th></tr></thead><tbody>" +
-      ENTREGAS.map(function (e, i) {
-        var det = docCorregirA(e), A = docPuntajeA(det), B = docPuntajeB(e), t = A + B;
-        return "<tr><td>" + (i + 1) + "</td><td>" + esc((e.payload.alumno && e.payload.alumno.nombre) || "(sin nombre)") +
-          "</td><td>" + esc((e.payload.alumno && e.payload.alumno.legajo) || "—") + "</td><td>" +
-          esc((e.payload.alumno && e.payload.alumno.condicion) || "—") + "</td><td>" +
-          esc((e.payload.comprobante && e.payload.comprobante.id) || "") + "</td><td class='c'>" + n2(A) +
-          "</td><td class='c'>" + n2(B) + "</td><td class='c'><b>" + n2(t) + "</b></td><td class='c " +
-          (t >= aprob ? "ok" : "bad") + "'>" + (t >= aprob ? "✓ aprobado" : "✗ no aprobado") +
-          "</td><td class='c'><button class='btn ghost chico' data-i='" + i + "'>abrir</button></td></tr>";
-      }).join("") + "</tbody></table></div>";
-    $$("#docListado button").forEach(function (b) {
-      b.addEventListener("click", function () { SEL = Number(b.dataset.i); docPintarEntrega(); });
+  function descargarEntrega() {
+    var p = estado.payload || armarPayload();
+    var nombre = "entrega-" + EXAM.examenId + "-" + (p.alumno.legajo || "s-legajo") + "-" + p.comprobante.id + ".json";
+    descargar(nombre, JSON.stringify(p, null, 2));
+  }
+
+  /* ---------- corrección: se hace al cerrar el examen ---------- */
+  function entregaActual() {
+    return { payload: estado.payload || armarPayload(), rubrica: (estado.entrega && estado.entrega.rubrica) || {} };
+  }
+  function docCorregirA(payload) {
+    var resp = payload.respuestas || {};
+    return EXAM.preguntas.map(function (q) {
+      var alumno = (resp[q.id] || "").toUpperCase();
+      var correcta = ((SECRETO.clave || {})[q.id] || {}).letra;
+      return { id: q.id, n: q.n, tema: q.tema, alumno: alumno, correcta: correcta, ok: alumno === correcta };
     });
+  }
+  function docPuntajeA(det) { return det.filter(function (d) { return d.ok; }).length * PUNTAJE.parteA_por_acierto; }
+  function docPuntajeB(ent) {
+    var r = (ent && ent.rubrica) || {}, t = 0;
+    EXAM.desarrollos.forEach(function (d) {
+      var c = r[d.id] || [0, 0, 0];
+      t += Number(c[0]) + Number(c[1]) + Number(c[2]);
+    });
+    return t;
   }
 
   function docExportarCsv() {
-    var head = ["#", "Alumno", "Legajo", "Condicion", "Comision", "Intento", "Huella", "Entregado", "ParteA", "ParteB", "Nota", "Estado"]
+    var e = entregaActual();
+    var head = ["Alumno", "Legajo", "Condicion", "Comision", "Intento", "Huella", "Entregado", "Aciertos", "ParteA", "ParteB", "Nota", "Estado"]
       .concat(EXAM.preguntas.map(function (q) { return q.id; }))
       .concat(EXAM.desarrollos.map(function (d) { return d.id + "_puntaje"; }));
-    var aprob = Number(SECRETO.aprobacion || 6);
-    var filas = [head.join(";")];
-    ENTREGAS.forEach(function (e, i) {
-      var det = docCorregirA(e), A = docPuntajeA(det), B = docPuntajeB(e), t = A + B;
-      var fila = [i + 1, (e.payload.alumno && e.payload.alumno.nombre) || "", (e.payload.alumno && e.payload.alumno.legajo) || "",
-        (e.payload.alumno && e.payload.alumno.condicion) || "", (e.payload.alumno && e.payload.alumno.comision) || "",
-        (e.payload.comprobante && e.payload.comprobante.id) || "", (e.payload.comprobante && e.payload.comprobante.hash) || "",
-        e.payload.entregado || "", n2(A), n2(B), n2(t), t >= aprob ? "aprobado" : "no aprobado"]
-        .concat(det.map(function (d) { return d.alumno + (d.ok ? "" : "(" + d.correcta + ")"); }))
-        .concat(EXAM.desarrollos.map(function (d) {
-          var r = e.rubrica[d.id] || [0, 0, 0];
-          return n2(Number(r[0]) + Number(r[1]) + Number(r[2]));
-        }));
-      filas.push(fila.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(";"));
-    });
-    descargar("correccion-final2026.csv", "\uFEFF" + filas.join("\n"), "text/csv;charset=utf-8");
+    var det = docCorregirA(e.payload);
+    var A = docPuntajeA(det), B = docPuntajeB(e), t = A + B;
+    var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 6);
+    var fila = [(e.payload.alumno && e.payload.alumno.nombre) || "", (e.payload.alumno && e.payload.alumno.legajo) || "",
+      (e.payload.alumno && e.payload.alumno.condicion) || "", (e.payload.alumno && e.payload.alumno.comision) || "",
+      (e.payload.comprobante && e.payload.comprobante.id) || "", (e.payload.comprobante && e.payload.comprobante.hash) || "",
+      e.payload.entregado || "", det.filter(function (d) { return d.ok; }).length, n2(A), n2(B), n2(t),
+      t >= aprob ? "aprobado" : "no aprobado"]
+      .concat(det.map(function (d) { return d.alumno + (d.ok ? "" : "(" + d.correcta + ")"); }))
+      .concat(EXAM.desarrollos.map(function (d) {
+        var r = e.rubrica[d.id] || [0, 0, 0];
+        return n2(Number(r[0]) + Number(r[1]) + Number(r[2]));
+      }));
+    var csv = [head.join(";"), fila.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(";")].join("\n");
+    descargar("correccion-final2026.csv", "\uFEFF" + csv, "text/csv;charset=utf-8");
   }
 
   function docExportarMd() {
-    var aprob = Number(SECRETO.aprobacion || 6);
+    var e = entregaActual();
+    var det = docCorregirA(e.payload);
+    var A = docPuntajeA(det), B = docPuntajeB(e), t = A + B;
+    var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 6);
     var md = "# Corrección — " + EXAM.titulo + "\n\n";
     md += "Baremo: " + (SECRETO.baremo || "") + "\n\nClave: `" + (SECRETO.cadenaClave || "") + "`\n\n";
-    md += "| # | Alumno | Legajo | Condición | Intento | Parte A | Parte B | Nota | Estado |\n|---|---|---|---|---|---|---|---|---|\n";
-    ENTREGAS.forEach(function (e, i) {
-      var det = docCorregirA(e), A = docPuntajeA(det), B = docPuntajeB(e), t = A + B;
-      md += "| " + (i + 1) + " | " + ((e.payload.alumno && e.payload.alumno.nombre) || "(s/n)") + " | " +
-        ((e.payload.alumno && e.payload.alumno.legajo) || "—") + " | " + ((e.payload.alumno && e.payload.alumno.condicion) || "—") + " | " +
-        ((e.payload.comprobante && e.payload.comprobante.id) || "") + " | " + n2(A) + " | " + n2(B) + " | **" + n2(t) + "** | " +
-        (t >= aprob ? "aprobado" : "no aprobado") + " |\n";
+    md += "**" + ((e.payload.alumno && e.payload.alumno.nombre) || "(sin nombre)") + "** · legajo " +
+      ((e.payload.alumno && e.payload.alumno.legajo) || "—") + " · condición " +
+      ((e.payload.alumno && e.payload.alumno.condicion) || "—") + " · intento " +
+      ((e.payload.comprobante && e.payload.comprobante.id) || "") + "\n\n";
+    md += "| Parte A | Parte B | Nota | Estado |\n|---|---|---|---|\n";
+    md += "| " + n2(A) + " | " + n2(B) + " | **" + n2(t) + "** | " + (t >= aprob ? "aprobado" : "no aprobado") + " |\n\n";
+    md += "## Parte A (" + det.filter(function (d) { return d.ok; }).length + " aciertos de " + det.length + ")\n\n";
+    md += "| # | Ítem | Tema | Respuesta | Clave | Resultado |\n|---|---|---|---|---|---|\n";
+    det.forEach(function (d) {
+      md += "| " + d.n + " | " + d.id + " | " + (d.tema || "") + " | " + (d.alumno || "—") + " | " + d.correcta +
+        " | " + (!d.alumno ? "en blanco" : (d.ok ? "acierto" : "error")) + " |\n";
     });
-    md += "\n## Detalle\n";
-    ENTREGAS.forEach(function (e, i) {
-      var det = docCorregirA(e);
-      md += "\n### " + (i + 1) + ". " + ((e.payload.alumno && e.payload.alumno.nombre) || "(sin nombre)") + "\n\n";
-      md += "| # | Ítem | Alumno | Clave | Resultado |\n|---|---|---|---|---|\n";
-      det.forEach(function (d) { md += "| " + d.n + " | " + d.id + " | " + (d.alumno || "—") + " | " + d.correcta + " | " + (d.ok ? "✓" : "✗") + " |\n"; });
-      EXAM.desarrollos.forEach(function (d) {
-        var texto = (e.payload.desarrollos && e.payload.desarrollos[d.id]) || "";
-        var r = e.rubrica[d.id] || [0, 0, 0];
-        md += "\n**" + d.id + " — " + d.titulo + "** (puntaje " + n2(Number(r[0]) + Number(r[1]) + Number(r[2])) + "/1,20)\n\n> " +
-          (texto ? texto.replace(/\n/g, "\n> ") : "_en blanco_") + "\n";
-      });
+    md += "\n## Parte B\n";
+    EXAM.desarrollos.forEach(function (d) {
+      var texto = (e.payload.desarrollos && e.payload.desarrollos[d.id]) || "";
+      var r = e.rubrica[d.id] || [0, 0, 0];
+      md += "\n**" + d.id + " — " + d.titulo + "** (puntaje " + n2(Number(r[0]) + Number(r[1]) + Number(r[2])) + "/1,20)\n\n> " +
+        (texto ? texto.replace(/\n/g, "\n> ") : "_en blanco_") + "\n";
     });
     descargar("informe-correccion-final2026.md", md, "text/markdown;charset=utf-8");
   }
@@ -745,32 +682,7 @@
       location.reload();
     });
 
-    // modo docente
-    $("#btnModoDocente").addEventListener("click", function () { vista("docente"); docPintarListado(); });
-    $("#docVolver").addEventListener("click", function () {
-      if (estado.entrega) { pintarEntrega(estado.payload); vista("entrega"); }
-      else { vista("examen"); pintarPaso(); }
-    });
     $("#btnVolverExamenEntrega").addEventListener("click", function () { vista("examen"); pintarPaso(); });
-    $("#docCorregir").addEventListener("click", function () {
-      if (!$("#docPegado").value.trim()) { docMensaje("Pegá primero el JSON de la entrega.", true); return; }
-      docIngerir($("#docPegado").value, "pegado");
-      $("#docPegado").value = "";
-    });
-    $("#docArchivo").addEventListener("change", function (ev) {
-      Array.prototype.forEach.call(ev.target.files, function (f) {
-        var r = new FileReader();
-        r.onload = function () { docIngerir(r.result, f.name); };
-        r.readAsText(f);
-      });
-      ev.target.value = "";
-    });
-    $("#docCsv").addEventListener("click", docExportarCsv);
-    $("#docMd").addEventListener("click", docExportarMd);
-    $("#docLimpiar").addEventListener("click", function () {
-      if (!window.confirm("¿Vaciar el listado de entregas corregidas?")) return;
-      ENTREGAS = []; SEL = -1; docPintarEntrega(); docPintarListado();
-    });
     document.addEventListener("keydown", teclado);
     actualizarAvance();
   }

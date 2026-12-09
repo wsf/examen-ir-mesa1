@@ -27,7 +27,6 @@
     <span class="chip" id="chipGuardado" aria-live="polite">Sin cambios aún</span>
     <span class="chip" id="chipReloj" aria-live="off">—</span>
     <button class="btn ghost chico" id="btnDatos" hidden>Mis datos</button>
-    <button class="btn ghost chico" id="btnModoDocente" hidden>Modo docente</button>
   </div>
 </div>
 
@@ -116,7 +115,7 @@
     </div>
 
     <div class="acciones">
-      <button class="btn" id="btnResumen">Ver resumen y confirmar</button>
+      <button class="btn" id="btnResumen">Cerrar examen y corregir</button>
       <span class="hint">No se muestra ninguna devolución durante la toma.</span>
     </div>
   </section>
@@ -124,9 +123,9 @@
   <!-- ======================= RESUMEN (con clave docente) ======================= -->
   <section id="vista-resumen" hidden>
     <div class="card" id="gate">
-      <h2>Resumen y confirmación</h2>
-      <p class="hint">Para ver el resumen y confirmar la entrega, el profesor debe ingresar su clave.
-        Con esa clave también se habilitan la nota y los resultados.</p>
+      <h2>Cerrar examen y corregir</h2>
+      <p class="hint">Para cerrar el examen, confirmar la entrega y ver la corrección, el profesor debe
+        ingresar su clave.</p>
       <div class="acciones">
         <input id="claveDocente" type="password" autocomplete="off" placeholder="Clave docente"
                style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:220px">
@@ -177,34 +176,6 @@
       <div class="acciones">
         <button class="btn ghost" id="btnVolverExamenEntrega">← Volver al examen (revisar respuestas)</button>
       </div>
-    </div>
-  </section>
-
-  <!-- ======================= MODO DOCENTE ======================= -->
-  <section id="vista-docente" hidden>
-    <div class="acciones" style="margin:0 0 12px">
-      <button class="btn ghost" id="docVolver">← Volver al examen</button>
-      <span class="hint">El modo docente queda desbloqueado hasta que recargues la página.</span>
-    </div>
-    <div class="card">
-      <h2>Modo docente · nota y resultados</h2>
-      <p class="hint">Cargá el <b>JSON de entrega</b> del alumno: se corrige acá mismo, en este navegador,
-        contra la clave de la cátedra. Nada se envía a ningún servidor.</p>
-      <div class="acciones">
-        <input type="file" id="docArchivo" accept=".json,application/json" multiple>
-        <button class="btn" id="docCorregir">Corregir lo pegado</button>
-        <button class="btn ghost" id="docCsv">Exportar CSV</button>
-        <button class="btn ghost" id="docMd">Informe .md</button>
-        <button class="btn ghost" id="docLimpiar">Vaciar listado</button>
-      </div>
-      <textarea id="docPegado" placeholder="…o pegá acá el JSON de una entrega" style="margin-top:10px;min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px"></textarea>
-      <div id="docMensajes"></div>
-      <p class="hint" id="docBaremo"></p>
-    </div>
-    <div id="docPanel"></div>
-    <div class="card">
-      <h2>Entregas corregidas</h2>
-      <div id="docListado"></div>
     </div>
   </section>
 

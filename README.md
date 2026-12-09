@@ -18,10 +18,12 @@ en blanco y confirmar. Al confirmar obtiene un **comprobante** (intento + huella
 **JSON de entrega**, que envía por el medio institucional. Las respuestas se guardan solas en el
 navegador: se puede cerrar y retomar.
 
-**Profesor** — abre `docente/docente.html` (archivo local, **no publicado**) y carga los JSON de
-las entregas: corrige la Parte A por ID original, evalúa la Parte B con la rúbrica y exporta
-CSV e informe Markdown. También puede tomar el examen por **Telegram** (bot del agente
-`examenes`, skill `examen-ir-mesa1`).
+**Profesor** — al final, el alumno pulsa **«Cerrar examen y corregir»** y el profesor escribe su clave:
+ahí mismo se confirma la entrega y aparece la **corrección completa** (aciertos de la Parte A,
+puntos, la Parte B con la rúbrica y la **nota final**), con exportación a CSV e informe Markdown.
+Para corregir en lote las entregas ya descargadas puede abrir `docente/docente.html` (archivo local,
+**no publicado**). También puede tomar el examen por **Telegram** (bot del agente `examenes`,
+skill `examen-ir-mesa1`).
 
 ## Referencias de estudio por ítem
 
