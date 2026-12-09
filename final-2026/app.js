@@ -397,11 +397,70 @@
       '<h3>Parte A</h3><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Ítem</th><th>Respuesta (ID original)</th></tr></thead><tbody>' +
       detalleA + "</tbody></table></div><h3>Parte B</h3><div class=\"tabla-scroll\"><table class=\"tabla\"><thead><tr><th>Consigna</th><th>Estado</th></tr></thead><tbody>" +
       detalleB + "</tbody></table></div>";
+    pintarCorreccion(p);
     // ya entregado: los enlaces de referencia quedan activos
     if (PASOS[estado.indice]) {
       var paso = PASOS[estado.indice];
       pintarRef(paso.tipo === "A" ? $("#pregRef") : $("#desRef"), paso.tipo === "A" ? paso.q : paso.d);
     }
+  }
+
+  /* ---------- corrección visible al entregar (la autoriza el docente) ---------- */
+  function pintarCorreccion(p) {
+    var card = $("#cardCorreccion"), caja = $("#correccion");
+    if (!SECRETO) {
+      card.hidden = false;
+      caja.innerHTML = '<div class="aviso">La corrección se muestra cuando el docente desbloquea con su clave.</div>';
+      return;
+    }
+    card.hidden = false;
+    var det = docCorregirA(p);
+    var aciertos = det.filter(function (d) { return d.ok; }).length;
+    var contestadas = det.filter(function (d) { return !!d.alumno; }).length;
+    var blancas = det.length - contestadas;
+    var puntosA = docPuntajeA(det);
+    var bCompletas = EXAM.desarrollos.filter(function (d) {
+      return ((p.desarrollos || {})[d.id] || "").trim().length > 0;
+    }).length;
+
+    var html = '<div class="nota">' +
+      '<div><div class="big">' + aciertos + " / " + det.length + '</div><div class="lbl">Aciertos (Parte A)</div></div>' +
+      '<div><div class="big">' + n2(puntosA) + " / " + PUNTAJE.parteA_total + '</div><div class="lbl">Puntos Parte A</div></div>' +
+      '<div><div class="big">' + contestadas + " / " + det.length + '</div><div class="lbl">Respondidas</div></div>' +
+      '<div><div class="big">' + bCompletas + " / " + EXAM.desarrollos.length + '</div><div class="lbl">Consignas B escritas</div></div>' +
+      "</div>";
+    html += '<div class="aviso calmo">Parte A: <b>' + aciertos + " acierto(s) × " + PUNTAJE.parteA_por_acierto +
+      " = " + n2(puntosA) + " punto(s)</b> sobre " + PUNTAJE.parteA_total + ". " +
+      (blancas ? "En blanco: " + blancas + ". " : "") +
+      "La Parte B (" + PUNTAJE.parteB_total + " puntos, " + PUNTAJE.parteB_por_consigna +
+      " por consigna) se puntúa con la rúbrica de 3 criterios desde <b>Modo docente</b>.</div>";
+
+    html += '<div class="tabla-scroll"><table class="tabla"><thead><tr><th>#</th><th>Ítem</th><th>Tema evaluado</th>' +
+      "<th class='c'>Respuesta</th><th class='c'>Clave</th><th class='c'>Resultado</th></tr></thead><tbody>" +
+      det.map(function (d) {
+        var res = !d.alumno ? "○ en blanco" : (d.ok ? "✓ acierto" : "✗ error");
+        var clase = d.ok ? "ok" : (d.alumno ? "bad" : "");
+        return "<tr><td>" + d.n + "</td><td>" + esc(d.id) + "</td><td>" + esc(d.tema || "") + "</td>" +
+          "<td class='c'>" + (d.alumno || "—") + "</td><td class='c'>" + esc(d.correcta || "—") + "</td>" +
+          "<td class='c " + clase + "'>" + res + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+
+    html += "<h3>Parte B · lo que completó</h3><div class=\"tabla-scroll\"><table class=\"tabla\">" +
+      "<thead><tr><th>Consigna</th><th>Tema</th><th>Estado</th></tr></thead><tbody>" +
+      EXAM.desarrollos.map(function (d) {
+        var t = ((p.desarrollos || {})[d.id] || "").trim();
+        var pal = t ? t.split(/\s+/).length : 0;
+        return "<tr><td>" + esc(d.id) + "</td><td>" + esc(d.tema || "") + "</td><td>" +
+          (t ? "✓ escrita (" + pal + " palabras)" : "○ en blanco") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    html += '<div class="acciones"><button class="btn ghost chico" id="btnIrDocente">Puntuar la Parte B en Modo docente →</button></div>';
+    caja.innerHTML = html;
+    var b = $("#btnIrDocente");
+    if (b) b.addEventListener("click", function () {
+      vista("docente");
+      if (SECRETO) { $("#docBaremo").textContent = SECRETO.baremo || ""; }
+      docIngerir(JSON.stringify(p), "entrega actual");
+    });
   }
 
   function descargarEntrega() {
