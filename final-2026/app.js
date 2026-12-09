@@ -700,12 +700,18 @@
       $("#avisoReanudar").textContent = "Hay un intento en curso (" + respondidas() + " de " + TOTAL +
         " respondidas, intento " + estado.intento + ").";
       $("#btnEmpezar").textContent = "Reanudar el examen";
+      $("#btnDatos").hidden = false;
     }
     if (estado.entrega) { pintarEntrega(); vista("entrega"); }
 
     $("#btnEmpezar").addEventListener("click", function () {
       estado.alumno = datosAlumno();
+      $("#btnDatos").hidden = false;
       persistir(); vista("examen"); pintarPaso();
+    });
+    $("#btnDatos").addEventListener("click", function () {
+      $("#btnEmpezar").textContent = (respondidas() > 0 || estado.entrega) ? "Reanudar el examen" : "Comenzar el examen";
+      vista("portada");
     });
     $("#btnAnterior").addEventListener("click", function () { irA(estado.indice - 1); });
     $("#btnSiguiente").addEventListener("click", function () { irA(estado.indice + 1); });
@@ -741,6 +747,11 @@
 
     // modo docente
     $("#btnModoDocente").addEventListener("click", function () { vista("docente"); docPintarListado(); });
+    $("#docVolver").addEventListener("click", function () {
+      if (estado.entrega) { pintarEntrega(estado.payload); vista("entrega"); }
+      else { vista("examen"); pintarPaso(); }
+    });
+    $("#btnVolverExamenEntrega").addEventListener("click", function () { vista("examen"); pintarPaso(); });
     $("#docCorregir").addEventListener("click", function () {
       if (!$("#docPegado").value.trim()) { docMensaje("Pegá primero el JSON de la entrega.", true); return; }
       docIngerir($("#docPegado").value, "pegado");

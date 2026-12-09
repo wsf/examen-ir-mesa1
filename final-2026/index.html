@@ -26,6 +26,7 @@
     <span class="prog" role="progressbar" aria-labelledby="chipAvance" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><i id="progBar"></i></span>
     <span class="chip" id="chipGuardado" aria-live="polite">Sin cambios aún</span>
     <span class="chip" id="chipReloj" aria-live="off">—</span>
+    <button class="btn ghost chico" id="btnDatos" hidden>Mis datos</button>
     <button class="btn ghost chico" id="btnModoDocente" hidden>Modo docente</button>
   </div>
 </div>
@@ -173,11 +174,18 @@
     <div class="card">
       <h2>Detalle de lo entregado</h2>
       <div id="detalleEntrega"></div>
+      <div class="acciones">
+        <button class="btn ghost" id="btnVolverExamenEntrega">← Volver al examen (revisar respuestas)</button>
+      </div>
     </div>
   </section>
 
   <!-- ======================= MODO DOCENTE ======================= -->
   <section id="vista-docente" hidden>
+    <div class="acciones" style="margin:0 0 12px">
+      <button class="btn ghost" id="docVolver">← Volver al examen</button>
+      <span class="hint">El modo docente queda desbloqueado hasta que recargues la página.</span>
+    </div>
     <div class="card">
       <h2>Modo docente · nota y resultados</h2>
       <p class="hint">Cargá el <b>JSON de entrega</b> del alumno: se corrige acá mismo, en este navegador,
