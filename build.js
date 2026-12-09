@@ -186,7 +186,9 @@ if (SKILL) {
     p += `### ${d.titulo}\n\n**Tema evaluado:** ${d.tema} · **Clase(s):** ${d.clases}\n\n`;
     p += `**Referencia de estudio:** ${refTxt(d)}\n\n${d.consigna}\n\n`;
   });
-  p += `## Política de uso de IA\n\n${EXAM.config.politica_ia}\n`;
+  if ((EXAM.config.politica_ia || "").trim()) {
+    p += `## Política de uso de IA\n\n${EXAM.config.politica_ia}\n`;
+  }
 
   let c = `# Clave y rúbrica — ${EXAM.titulo} (PRIVADA)\n\n`;
   c += `> **No publicar.** No está en el repo público ni en GitHub Pages.\n`;

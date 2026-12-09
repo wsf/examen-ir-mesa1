@@ -125,7 +125,10 @@
     }).join("");
     $("#consignaTxt").textContent = EXAM.consigna;
     $("#parteBIntro").textContent = EXAM.parteBIntro || "";
-    $("#politicaIA").innerHTML = "<b>Uso de IA.</b> " + esc(cfg.politica_ia || "");
+    var pol = (cfg.politica_ia || "").trim();
+    var cajaPol = $("#politicaIA");
+    if (pol) { cajaPol.hidden = false; cajaPol.innerHTML = "<b>Uso de IA.</b> " + esc(pol); }
+    else { cajaPol.hidden = true; cajaPol.innerHTML = ""; }
     $("#pieTexto").textContent = EXAM.titulo + " · " + (EXAM.meta.institucion || "");
   }
 

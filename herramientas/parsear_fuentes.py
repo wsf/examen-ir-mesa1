@@ -363,8 +363,7 @@ def main():
         "puntaje_aprobacion": 6.0,
         "modo": "cerrada",
         "referencias": {"mostrar": True, "enlazar_al_entregar": True},
-        "politica_ia": "Uso de IA permitido solo como apoyo de redacción; las respuestas deben citar "
-                       "evidencia del TP del equipo. Declarar su uso al final de cada consigna.",
+        "politica_ia": "",
     }
     if os.path.exists(ruta_examen):
         try:
