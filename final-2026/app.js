@@ -480,7 +480,8 @@
       '</div><div class="lbl">Corte ' + aprob + "</div></div></div>";
     html += '<div class="acciones"><button class="btn ghost" id="btnCsvEntrega">Exportar CSV</button>' +
       '<button class="btn ghost" id="btnMdEntrega">Informe .md</button>' +
-      '<button class="btn ghost" id="btnImprimirCorr">Imprimir / PDF</button></div>';
+      '<button class="btn ghost" id="btnImprimirCorr">Imprimir / PDF</button>' +
+      '<button class="btn ghost" id="btnHtmlCorr">Descargar comprobante (HTML)</button></div>';
     caja.innerHTML = html;
 
     $$("#correccion select").forEach(function (s) {
@@ -494,10 +495,90 @@
         pintarCorreccion(p);
       });
     });
-    var b1 = $("#btnCsvEntrega"), b2 = $("#btnMdEntrega"), b3 = $("#btnImprimirCorr");
+    var b1 = $("#btnCsvEntrega"), b2 = $("#btnMdEntrega"), b3 = $("#btnImprimirCorr"), b4 = $("#btnHtmlCorr");
     if (b1) b1.addEventListener("click", docExportarCsv);
     if (b2) b2.addEventListener("click", docExportarMd);
-    if (b3) b3.addEventListener("click", function () { window.print(); });
+    if (b3) b3.addEventListener("click", accionImprimir);
+    if (b4) b4.addEventListener("click", descargarComprobanteHtml);
+  }
+
+  /* ---------- imprimir / comprobante imprimible ---------- */
+  function enIframe() {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  }
+  function documentoImprimible() {
+    var p = estado.payload || armarPayload();
+    var rub = (estado.entrega && estado.entrega.rubrica) || {};
+    var corr = "";
+    if (SECRETO) {
+      var det = docCorregirA(p);
+      var A = docPuntajeA(det);
+      var B = docPuntajeB({ rubrica: rub });
+      var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 6);
+      corr += "<h2>Corrección</h2><p class='nota'>Parte A: <b>" + n2(A) + " / " + PUNTAJE.parteA_total +
+        "</b> (" + det.filter(function (d) { return d.ok; }).length + " aciertos de " + det.length +
+        ") · Parte B: <b>" + n2(B) + " / " + PUNTAJE.parteB_total + "</b> · Nota final: <b>" +
+        n2(A + B) + " / 10</b> — " + (A + B >= aprob ? "APROBADO" : "NO APROBADO") + " (corte " + aprob + ")</p>";
+      corr += "<table><thead><tr><th>#</th><th>Ítem</th><th>Tema</th><th>Respuesta</th><th>Clave</th><th>Resultado</th></tr></thead><tbody>" +
+        det.map(function (d) {
+          return "<tr><td>" + d.n + "</td><td>" + esc(d.id) + "</td><td>" + esc(d.tema || "") + "</td><td>" +
+            (d.alumno || "—") + "</td><td>" + esc(d.correcta || "—") + "</td><td>" +
+            (!d.alumno ? "en blanco" : (d.ok ? "acierto" : "error")) + "</td></tr>";
+        }).join("") + "</tbody></table>";
+    }
+    var detB = EXAM.desarrollos.map(function (d) {
+      var t = ((p.desarrollos || {})[d.id] || "").trim();
+      var r = rub[d.id] || [0, 0, 0];
+      var punt = SECRETO ? " — puntaje " + n2(Number(r[0]) + Number(r[1]) + Number(r[2])) + "/1,20" : "";
+      return "<h3>" + esc(d.id) + " · " + esc(d.titulo) + punt + "</h3><p class='resp'>" +
+        (t ? esc(t).replace(/\n/g, "<br>") : "<i>en blanco</i>") + "</p>";
+    }).join("");
+    return "<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><title>" + esc(EXAM.titulo) + " — " +
+      esc((p.alumno && p.alumno.nombre) || "entrega") + "</title><style>" +
+      "body{font:13px/1.5 Helvetica,Arial,sans-serif;color:#16202b;margin:28px}" +
+      "h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 6px;color:#12496b}" +
+      "h3{font-size:13px;margin:12px 0 4px}.meta{color:#5b6a79;font-size:12px;margin:0 0 14px}" +
+      "table{border-collapse:collapse;width:100%;font-size:12px;margin:6px 0}" +
+      "th,td{border:1px solid #d6dee7;padding:4px 6px;text-align:left}th{background:#f1f6fa}" +
+      ".nota{background:#f6fafd;border:1px solid #d9e8f4;border-radius:6px;padding:8px 10px}" +
+      ".resp{white-space:pre-wrap;background:#fbfcfe;border:1px solid #d6dee7;border-radius:6px;padding:8px}" +
+      "dl{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 18px;font-size:12px;margin:0}" +
+      "dt{font-weight:700;color:#5b6a79}dd{margin:0 0 4px}" +
+      "@media print{body{margin:12mm}}" +
+      "</style></head><body>" +
+      "<h1>" + esc(EXAM.titulo) + "</h1>" +
+      "<p class='meta'>" + esc(EXAM.meta.institucion || "") + " · " + esc(EXAM.meta.asignatura || "") + " · " +
+      esc(EXAM.meta.examen || "") + " · Prof. " + esc(EXAM.meta.profesor || "") + "</p>" +
+      "<h2>Datos y comprobante</h2><dl>" +
+      "<div><dt>Alumno/a</dt><dd>" + esc(p.alumno.nombre || "(sin nombre)") + "</dd></div>" +
+      "<div><dt>Legajo</dt><dd>" + esc(p.alumno.legajo || "—") + "</dd></div>" +
+      "<div><dt>Condición de cursada</dt><dd>" + esc(p.alumno.condicion || "—") + "</dd></div>" +
+      "<div><dt>Comisión / equipo</dt><dd>" + esc(p.alumno.comision || "—") + "</dd></div>" +
+      "<div><dt>Intento</dt><dd>" + esc(p.comprobante.id) + "</dd></div>" +
+      "<div><dt>Huella</dt><dd>" + esc(p.comprobante.hash) + "</dd></div>" +
+      "<div><dt>Entregado</dt><dd>" + esc(new Date(p.entregado).toLocaleString("es-AR")) + "</dd></div>" +
+      "<div><dt>Respondidas</dt><dd>" + p.comprobante.respondidas + " de " + p.comprobante.total + "</dd></div>" +
+      "</dl>" + corr + "<h2>Parte B · respuestas</h2>" + detB +
+      "<p class='meta'>Generado el " + new Date().toLocaleString("es-AR") + " · documento local del prototipo sin servidor.</p>" +
+      "</body></html>";
+  }
+  function descargarComprobanteHtml() {
+    var p = estado.payload || armarPayload();
+    descargar("comprobante-" + EXAM.examenId + "-" + (p.alumno.legajo || "s-legajo") + "-" + p.comprobante.id + ".html",
+      documentoImprimible(), "text/html;charset=utf-8");
+  }
+  function accionImprimir() {
+    if (!enIframe()) { window.print(); return; }
+    descargarComprobanteHtml();
+    var av = $("#avisoImpresion");
+    if (av) {
+      av.hidden = false;
+      av.innerHTML = "⚠ El panel de vista previa bloquea el diálogo de impresión. Descargué el " +
+        "<b>comprobante en HTML</b>: abrilo y usá Imprimir → Guardar como PDF. También podés abrir esta " +
+        "página en una pestaña del navegador y usar «Imprimir / PDF».";
+    } else {
+      window.alert("Descargué el comprobante en HTML: abrilo y usá Imprimir → Guardar como PDF.");
+    }
   }
 
   function descargarEntrega() {
@@ -675,7 +756,8 @@
           function () { window.prompt("Copiá el comprobante:", txt); });
       } else { window.prompt("Copiá el comprobante:", txt); }
     });
-    $("#btnImprimir").addEventListener("click", function () { window.print(); });
+    $("#btnImprimir").addEventListener("click", accionImprimir);
+    $("#btnComprobanteHtml").addEventListener("click", descargarComprobanteHtml);
     $("#btnReiniciar").addEventListener("click", function () {
       if (!window.confirm("¿Borrar el borrador de este navegador y empezar un intento nuevo?")) return;
       localStorage.removeItem(LS);
@@ -683,6 +765,12 @@
     });
 
     $("#btnVolverExamenEntrega").addEventListener("click", function () { vista("examen"); pintarPaso(); });
+    if (enIframe() && $("#avisoImpresion")) {
+      $("#avisoImpresion").hidden = false;
+      $("#avisoImpresion").innerHTML = "⚠ Estás viendo el examen dentro del panel de vista previa: " +
+        "el diálogo de impresión puede estar bloqueado. Usá <b>«Descargar comprobante (HTML)»</b>, o abrí " +
+        "esta página en una pestaña del navegador y usá «Imprimir / PDF».";
+    }
     document.addEventListener("keydown", teclado);
     actualizarAvance();
   }

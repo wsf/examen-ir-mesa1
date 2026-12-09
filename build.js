@@ -105,6 +105,20 @@ if (fugas.length) {
 }
 console.log(`✓ final-2026/exam-data.js (${preguntas.length} preguntas con referencia, ${desExamen.length} desarrollos, ${EXAM.casos.length} casos)`);
 
+/* ---------- versionado de assets (evita que el navegador sirva JS viejo) ---------- */
+const huella = crypto.createHash("sha256")
+  .update(fs.readFileSync("final-2026/exam-data.js"))
+  .update(fs.readFileSync("final-2026/app.js"))
+  .update(fs.readFileSync("final-2026/styles.css"))
+  .digest("hex").slice(0, 10);
+const rutaIndex = "final-2026/index.html";
+if (fs.existsSync(rutaIndex)) {
+  const antes = fs.readFileSync(rutaIndex, "utf8");
+  const despues = antes.replace(/((?:app|exam-data)\.js|styles\.css)\?v=[A-Za-z0-9._-]*/g, "$1?v=" + huella);
+  if (despues !== antes) fs.writeFileSync(rutaIndex, despues);
+  console.log(`✓ final-2026/index.html versionado (v=${huella})`);
+}
+
 /* ---------- material docente (objeto común) ---------- */
 const DOCENTE = {
   examen: { id: EXAM.examenId, titulo: EXAM.titulo, meta: EXAM.meta, config: EXAM.config, puntaje: EXAM.puntaje },
