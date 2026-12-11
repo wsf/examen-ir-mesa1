@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ingeniería de Requerimientos · Examen Final Mesa 1</title>
-<meta name="description" content="Examen final de Ingeniería de Requerimientos (Mesa 1) — 20 preguntas de opción múltiple, coloquio con caso y corrección automática.">
+<meta name="description" content="Examen final de Ingeniería de Requerimientos (Mesa 1) — 12 preguntas de opción múltiple, coloquio con caso y corrección automática.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -43,7 +43,7 @@
         </label>
       </div>
       <div class="progressbar" style="margin-top:14px">
-        <span id="progTxt">0 / 20 respondidas</span>
+        <span id="progTxt">0 / 12 respondidas</span>
         <span class="bar"><i id="progBar"></i></span>
         <span id="clock" class="hint">⏱ 00:00</span>
       </div>
@@ -91,9 +91,9 @@
   <section id="tab-profesor" class="hidden">
     <div class="card">
       <h2>1 · Clave de corrección</h2>
-      <p class="hint">La clave <b>no está publicada</b> en esta página: se carga una vez y queda guardada en este navegador (localStorage). Pegá la cadena de 20 letras o usá los selectores.</p>
+      <p class="hint">La clave <b>no está publicada</b> en esta página: se carga una vez y queda guardada en este navegador (localStorage). Pegá la cadena de 12 letras o usá los selectores.</p>
       <div class="actions">
-        <input id="keyPaste" type="text" placeholder="Pegá las 20 letras de la clave (A-D)" style="flex:1;min-width:280px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,monospace;letter-spacing:2px">
+        <input id="keyPaste" type="text" placeholder="Pegá las 12 letras de la clave (A-D)" style="flex:1;min-width:280px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,monospace;letter-spacing:2px">
         <button class="btn" id="btnKeyPaste">Cargar clave</button>
         <button class="btn ghost" id="btnKeyClear">Borrar clave</button>
       </div>
@@ -137,9 +137,9 @@
     <div class="card">
       <h2>Modalidad y escala</h2>
       <p class="hint">
-        <b>Instancia escrita:</b> 20 preguntas de opción múltiple, una sola opción por pregunta.<br>
+        <b>Instancia escrita:</b> 12 preguntas de opción múltiple, una sola opción por pregunta.<br>
         <b>Coloquio individual:</b> obligatorio, con caso y tres consignas de desarrollo.<br>
-        <b>Escala sugerida:</b> nota = (correctas / 20) × 10, con un decimal. El coloquio se pondera aparte según criterios.
+        <b>Escala sugerida:</b> nota = (correctas / <span id="escalaN">12</span>) × 10, con un decimal. El coloquio se pondera aparte según criterios.
       </p>
     </div>
   </section>

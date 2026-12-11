@@ -27,7 +27,9 @@ const leer = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const banco = leer("banco/preguntas.json");
 const examen = leer(path.join("examenes", `${EXAMEN}.json`));
 const hayClave = fs.existsSync("banco/clave.json");
-const clave = hayClave ? leer("banco/clave.json") : {};
+const claveTodo = hayClave ? leer("banco/clave.json") : {};
+const clave = claveTodo[examen.id] || claveTodo;  // el archivo tiene una sección por examen
+const claveDe = (id) => { const v = clave[id]; return typeof v === "string" ? v : (v && v.letra) || ""; };
 
 /* ---------- validaciones ---------- */
 const errores = [];
@@ -45,7 +47,7 @@ if (!examen.preguntas || !examen.preguntas.length) errores.push("el examen no ti
 examen.preguntas.forEach(id => { if (!porId.has(id)) errores.push(`el examen referencia un id inexistente: ${id}`); });
 if (hayClave) {
   examen.preguntas.forEach(id => {
-    if (!LETRAS.includes(clave[id])) errores.push(`falta la respuesta correcta de ${id} en banco/clave.json`);
+    if (!LETRAS.includes(claveDe(id))) errores.push(`falta la respuesta correcta de ${id} en banco/clave.json`);
   });
 }
 if (errores.length) { console.error("✗ Build abortado:\n - " + errores.join("\n - ")); process.exit(1); }
@@ -75,7 +77,7 @@ out += `if (typeof module !== "undefined") { module.exports = EXAM; }\n`;
 fs.writeFileSync("exam-data.js", out);
 
 /* ---------- verificación anti-fuga ---------- */
-const claves = Object.values(clave);
+const claves = Object.values(clave).map(v => (typeof v === "string" ? v : (v && v.letra) || "")).filter(Boolean);
 const fuga = claves.length && Object.entries(clave).every(([id, L]) => clave[id] === L)
   ? out.includes(JSON.stringify(claves.slice(0, 6)))
   : false;
@@ -100,14 +102,14 @@ if (SKILL && hayClave) {
   p += `### Criterios de evaluación del coloquio\n\n`;
   (EXAM.coloquio.criterios || []).forEach(c => { p += `- ${c}\n`; });
 
-  const cadena = preguntas.map(q => clave[q.id]).join("");
+  const cadena = preguntas.map(q => claveDe(q.id)).join("");
   let c = `# Clave de corrección — ${examen.titulo} (PRIVADA)\n\n`;
   c += `> **No publicar.** No está en el repo público ni en GitHub Pages.\n`;
   c += `> Propuesta del agente: el profesor debe confirmarla antes de calificar.\n`;
   c += `> GENERADO por build.js desde banco/clave.json. No editar a mano.\n\n`;
   c += `Cadena para pegar en la página (pestaña *Corrección* → «Cargar clave»):\n\n\`\`\`\n${cadena}\n\`\`\`\n\n`;
   c += `| # | Resp | Id | Tema |\n|---|---|---|---|\n`;
-  preguntas.forEach(q => { c += `| ${q.n} | **${clave[q.id]}** | ${q.id} | ${q.tema} |\n`; });
+  preguntas.forEach(q => { c += `| ${q.n} | **${claveDe(q.id)}** | ${q.id} | ${q.tema} |\n`; });
   c += `\n**Escala:** nota = (correctas / ${preguntas.length}) × 10, con un decimal.\n\n`;
   c += `**Coloquio:** rúbrica de ${(EXAM.coloquio.criterios || []).length} criterios × 0-3 puntos.\n`;
 

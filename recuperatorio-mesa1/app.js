@@ -434,6 +434,86 @@
       $("#resBox").innerHTML = ""; pintarTabla(); pintarRubrica();
     });
     $("#btnGuardarRubrica").addEventListener("click", guardarRubrica);
+    montarBloqueoPegado();
+    var pk = document.getElementById("keyPaste");
+    if (pk) pk.placeholder = "Pegá las " + N + " letras de la clave (A-D)";
+    var hk = document.querySelector("#tab-profesor .hint");
+    if (hk) hk.innerHTML = hk.innerHTML.replace(/\d+ letras/, N + " letras");
+    var en = document.getElementById("escalaN");
+    if (en) en.textContent = N;
+  }
+
+
+  /* ===== bloqueo de pegado: aviso rojo + clave del profesor para habilitarlo ===== */
+  var PEGADO_OK = false;
+  var CLAVE_PEGADO_HASH = "22458e85";
+  var CAMPOS_LIBRES = ["claveDocente", "keyPaste", "clavePegado"];
+
+  function hashPegado(t) {
+    var h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+
+  function montarBloqueoPegado() {
+    var aviso = document.createElement("div");
+    aviso.id = "avisoPegado";
+    aviso.setAttribute("role", "alert");
+    aviso.style.cssText = "display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;" +
+      "background:#8c1c2b;color:#fff;padding:14px 18px;border-radius:10px;max-width:560px;" +
+      "box-shadow:0 8px 24px rgba(0,0,0,.35);font:15px/1.45 system-ui,-apple-system,sans-serif";
+    aviso.innerHTML = "<b>\uD83D\uDEAB No se puede pegar texto.</b><br>En esta instancia las respuestas se escriben a mano." +
+      '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+      '<input id="clavePegado" type="password" placeholder="Clave del profesor" ' +
+      'style="flex:1;min-width:180px;padding:7px 9px;border-radius:6px;border:0;font:inherit;color:#222">' +
+      '<button id="btnClavePegado" type="button" style="padding:7px 12px;border:0;border-radius:6px;background:#fff;' +
+      'color:#8c1c2b;font-weight:600;cursor:pointer">Habilitar pegado</button>' +
+      '<button id="btnCerrarPegado" type="button" style="padding:7px 12px;border:0;border-radius:6px;' +
+      'background:rgba(255,255,255,.25);color:#fff;cursor:pointer">Cerrar</button>' +
+      '</div><div id="msgPegado" style="margin-top:8px;font-size:.9em"></div>';
+    document.body.appendChild(aviso);
+
+    function mostrar() {
+      aviso.style.display = "block";
+      var m = document.getElementById("msgPegado");
+      if (m) m.textContent = "";
+      var c = document.getElementById("clavePegado");
+      if (c) { c.value = ""; c.focus(); }
+    }
+    document.getElementById("btnCerrarPegado").addEventListener("click", function () {
+      aviso.style.display = "none";
+    });
+    document.getElementById("clavePegado").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") document.getElementById("btnClavePegado").click();
+    });
+    document.getElementById("btnClavePegado").addEventListener("click", function () {
+      var v = document.getElementById("clavePegado").value;
+      if (hashPegado(v) === CLAVE_PEGADO_HASH) {
+        PEGADO_OK = true;
+        aviso.style.display = "none";
+      } else {
+        document.getElementById("msgPegado").textContent = "Clave incorrecta.";
+      }
+    });
+
+    document.addEventListener("paste", function (ev) {
+      if (PEGADO_OK) return;
+      var t = ev.target || {};
+      if (CAMPOS_LIBRES.indexOf(t.id || "") >= 0) return;   // la clave del profesor sí se pega
+      if (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && (t.type === "text" || t.type === "search"))) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        mostrar();
+      }
+    }, true);
+    document.addEventListener("drop", function (ev) {
+      if (PEGADO_OK) return;
+      var t = ev.target || {};
+      if (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && t.type === "text")) {
+        ev.preventDefault();
+        mostrar();
+      }
+    }, true);
   }
 
   document.addEventListener("DOMContentLoaded", init);

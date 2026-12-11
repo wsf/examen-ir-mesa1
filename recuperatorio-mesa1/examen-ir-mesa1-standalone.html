@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Versión de archivo único: no requiere servidor ni internet -->
 <title>Ingeniería de Requerimientos · Examen Final Mesa 1</title>
-<meta name="description" content="Examen final de Ingeniería de Requerimientos (Mesa 1) — 20 preguntas de opción múltiple, coloquio con caso y corrección automática.">
+<meta name="description" content="Examen final de Ingeniería de Requerimientos (Mesa 1) — 12 preguntas de opción múltiple, coloquio con caso y corrección automática.">
 <style>
 :root {
   --bg: #f4f6f9;
@@ -352,7 +352,7 @@ footer.foot {
         </label>
       </div>
       <div class="progressbar" style="margin-top:14px">
-        <span id="progTxt">0 / 20 respondidas</span>
+        <span id="progTxt">0 / 12 respondidas</span>
         <span class="bar"><i id="progBar"></i></span>
         <span id="clock" class="hint">⏱ 00:00</span>
       </div>
@@ -400,9 +400,9 @@ footer.foot {
   <section id="tab-profesor" class="hidden">
     <div class="card">
       <h2>1 · Clave de corrección</h2>
-      <p class="hint">La clave <b>no está publicada</b> en esta página: se carga una vez y queda guardada en este navegador (localStorage). Pegá la cadena de 20 letras o usá los selectores.</p>
+      <p class="hint">La clave <b>no está publicada</b> en esta página: se carga una vez y queda guardada en este navegador (localStorage). Pegá la cadena de 12 letras o usá los selectores.</p>
       <div class="actions">
-        <input id="keyPaste" type="text" placeholder="Pegá las 20 letras de la clave (A-D)" style="flex:1;min-width:280px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,monospace;letter-spacing:2px">
+        <input id="keyPaste" type="text" placeholder="Pegá las 12 letras de la clave (A-D)" style="flex:1;min-width:280px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,monospace;letter-spacing:2px">
         <button class="btn" id="btnKeyPaste">Cargar clave</button>
         <button class="btn ghost" id="btnKeyClear">Borrar clave</button>
       </div>
@@ -446,9 +446,9 @@ footer.foot {
     <div class="card">
       <h2>Modalidad y escala</h2>
       <p class="hint">
-        <b>Instancia escrita:</b> 20 preguntas de opción múltiple, una sola opción por pregunta.<br>
+        <b>Instancia escrita:</b> 12 preguntas de opción múltiple, una sola opción por pregunta.<br>
         <b>Coloquio individual:</b> obligatorio, con caso y tres consignas de desarrollo.<br>
-        <b>Escala sugerida:</b> nota = (correctas / 20) × 10, con un decimal. El coloquio se pondera aparte según criterios.
+        <b>Escala sugerida:</b> nota = (correctas / <span id="escalaN">12</span>) × 10, con un decimal. El coloquio se pondera aparte según criterios.
       </p>
     </div>
   </section>
@@ -498,11 +498,11 @@ const EXAM = {
     }
   ],
   "unidades": "Modelos de proceso, elicitación e interesados, especificación y calidad de requerimientos, trazabilidad y gestión de cambios.",
-  "consigna": "Resolvé las 20 preguntas de forma individual. Marcá una sola opción por pregunta. El coloquio con el profesor forma parte del examen.",
+  "consigna": "Resolvé las 12 preguntas de forma individual. Marcá una sola opción por pregunta. El coloquio con el profesor forma parte del examen.",
   "preguntas": [
     {
       "n": 1,
-      "id": "IR-001",
+      "id": "R01",
       "tema": "Naturaleza del software",
       "texto": "¿Cuál descripción explica mejor por qué el software es más que un programa ejecutable?",
       "opciones": {
@@ -514,7 +514,7 @@ const EXAM = {
     },
     {
       "n": 2,
-      "id": "IR-002",
+      "id": "R02",
       "tema": "Definición de requisito",
       "texto": "Según la definición de requisito trabajada en clase, ¿qué conjunto reúne sus tres sentidos?",
       "opciones": {
@@ -526,7 +526,7 @@ const EXAM = {
     },
     {
       "n": 3,
-      "id": "IR-003",
+      "id": "R03",
       "tema": "Dificultad esencial vs. accidental",
       "texto": "¿Qué diferencia una dificultad esencial de una accidental en el desarrollo de software?",
       "opciones": {
@@ -538,7 +538,7 @@ const EXAM = {
     },
     {
       "n": 4,
-      "id": "IR-004",
+      "id": "R04",
       "tema": "Interesados (stakeholders)",
       "texto": "Al identificar stakeholders de un sistema hospitalario, ¿qué información resulta más útil?",
       "opciones": {
@@ -550,7 +550,7 @@ const EXAM = {
     },
     {
       "n": 5,
-      "id": "IR-005",
+      "id": "R05",
       "tema": "Gap semántico",
       "texto": "¿Qué práctica ayuda a reducir el gap semántico entre usuarios y equipo de desarrollo?",
       "opciones": {
@@ -562,7 +562,7 @@ const EXAM = {
     },
     {
       "n": 6,
-      "id": "IR-006",
+      "id": "R06",
       "tema": "Ciclo de vida como aprendizaje",
       "texto": "¿Por qué un ciclo de vida puede verse como una estrategia de aprendizaje?",
       "opciones": {
@@ -574,7 +574,7 @@ const EXAM = {
     },
     {
       "n": 7,
-      "id": "IR-007",
+      "id": "R07",
       "tema": "Giro copernicano ágil",
       "texto": "En el giro copernicano ágil, ¿qué suele cambiar frente a un enfoque predictivo?",
       "opciones": {
@@ -586,7 +586,7 @@ const EXAM = {
     },
     {
       "n": 8,
-      "id": "IR-008",
+      "id": "R08",
       "tema": "Modelo en V",
       "texto": "¿Qué relación caracteriza al modelo en V?",
       "opciones": {
@@ -598,7 +598,7 @@ const EXAM = {
     },
     {
       "n": 9,
-      "id": "IR-009",
+      "id": "R09",
       "tema": "Modelo de Loucopoulos",
       "texto": "En el modelo de Loucopoulos, ¿cómo se relacionan elicitación, especificación y validación?",
       "opciones": {
@@ -610,7 +610,7 @@ const EXAM = {
     },
     {
       "n": 10,
-      "id": "IR-010",
+      "id": "R10",
       "tema": "Trazabilidad",
       "texto": "Si cambia una norma de privacidad, ¿para qué sirve la trazabilidad hacia adelante?",
       "opciones": {
@@ -622,7 +622,7 @@ const EXAM = {
     },
     {
       "n": 11,
-      "id": "IR-011",
+      "id": "R11",
       "tema": "Necesidad, deseo y expectativa",
       "texto": "¿Cuál opción distingue mejor necesidad, deseo y expectativa?",
       "opciones": {
@@ -634,7 +634,7 @@ const EXAM = {
     },
     {
       "n": 12,
-      "id": "IR-012",
+      "id": "R12",
       "tema": "Modelo W, R, S, P y M",
       "texto": "En el modelo W, R, S, P y M, ¿qué expresa S?",
       "opciones": {
@@ -642,102 +642,6 @@ const EXAM = {
         "B": "El procedimiento manual que reemplaza al software.",
         "C": "La especificación del comportamiento requerido al software.",
         "D": "El conjunto de situaciones del dominio que deben cambiar."
-      }
-    },
-    {
-      "n": 13,
-      "id": "IR-013",
-      "tema": "Requerimientos no funcionales verificables",
-      "texto": "¿Cuál requisito no funcional está expresado de forma verificable?",
-      "opciones": {
-        "A": "El sistema debe ser rápido para todos los pacientes durante las horas de atención.",
-        "B": "El servicio debe tener muy buena disponibilidad durante los días hábiles del mes.",
-        "C": "La interfaz debe ser fácil de aprender para todos los usuarios de la clínica.",
-        "D": "El 95 % de las búsquedas de turnos debe responder en menos de 2 segundos."
-      }
-    },
-    {
-      "n": 14,
-      "id": "IR-014",
-      "tema": "Producto de la elicitación",
-      "texto": "¿Cuál es el producto inmediato de la elicitación?",
-      "opciones": {
-        "A": "Conocimiento obtenido sobre necesidades, reglas, contexto y conflictos.",
-        "B": "Una arquitectura completa aceptada por todos los interesados.",
-        "C": "Una lista definitiva e inmutable de requisitos del sistema.",
-        "D": "Un conjunto de pruebas de aceptación ya ejecutadas."
-      }
-    },
-    {
-      "n": 15,
-      "id": "IR-015",
-      "tema": "Técnicas de elicitación",
-      "texto": "¿Cuándo conviene una entrevista abierta?",
-      "opciones": {
-        "A": "Cuando ya se conocen todas las respuestas del dominio y sólo falta confirmarlas.",
-        "B": "Cuando el tiempo impide formular preguntas de seguimiento.",
-        "C": "Cuando se busca explorar un dominio poco conocido y descubrir temas nuevos.",
-        "D": "Cuando se necesita comparar respuestas idénticas entre muchas personas de distintas áreas."
-      }
-    },
-    {
-      "n": 16,
-      "id": "IR-016",
-      "tema": "Brainstorming",
-      "texto": "En una sesión de brainstorming, ¿qué regla favorece la generación inicial de ideas?",
-      "opciones": {
-        "A": "Permitir sólo intervenciones de responsables del proyecto.",
-        "B": "Diferir la crítica y registrar propuestas antes de evaluarlas.",
-        "C": "Descartar de inmediato las ideas técnicamente difíciles.",
-        "D": "Cerrar la sesión al encontrar la primera solución viable."
-      }
-    },
-    {
-      "n": 17,
-      "id": "IR-017",
-      "tema": "SRS",
-      "texto": "¿Cuál es la finalidad principal de una SRS?",
-      "opciones": {
-        "A": "Sustituir toda conversación posterior entre clientes y desarrolladores del sistema.",
-        "B": "Describir exclusivamente componentes internos y tecnologías elegidas para la implementación.",
-        "C": "Registrar sólo funciones de pantalla y nombres de datos usados por el programa.",
-        "D": "Dejar una base acordada y revisable de lo que el software debe satisfacer."
-      }
-    },
-    {
-      "n": 18,
-      "id": "IR-018",
-      "tema": "IEEE/ANSI 830-1993",
-      "texto": "Según el índice IEEE/ANSI 830-1993 visto en clase, ¿dónde se ubican las funciones generales del producto?",
-      "opciones": {
-        "A": "En 1.5 Overview de la SRS.",
-        "B": "En 3 Requerimientos específicos del software.",
-        "C": "En 2.2 Funciones del producto.",
-        "D": "En 1.4 Referencias de la SRS."
-      }
-    },
-    {
-      "n": 19,
-      "id": "IR-019",
-      "tema": "Calidad: corrección y completitud",
-      "texto": "¿Qué diferencia corrección de completitud en una SRS?",
-      "opciones": {
-        "A": "Corrección depende del formato de página; completitud, del orden alfabético.",
-        "B": "Corrección refiere a necesidades reales; completitud, a ausencia de omisiones relevantes.",
-        "C": "Corrección exige un diseño técnico detallado; completitud, el código ya terminado.",
-        "D": "Corrección mide la extensión del documento; completitud mide su legibilidad."
-      }
-    },
-    {
-      "n": 20,
-      "id": "IR-020",
-      "tema": "Calidad: no ambigüedad",
-      "texto": "¿Cuándo puede considerarse no ambiguo un requisito?",
-      "opciones": {
-        "A": "Cuando cada lector elige la interpretación que le resulta útil.",
-        "B": "Cuando emplea suficientes términos técnicos, aunque no estén definidos.",
-        "C": "Cuando las personas relevantes le atribuyen una misma interpretación.",
-        "D": "Cuando evita toda mención al dominio del problema."
       }
     }
   ],
@@ -1209,6 +1113,86 @@ if (typeof module !== "undefined") { module.exports = EXAM; }
       $("#resBox").innerHTML = ""; pintarTabla(); pintarRubrica();
     });
     $("#btnGuardarRubrica").addEventListener("click", guardarRubrica);
+    montarBloqueoPegado();
+    var pk = document.getElementById("keyPaste");
+    if (pk) pk.placeholder = "Pegá las " + N + " letras de la clave (A-D)";
+    var hk = document.querySelector("#tab-profesor .hint");
+    if (hk) hk.innerHTML = hk.innerHTML.replace(/\d+ letras/, N + " letras");
+    var en = document.getElementById("escalaN");
+    if (en) en.textContent = N;
+  }
+
+
+  /* ===== bloqueo de pegado: aviso rojo + clave del profesor para habilitarlo ===== */
+  var PEGADO_OK = false;
+  var CLAVE_PEGADO_HASH = "22458e85";
+  var CAMPOS_LIBRES = ["claveDocente", "keyPaste", "clavePegado"];
+
+  function hashPegado(t) {
+    var h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+
+  function montarBloqueoPegado() {
+    var aviso = document.createElement("div");
+    aviso.id = "avisoPegado";
+    aviso.setAttribute("role", "alert");
+    aviso.style.cssText = "display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;" +
+      "background:#8c1c2b;color:#fff;padding:14px 18px;border-radius:10px;max-width:560px;" +
+      "box-shadow:0 8px 24px rgba(0,0,0,.35);font:15px/1.45 system-ui,-apple-system,sans-serif";
+    aviso.innerHTML = "<b>\uD83D\uDEAB No se puede pegar texto.</b><br>En esta instancia las respuestas se escriben a mano." +
+      '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+      '<input id="clavePegado" type="password" placeholder="Clave del profesor" ' +
+      'style="flex:1;min-width:180px;padding:7px 9px;border-radius:6px;border:0;font:inherit;color:#222">' +
+      '<button id="btnClavePegado" type="button" style="padding:7px 12px;border:0;border-radius:6px;background:#fff;' +
+      'color:#8c1c2b;font-weight:600;cursor:pointer">Habilitar pegado</button>' +
+      '<button id="btnCerrarPegado" type="button" style="padding:7px 12px;border:0;border-radius:6px;' +
+      'background:rgba(255,255,255,.25);color:#fff;cursor:pointer">Cerrar</button>' +
+      '</div><div id="msgPegado" style="margin-top:8px;font-size:.9em"></div>';
+    document.body.appendChild(aviso);
+
+    function mostrar() {
+      aviso.style.display = "block";
+      var m = document.getElementById("msgPegado");
+      if (m) m.textContent = "";
+      var c = document.getElementById("clavePegado");
+      if (c) { c.value = ""; c.focus(); }
+    }
+    document.getElementById("btnCerrarPegado").addEventListener("click", function () {
+      aviso.style.display = "none";
+    });
+    document.getElementById("clavePegado").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") document.getElementById("btnClavePegado").click();
+    });
+    document.getElementById("btnClavePegado").addEventListener("click", function () {
+      var v = document.getElementById("clavePegado").value;
+      if (hashPegado(v) === CLAVE_PEGADO_HASH) {
+        PEGADO_OK = true;
+        aviso.style.display = "none";
+      } else {
+        document.getElementById("msgPegado").textContent = "Clave incorrecta.";
+      }
+    });
+
+    document.addEventListener("paste", function (ev) {
+      if (PEGADO_OK) return;
+      var t = ev.target || {};
+      if (CAMPOS_LIBRES.indexOf(t.id || "") >= 0) return;   // la clave del profesor sí se pega
+      if (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && (t.type === "text" || t.type === "search"))) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        mostrar();
+      }
+    }, true);
+    document.addEventListener("drop", function (ev) {
+      if (PEGADO_OK) return;
+      var t = ev.target || {};
+      if (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && t.type === "text")) {
+        ev.preventDefault();
+        mostrar();
+      }
+    }, true);
   }
 
   document.addEventListener("DOMContentLoaded", init);

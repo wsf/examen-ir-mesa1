@@ -946,5 +946,425 @@
       "C": "Historial auditable y exportación PDF.",
       "D": "Solo cancelación y reservar 2 puntos para la siguiente revisión."
     }
+  },
+  {
+    "id": "R01",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Naturaleza del software",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Cuál descripción explica mejor por qué el software es más que un programa ejecutable?",
+    "opciones": {
+      "A": "Incluye programas, datos, documentación y conocimiento del dominio.",
+      "B": "Es el conjunto de pantallas con el que interactúa el usuario.",
+      "C": "Es el código fuente que se entrega para compilar.",
+      "D": "Incluye sólo funciones visibles y pruebas automatizadas."
+    }
+  },
+  {
+    "id": "R02",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Definición de requisito",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "Según la definición de requisito trabajada en clase, ¿qué conjunto reúne sus tres sentidos?",
+    "opciones": {
+      "A": "Condición necesaria, capacidad requerida y representación documentada.",
+      "B": "Necesidad del usuario, diseño técnico y código.",
+      "C": "Historia de usuario, caso de uso y prototipo.",
+      "D": "Objetivo comercial, presupuesto y cronograma."
+    }
+  },
+  {
+    "id": "R03",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Dificultad esencial vs. accidental",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Qué diferencia una dificultad esencial de una accidental en el desarrollo de software?",
+    "opciones": {
+      "A": "La esencial se corrige con mejores herramientas; la accidental, con análisis.",
+      "B": "La esencial proviene del problema; la accidental, de los medios usados para resolverlo.",
+      "C": "La esencial aparece sólo en sistemas críticos; la accidental, en los demás.",
+      "D": "La esencial corresponde al código; la accidental, a los interesados."
+    }
+  },
+  {
+    "id": "R04",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Interesados (stakeholders)",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "Al identificar stakeholders de un sistema hospitalario, ¿qué información resulta más útil?",
+    "opciones": {
+      "A": "Una lista de nombres y cargos ordenada por jerarquía.",
+      "B": "El organigrama formal y la antigüedad de cada persona.",
+      "C": "Sus intereses, decisiones, conocimiento y relación con el sistema.",
+      "D": "Un inventario de usuarios que accederán a la interfaz."
+    }
+  },
+  {
+    "id": "R05",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Gap semántico",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Qué práctica ayuda a reducir el gap semántico entre usuarios y equipo de desarrollo?",
+    "opciones": {
+      "A": "Concentrar la comunicación en un único documento final.",
+      "B": "Evitar ejemplos para no condicionar la solución.",
+      "C": "Acordar términos y validar escenarios con los interesados.",
+      "D": "Reemplazar vocabulario clínico por términos técnicos."
+    }
+  },
+  {
+    "id": "R06",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Ciclo de vida como aprendizaje",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Por qué un ciclo de vida puede verse como una estrategia de aprendizaje?",
+    "opciones": {
+      "A": "Ordena investigación, decisiones, construcción y validación para corregir lo entendido.",
+      "B": "Define sólo la secuencia de entregas sin considerar evidencia del usuario.",
+      "C": "Traslada el análisis de requisitos a la etapa final del proyecto.",
+      "D": "Fija desde el inicio todos los requisitos y evita revisiones posteriores."
+    }
+  },
+  {
+    "id": "R07",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Giro copernicano ágil",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "En el giro copernicano ágil, ¿qué suele cambiar frente a un enfoque predictivo?",
+    "opciones": {
+      "A": "Se fija el diseño completo y se ajusta la cantidad de usuarios previstos.",
+      "B": "Se fija el alcance y se eliminan las restricciones de costo del proyecto.",
+      "C": "Se fija capacidad y tiempo; el alcance se ajusta según valor y aprendizaje.",
+      "D": "Se fija la documentación final y se reduce la validación con interesados."
+    }
+  },
+  {
+    "id": "R08",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Modelo en V",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Qué relación caracteriza al modelo en V?",
+    "opciones": {
+      "A": "Cada requisito funcional se valida sólo al final del desarrollo.",
+      "B": "Cada nivel de especificación prepara una comprobación correspondiente.",
+      "C": "Cada iteración exige una nueva arquitectura del sistema.",
+      "D": "Cada actividad de diseño sustituye una prueba prevista."
+    }
+  },
+  {
+    "id": "R09",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Modelo de Loucopoulos",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "En el modelo de Loucopoulos, ¿cómo se relacionan elicitación, especificación y validación?",
+    "opciones": {
+      "A": "Funcionan como entregas cerradas sin retorno entre sí.",
+      "B": "Se ejecutan únicamente después de construir el software.",
+      "C": "Intercambian conocimiento, modelos y feedback de manera iterativa.",
+      "D": "Son nombres distintos para una sola actividad de entrevistas."
+    }
+  },
+  {
+    "id": "R10",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Trazabilidad",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "Si cambia una norma de privacidad, ¿para qué sirve la trazabilidad hacia adelante?",
+    "opciones": {
+      "A": "Para localizar diseño, código y pruebas afectados por el cambio.",
+      "B": "Para reemplazar la validación de los requisitos modificados.",
+      "C": "Para identificar quién redactó por primera vez la norma.",
+      "D": "Para reconstruir la necesidad original de un requisito."
+    }
+  },
+  {
+    "id": "R11",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Necesidad, deseo y expectativa",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Cuál opción distingue mejor necesidad, deseo y expectativa?",
+    "opciones": {
+      "A": "Necesidad: requisito aprobado; deseo: defecto; expectativa: tarea de implementación.",
+      "B": "Necesidad: dato medible; deseo: prueba; expectativa: diagrama del sistema.",
+      "C": "Necesidad: problema a resolver; deseo: solución preferida; expectativa: resultado supuesto.",
+      "D": "Necesidad: interfaz elegida; deseo: regla obligatoria; expectativa: norma vigente."
+    }
+  },
+  {
+    "id": "R12",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Modelo W, R, S, P y M",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "En el modelo W, R, S, P y M, ¿qué expresa S?",
+    "opciones": {
+      "A": "La política de seguridad impuesta por la organización.",
+      "B": "El procedimiento manual que reemplaza al software.",
+      "C": "La especificación del comportamiento requerido al software.",
+      "D": "El conjunto de situaciones del dominio que deben cambiar."
+    }
+  },
+  {
+    "id": "R13",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Requerimientos no funcionales verificables",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Cuál requisito no funcional está expresado de forma verificable?",
+    "opciones": {
+      "A": "El sistema debe ser rápido para todos los pacientes durante las horas de atención.",
+      "B": "El servicio debe tener muy buena disponibilidad durante los días hábiles del mes.",
+      "C": "La interfaz debe ser fácil de aprender para todos los usuarios de la clínica.",
+      "D": "El 95 % de las búsquedas de turnos debe responder en menos de 2 segundos."
+    }
+  },
+  {
+    "id": "R14",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Producto de la elicitación",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Cuál es el producto inmediato de la elicitación?",
+    "opciones": {
+      "A": "Conocimiento obtenido sobre necesidades, reglas, contexto y conflictos.",
+      "B": "Una arquitectura completa aceptada por todos los interesados.",
+      "C": "Una lista definitiva e inmutable de requisitos del sistema.",
+      "D": "Un conjunto de pruebas de aceptación ya ejecutadas."
+    }
+  },
+  {
+    "id": "R15",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Técnicas de elicitación",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Cuándo conviene una entrevista abierta?",
+    "opciones": {
+      "A": "Cuando ya se conocen todas las respuestas del dominio y sólo falta confirmarlas.",
+      "B": "Cuando el tiempo impide formular preguntas de seguimiento.",
+      "C": "Cuando se busca explorar un dominio poco conocido y descubrir temas nuevos.",
+      "D": "Cuando se necesita comparar respuestas idénticas entre muchas personas de distintas áreas."
+    }
+  },
+  {
+    "id": "R16",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Brainstorming",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "En una sesión de brainstorming, ¿qué regla favorece la generación inicial de ideas?",
+    "opciones": {
+      "A": "Permitir sólo intervenciones de responsables del proyecto.",
+      "B": "Diferir la crítica y registrar propuestas antes de evaluarlas.",
+      "C": "Descartar de inmediato las ideas técnicamente difíciles.",
+      "D": "Cerrar la sesión al encontrar la primera solución viable."
+    }
+  },
+  {
+    "id": "R17",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "SRS",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Cuál es la finalidad principal de una SRS?",
+    "opciones": {
+      "A": "Sustituir toda conversación posterior entre clientes y desarrolladores del sistema.",
+      "B": "Describir exclusivamente componentes internos y tecnologías elegidas para la implementación.",
+      "C": "Registrar sólo funciones de pantalla y nombres de datos usados por el programa.",
+      "D": "Dejar una base acordada y revisable de lo que el software debe satisfacer."
+    }
+  },
+  {
+    "id": "R18",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "IEEE/ANSI 830-1993",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "Según el índice IEEE/ANSI 830-1993 visto en clase, ¿dónde se ubican las funciones generales del producto?",
+    "opciones": {
+      "A": "En 1.5 Overview de la SRS.",
+      "B": "En 3 Requerimientos específicos del software.",
+      "C": "En 2.2 Funciones del producto.",
+      "D": "En 1.4 Referencias de la SRS."
+    }
+  },
+  {
+    "id": "R19",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Calidad: corrección y completitud",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Qué diferencia corrección de completitud en una SRS?",
+    "opciones": {
+      "A": "Corrección depende del formato de página; completitud, del orden alfabético.",
+      "B": "Corrección refiere a necesidades reales; completitud, a ausencia de omisiones relevantes.",
+      "C": "Corrección exige un diseño técnico detallado; completitud, el código ya terminado.",
+      "D": "Corrección mide la extensión del documento; completitud mide su legibilidad."
+    }
+  },
+  {
+    "id": "R20",
+    "origen": "recuperatorio",
+    "caso": "",
+    "microcaso": false,
+    "tema": "Calidad: no ambigüedad",
+    "clases": "",
+    "referencia": [
+      {
+        "texto": "Recuperatorio · material de cátedra",
+        "url": "https://teo-req-uai.netlify.app/"
+      }
+    ],
+    "texto": "¿Cuándo puede considerarse no ambiguo un requisito?",
+    "opciones": {
+      "A": "Cuando cada lector elige la interpretación que le resulta útil.",
+      "B": "Cuando emplea suficientes términos técnicos, aunque no estén definidos.",
+      "C": "Cuando las personas relevantes le atribuyen una misma interpretación.",
+      "D": "Cuando evita toda mención al dominio del problema."
+    }
   }
 ]
