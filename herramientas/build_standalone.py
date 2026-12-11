@@ -19,9 +19,10 @@ for patron in (r"AABCACBCACACCDACDBCD",):
         if re.search(patron, texto):
             raise SystemExit(f"ABORTADO: se detectó una clave de respuestas en {nombre}")
 
-html = html.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{css}\n</style>")
-html = html.replace('<script src="exam-data.js"></script>\n<script src="app.js"></script>',
-                    f"<script>\n{data}\n</script>\n<script>\n{app}\n</script>")
+# los assets pueden venir versionados (styles.css?v=...): se tolera la query
+html = re.sub(r'<link rel="stylesheet" href="styles\.css(\?[^"]*)?">', lambda m: f"<style>\n{css}\n</style>", html)
+html = re.sub(r'<script src="exam-data\.js(\?[^"]*)?"></script>\s*<script src="app\.js(\?[^"]*)?"></script>',
+              lambda m: f"<script>\n{data}\n</script>\n<script>\n{app}\n</script>", html)
 html = html.replace("<title>", "<!-- Versión de archivo único: no requiere servidor ni internet -->\n<title>")
 
 out = BASE / "examen-ir-mesa1-standalone.html"
