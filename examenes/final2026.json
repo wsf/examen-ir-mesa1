@@ -21,7 +21,7 @@
     },
     "politica_ia": ""
   },
-  "consigna": "Resolvé las 20 preguntas de opción múltiple. Marcá una sola respuesta por pregunta y usá los datos del caso correspondiente. Respondé las cinco consignas de desarrollo en forma individual, con evidencia del TP que entregó tu equipo. Identificá cada artefacto con su ID o nombre de sección y la versión o fecha que figure en la entrega. Si el artefacto falta, indicá el faltante y distinguí tu propuesta nueva de la evidencia disponible. Usá referencias internas y anonimización para evitar copiar datos personales.",
+  "consigna": "Resolvé las 12 preguntas de opción múltiple. Marcá una sola respuesta por pregunta y usá los datos del caso correspondiente. Respondé las tres consignas de desarrollo en forma individual, con evidencia del TP que entregó tu equipo. Identificá cada artefacto con su ID o nombre de sección y la versión o fecha que figure en la entrega. Si el artefacto falta, indicá el faltante y distinguí tu propuesta nueva de la evidencia disponible. Usá referencias internas y anonimización para evitar copiar datos personales.",
   "parteBIntro": "",
   "casos": [
     {

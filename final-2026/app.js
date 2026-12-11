@@ -322,7 +322,7 @@
         ". Podés volver a completarlos antes de confirmar." + avisoCondicion;
     } else {
       box.hidden = false; box.className = "aviso calmo";
-      box.innerHTML = "✓ Los 25 ítems tienen respuesta. " +
+      box.innerHTML = "✓ Los " + TOTAL + " ítems tienen respuesta. " +
         (marcadas.length ? "Tenés " + marcadas.length + " marcado(s) para revisar: " + marcadas.join(", ") + "." : "No hay ítems marcados para revisar.") +
         avisoCondicion;
     }

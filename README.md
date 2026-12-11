@@ -6,7 +6,7 @@ Prof. Alejandro Sartorio.
 
 | Página | Qué es |
 |---|---|
-| `/final-2026/` | **Final de Ingeniería de Requerimientos 2026** (vigente): 20 preguntas de opción múltiple sobre 5 casos + 5 consignas de desarrollo sobre el TP integrador |
+| `/final-2026/` | **Final de Ingeniería de Requerimientos 2026** (vigente): 12 preguntas de opción múltiple sobre casos + 3 consignas de desarrollo sobre el TP integrador |
 | `/recuperatorio-mesa1/` | Recuperatorio de IR (instancia anterior): 20 preguntas + coloquio con caso |
 
 ## Cómo se usa la app del final
