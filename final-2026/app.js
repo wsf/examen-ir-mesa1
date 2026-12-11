@@ -434,10 +434,10 @@
       '<div><div class="big">' + contestadas + " / " + det.length + '</div><div class="lbl">Respondidas</div></div>' +
       '<div><div class="big">' + bCompletas + " / " + EXAM.desarrollos.length + '</div><div class="lbl">Consignas B escritas</div></div>' +
       "</div>";
-    html += '<div class="aviso calmo">Parte A: <b>' + aciertos + " acierto(s) × " + PUNTAJE.parteA_por_acierto +
+    html += '<div class="aviso calmo">Parte A: <b>' + aciertos + " acierto(s) × " + n2c(PUNTAJE.parteA_por_acierto) +
       " = " + n2c(puntosA) + " punto(s)</b> sobre " + PUNTAJE.parteA_total + ". " +
       (blancas ? "En blanco: " + blancas + ". " : "") +
-      "La Parte B (" + PUNTAJE.parteB_total + " puntos, " + PUNTAJE.parteB_por_consigna +
+      "La Parte B (" + PUNTAJE.parteB_total + " puntos, " + n2c(PUNTAJE.parteB_por_consigna) +
       " por consigna) se puntúa más abajo con la rúbrica de 3 criterios.</div>";
 
     html += "<h3>Resultado de cada pregunta</h3>";
