@@ -17,7 +17,7 @@
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = (EXAM.config || {});
   var DURACION_MIN = cfg.duracion_min || 120;
-  var APP_VERSION = "notas5";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
+  var APP_VERSION = "corta12";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
   var REF = cfg.referencias || {};
   var MODO = cfg.modo || "cerrada";
   var PUNTAJE = EXAM.puntaje || { parteA_total: 4, parteA_por_acierto: 0.2, parteB_total: 6, parteB_por_consigna: 1.2 };
@@ -131,6 +131,13 @@
     if (pol) { cajaPol.hidden = false; cajaPol.innerHTML = "<b>Uso de IA.</b> " + esc(pol); }
     else { cajaPol.hidden = true; cajaPol.innerHTML = ""; }
     $("#pieTexto").textContent = EXAM.titulo + " · " + (EXAM.meta.institucion || "") + " · versión " + APP_VERSION;
+    /* portada: cantidades y puntajes salen del examen compuesto, no de textos fijos */
+    var nA = (EXAM.preguntas || []).length, nB = (EXAM.desarrollos || []).length;
+    var elA = $("#tituloParteA"), elB = $("#tituloParteB"), hintA = $("#hintParteA");
+    if (elA) elA.textContent = "Parte A · " + nA + " preguntas de opción múltiple (" + n2c(PUNTAJE.parteA_total) + " puntos)";
+    if (hintA) hintA.textContent = "Una sola respuesta por pregunta. Cada acierto vale " + n2c(PUNTAJE.parteA_por_acierto) +
+      ". Las opciones se muestran en orden distinto en cada intento: la letra que ves es la posición en pantalla.";
+    if (elB) elB.textContent = "Parte B · " + nB + " consignas de desarrollo (" + n2c(PUNTAJE.parteB_total) + " puntos)";
   }
 
   function actualizarAvance() {
@@ -486,7 +493,7 @@
     html += '<div class="nota">' +
       '<div><div class="big">' + n2c(notaMC) + ' / 10</div><div class="lbl">Nota múltiple choice</div></div>' +
       '<div><div class="big">' + n2c(notaB) + ' / 10</div><div class="lbl">Nota Parte B</div></div>' +
-      '<div><div class="big">' + n2c(total) + ' / 10</div><div class="lbl">Nota final</div></div>' +
+      '<div><div class="big">' + n2c(total) + ' / ' + n2c(PUNTAJE.parteA_total + PUNTAJE.parteB_total) + '</div><div class="lbl">Nota final</div></div>' +
       '<div><div class="big ' + (total >= aprob ? "ok" : "bad") + '">' + (total >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
       '</div><div class="lbl">Corte ' + aprob + "</div></div></div>";
     html += '<p class="hint">Puntos: Parte A ' + n2c(puntosA) + " / " + PUNTAJE.parteA_total +
@@ -532,7 +539,7 @@
       corr += "<h2>Corrección</h2><p class='nota'>Parte A: <b>" + n2c(A) + " / " + PUNTAJE.parteA_total +
         "</b> (" + det.filter(function (d) { return d.ok; }).length + " aciertos de " + det.length +
         ") · Parte B: <b>" + n2c(B) + " / " + PUNTAJE.parteB_total + "</b> · Nota final: <b>" +
-        n2c(A + B) + " / 10</b> — " + (A + B >= aprob ? "APROBADO" : "NO APROBADO") + " (corte " + aprob + ")</p>";
+        n2c(A + B) + " / " + n2c(PUNTAJE.parteA_total + PUNTAJE.parteB_total) + "</b> — " + (A + B >= aprob ? "APROBADO" : "NO APROBADO") + " (corte " + aprob + ")</p>";
       corr += "<table><thead><tr><th>#</th><th>Ítem</th><th>Tema</th><th>Respuesta</th><th>Clave</th><th>Resultado</th></tr></thead><tbody>" +
         det.map(function (d) {
           return "<tr><td>" + d.n + "</td><td>" + esc(d.id) + "</td><td>" + esc(d.tema || "") + "</td><td>" +

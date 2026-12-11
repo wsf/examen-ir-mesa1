@@ -62,27 +62,17 @@
     "A09",
     "A10",
     "A11",
-    "A12",
-    "A13",
-    "A14",
-    "A15",
-    "A16",
-    "A17",
-    "A18",
-    "A19",
-    "A20"
+    "A12"
   ],
   "desarrollos": [
     "B01",
     "B02",
-    "B03",
-    "B04",
-    "B05"
+    "B03"
   ],
   "puntaje": {
-    "parteA_total": 4,
-    "parteA_por_acierto": 0.2,
-    "parteB_total": 6,
+    "parteA_total": 6.0,
+    "parteA_por_acierto": 0.5,
+    "parteB_total": 3.6,
     "parteB_por_consigna": 1.2
   }
 }

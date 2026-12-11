@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Final de Ingeniería de Requerimientos 2026</title>
-<meta name="description" content="Examen final de Ingeniería de Requerimientos 2026 — 20 preguntas de opción múltiple sobre casos y 5 consignas de desarrollo.">
+<meta name="description" content="Examen final de Ingeniería de Requerimientos 2026 — preguntas de opción múltiple sobre casos y consignas de desarrollo.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="styles.css?v=notas5">
+<link rel="stylesheet" href="styles.css?v=corta12">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
 
 <div class="barra">
   <div class="wrap">
-    <span class="chip" id="chipAvance" aria-live="polite">0 de 25 respondidas</span>
+    <span class="chip" id="chipAvance" aria-live="polite">—</span>
     <span class="prog" role="progressbar" aria-labelledby="chipAvance" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><i id="progBar"></i></span>
     <span class="chip" id="chipGuardado" aria-live="polite">Sin cambios aún</span>
     <button class="btn ghost chico" id="btnDatos" hidden>Mis datos</button>
@@ -63,9 +63,9 @@
     <div class="card">
       <h2>Examen</h2>
       <p id="consignaTxt"></p>
-      <h3>Parte A · 20 preguntas de opción múltiple (4 puntos)</h3>
-      <p class="hint">Una sola respuesta por pregunta. Cada acierto vale 0,20. Las opciones se muestran en orden distinto en cada intento: la letra que ves es la posición en pantalla.</p>
-      <h3>Parte B · 5 consignas de desarrollo (6 puntos)</h3>
+      <h3 id="tituloParteA">Parte A</h3>
+      <p class="hint" id="hintParteA"></p>
+      <h3 id="tituloParteB">Parte B</h3>
       <p id="parteBIntro"></p>
       <div class="aviso" id="politicaIA"></div>
       <div class="acciones">
@@ -194,7 +194,7 @@
   </div>
 </footer>
 
-<script src="exam-data.js?v=notas5"></script>
-<script src="app.js?v=notas5"></script>
+<script src="exam-data.js?v=corta12"></script>
+<script src="app.js?v=corta12"></script>
 </body>
 </html>
