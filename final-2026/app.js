@@ -660,21 +660,6 @@
     descargar("informe-correccion-final2026.md", md, "text/markdown;charset=utf-8");
   }
 
-  /* ---------- reloj ---------- */
-  function arrancarReloj() {
-    var chip = $("#chipReloj");
-    function tick() {
-      if (estado.entrega) { chip.textContent = "Entrega cerrada"; chip.className = "chip ok"; return; }
-      var restante = DURACION_MIN * 60000 - (Date.now() - new Date(estado.iniciado).getTime());
-      if (restante <= 0) { chip.textContent = "⏰ Tiempo cumplido — entregá ahora"; chip.className = "chip warn"; return; }
-      var m = Math.floor(restante / 60000), s = Math.floor((restante % 60000) / 1000);
-      chip.textContent = "⏱ Restan " + m + ":" + (s < 10 ? "0" : "") + s;
-      chip.className = "chip";
-      setTimeout(tick, 1000);
-    }
-    tick();
-  }
-
   /* ---------- teclado ---------- */
   function teclado(ev) {
     var t = ev.target || {};
@@ -705,7 +690,6 @@
 
   function iniciar() {
     pintarCabecera();
-    arrancarReloj();
     $("#alumnoNombre").value = estado.alumno.nombre || "";
     $("#alumnoLegajo").value = estado.alumno.legajo || "";
     $("#alumnoComision").value = estado.alumno.comision || "";
