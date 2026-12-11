@@ -17,7 +17,7 @@
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = (EXAM.config || {});
   var DURACION_MIN = cfg.duracion_min || 120;
-  var APP_VERSION = "notas4";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
+  var APP_VERSION = "notas5";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
   var REF = cfg.referencias || {};
   var MODO = cfg.modo || "cerrada";
   var PUNTAJE = EXAM.puntaje || { parteA_total: 4, parteA_por_acierto: 0.2, parteB_total: 6, parteB_por_consigna: 1.2 };
@@ -365,6 +365,11 @@
     persistir();
     pintarEntrega(p);
     vista("entrega");
+    /* llevar la vista a la corrección, que es lo que el docente va a mirar */
+    var cardCorr = $("#cardCorreccion");
+    if (cardCorr && !cardCorr.hidden) {
+      try { cardCorr.scrollIntoView({ block: "start" }); } catch (e) { window.scrollTo(0, cardCorr.offsetTop); }
+    }
   }
 
   function pintarEntrega(p) {
