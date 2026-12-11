@@ -150,7 +150,7 @@ html_doc = f"""<!DOCTYPE html>
     <p>{esc(EXAMEN['meta']['examen'])} · Prof. {esc(EXAMEN['meta']['profesor'])} · {esc(EXAMEN['meta']['sede'])}</p>
     <p>Parte A: {len(EXAMEN['preguntas'])} de opción múltiple ({PUNTAJE['parteA_total']} puntos) ·
        Parte B: {len(EXAMEN['desarrollos'])} consignas ({PUNTAJE['parteB_total']} puntos) ·
-       aprueba con {CFG['puntaje_aprobacion']} · duración {CFG['duracion_min']} min</p>
+       aprueba con {CFG['puntaje_aprobacion']} · <strong>sin límite de tiempo</strong></p>
     <p class="aviso">Material docente — no se entrega a los alumnos.</p>
   </header>
 
