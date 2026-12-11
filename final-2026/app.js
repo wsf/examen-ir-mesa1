@@ -17,7 +17,7 @@
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = (EXAM.config || {});
   var DURACION_MIN = cfg.duracion_min || 120;
-  var APP_VERSION = "corta12";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
+  var APP_VERSION = "corta13";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
   var REF = cfg.referencias || {};
   var MODO = cfg.modo || "cerrada";
   var PUNTAJE = EXAM.puntaje || { parteA_total: 4, parteA_por_acierto: 0.2, parteB_total: 6, parteB_por_consigna: 1.2 };
@@ -450,7 +450,7 @@
     html += '<div class="aviso calmo">Parte A: <b>' + aciertos + " acierto(s) × " + n2c(PUNTAJE.parteA_por_acierto) +
       " = " + n2c(puntosA) + " punto(s)</b> sobre " + PUNTAJE.parteA_total + ". " +
       (blancas ? "En blanco: " + blancas + ". " : "") +
-      "La Parte B (" + PUNTAJE.parteB_total + " puntos, " + n2c(PUNTAJE.parteB_por_consigna) +
+      "La Parte B (" + n2c(PUNTAJE.parteB_total) + " puntos, " + n2c(PUNTAJE.parteB_por_consigna) +
       " por consigna) se puntúa más abajo con la rúbrica de 3 criterios.</div>";
 
     html += "<h3>Resultado de cada pregunta</h3>";
@@ -488,17 +488,19 @@
     var B = docPuntajeB({ rubrica: rub });
     var total = puntosA + B;
     var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 6);
+    var maxExamen = (PUNTAJE.parteA_total || 0) + (PUNTAJE.parteB_total || 0);
     var notaMC = PUNTAJE.parteA_total ? (puntosA / PUNTAJE.parteA_total) * 10 : 0;
     var notaB = PUNTAJE.parteB_total ? (B / PUNTAJE.parteB_total) * 10 : 0;
+    var notaFinal = maxExamen ? (total / maxExamen) * 10 : 0;
     html += '<div class="nota">' +
       '<div><div class="big">' + n2c(notaMC) + ' / 10</div><div class="lbl">Nota múltiple choice</div></div>' +
       '<div><div class="big">' + n2c(notaB) + ' / 10</div><div class="lbl">Nota Parte B</div></div>' +
-      '<div><div class="big">' + n2c(total) + ' / ' + n2c(PUNTAJE.parteA_total + PUNTAJE.parteB_total) + '</div><div class="lbl">Nota final</div></div>' +
-      '<div><div class="big ' + (total >= aprob ? "ok" : "bad") + '">' + (total >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
-      '</div><div class="lbl">Corte ' + aprob + "</div></div></div>";
-    html += '<p class="hint">Puntos: Parte A ' + n2c(puntosA) + " / " + PUNTAJE.parteA_total +
-      " (" + aciertos + " de " + det.length + " aciertos) · Parte B " + n2c(B) + " / " + PUNTAJE.parteB_total +
-      ". La nota del múltiple choice es la Parte A llevada a 10; la de la Parte B, la rúbrica llevada a 10.</p>";
+      '<div><div class="big">' + n2c(notaFinal) + ' / 10</div><div class="lbl">Nota final</div></div>' +
+      '<div><div class="big ' + (notaFinal >= aprob ? "ok" : "bad") + '">' + (notaFinal >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
+      '</div><div class="lbl">Corte ' + n2c(aprob) + "</div></div></div>";
+    html += '<p class="hint">Puntos: Parte A ' + n2c(puntosA) + " / " + n2c(PUNTAJE.parteA_total) +
+      " (" + aciertos + " de " + det.length + " aciertos) · Parte B " + n2c(B) + " / " + n2c(PUNTAJE.parteB_total) +
+      ". Cada nota es su parte llevada a 10; la nota final es el total (" + n2c(maxExamen) + " puntos) llevado a 10.</p>";
     html += '<div class="acciones"><button class="btn ghost" id="btnCsvEntrega">Exportar CSV</button>' +
       '<button class="btn ghost" id="btnMdEntrega">Informe .md</button>' +
       '<button class="btn ghost" id="btnImprimirCorr">Imprimir / PDF</button>' +
@@ -536,10 +538,12 @@
       var A = docPuntajeA(det);
       var B = docPuntajeB({ rubrica: rub });
       var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 6);
-      corr += "<h2>Corrección</h2><p class='nota'>Parte A: <b>" + n2c(A) + " / " + PUNTAJE.parteA_total +
+      var maxEx = (PUNTAJE.parteA_total || 0) + (PUNTAJE.parteB_total || 0);
+      var notaFin = maxEx ? ((A + B) / maxEx) * 10 : 0;
+      corr += "<h2>Corrección</h2><p class='nota'>Parte A: <b>" + n2c(A) + " / " + n2c(PUNTAJE.parteA_total) +
         "</b> (" + det.filter(function (d) { return d.ok; }).length + " aciertos de " + det.length +
-        ") · Parte B: <b>" + n2c(B) + " / " + PUNTAJE.parteB_total + "</b> · Nota final: <b>" +
-        n2c(A + B) + " / " + n2c(PUNTAJE.parteA_total + PUNTAJE.parteB_total) + "</b> — " + (A + B >= aprob ? "APROBADO" : "NO APROBADO") + " (corte " + aprob + ")</p>";
+        ") · Parte B: <b>" + n2c(B) + " / " + n2c(PUNTAJE.parteB_total) + "</b> · Nota final: <b>" +
+        n2c(notaFin) + " / 10</b> — " + (notaFin >= aprob ? "APROBADO" : "NO APROBADO") + " (corte " + n2c(aprob) + ")</p>";
       corr += "<table><thead><tr><th>#</th><th>Ítem</th><th>Tema</th><th>Respuesta</th><th>Clave</th><th>Resultado</th></tr></thead><tbody>" +
         det.map(function (d) {
           return "<tr><td>" + d.n + "</td><td>" + esc(d.id) + "</td><td>" + esc(d.tema || "") + "</td><td>" +
