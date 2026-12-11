@@ -173,95 +173,113 @@
   }
 
   /* ---------- examen ---------- */
+  function contarPalabras(t) { return (t || "").trim() ? t.trim().split(/\s+/).length : 0; }
+
+  function casoDeItem(q) {
+    if (q.microcaso || !q.caso) return null;
+    return EXAM.casos.filter(function (c) { return c.id === q.caso; })[0] || null;
+  }
+
   function irA(i) {
     if (i < 0) i = 0;
     if (i > TOTAL - 1) i = TOTAL - 1;
     estado.indice = i; persistir();
-    pintarPaso();
+    var el = document.getElementById("item-" + i);
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
+    el.classList.add("destello");
+    setTimeout(function () { el.classList.remove("destello"); }, 1500);
   }
 
-  function pintarPaso() {
-    var paso = PASOS[estado.indice];
-    var esA = paso.tipo === "A";
-    $("#posicion").textContent = "Ítem " + (estado.indice + 1) + " de " + TOTAL + (esA ? " · Parte A" : " · Parte B");
-    $("#btnAnterior").disabled = estado.indice === 0;
-    $("#btnSiguiente").disabled = estado.indice === TOTAL - 1;
-    $("#bloquePregunta").hidden = !esA;
-    $("#bloqueDesarrollo").hidden = esA;
-    if (esA) pintarPregunta(paso); else pintarDesarrollo(paso);
-    actualizarAvance();
-  }
+  /* Todas las preguntas en un mismo formulario: nada se pierde al moverse. */
+  function pintarTodo() {
+    var partes = [], casoVisto = {};
+    PASOS.forEach(function (paso, i) {
+      var esA = paso.tipo === "A";
+      var id = paso.id;
+      var q = esA ? paso.q : paso.d;
+      var tema = q.tema || "";
+      var marcada = !!estado.marcadas[id];
+      partes.push('<div class="card item" id="item-' + i + '" data-id="' + esc(id) + '" tabindex="0">');
+      var caso = esA ? casoDeItem(q) : null;
+      if (caso) {
+        var visto = !!casoVisto[caso.id];
+        casoVisto[caso.id] = true;
+        partes.push('<div class="caso' + (visto ? " repetido" : "") + '"><b>' + esc(caso.titulo) + "</b>" +
+          (visto ? ' <span class="hint">(el mismo caso)</span>' : "<p>" + esc(caso.texto) + "</p>") + "</div>");
+      }
+      partes.push('<div class="encabezado"><span class="idq">' + (i + 1) + ". " + esc(id) +
+        (esA ? "" : " · desarrollo") + "</span>" +
+        (tema ? '<span class="chip">' + esc(tema) + "</span>" : "") +
+        '<button type="button" class="btn ghost chico marca" data-id="' + esc(id) + '" aria-pressed="' + marcada + '">' +
+        (marcada ? "⚑ Marcada para revisar" : "Marcar para revisar") + "</button></div>");
+      partes.push('<div class="ref" data-ref="' + esc(id) + '" hidden></div>');
+      partes.push('<p class="enunciado">' + esc(q.texto || q.consigna || "") + "</p>");
+      if (esA) {
+        partes.push('<fieldset class="opciones" data-id="' + esc(id) + '"><legend class="oculto">Opciones de respuesta</legend>');
+        ordenOpciones(paso.q).forEach(function (orig, pos) {
+          var elegida = estado.respuestas[id] === orig;
+          partes.push('<label class="opcion' + (elegida ? " elegida" : "") + '" data-orig="' + orig + '">' +
+            '<input type="radio" name="' + esc(id) + '" value="' + orig + '"' + (elegida ? " checked" : "") + ">" +
+            '<span class="marca">' + LETRAS[pos] + ')</span><span>' + esc(paso.q.opciones[orig]) + "</span></label>");
+        });
+        partes.push("</fieldset>");
+      } else {
+        var t = estado.desarrollos[id] || "";
+        partes.push('<label class="field">Tu respuesta' +
+          '<textarea rows="10" data-des="' + esc(id) + '" placeholder="Desarrollá tu respuesta citando evidencia del TP (artefacto, ID o sección, versión o fecha)…">' +
+          esc(t) + "</textarea></label>" +
+          '<p class="hint"><span data-cont="' + esc(id) + '">' + contarPalabras(t) +
+          " palabras</span> · Si el artefacto no está en la entrega, indicá el faltante y distinguí tu propuesta nueva de la evidencia disponible.</p>");
+      }
+      partes.push("</div>");
+    });
+    $("#items").innerHTML = partes.join("");
 
-  function pintarPregunta(paso) {
-    var q = paso.q;
-    var caso = (!q.microcaso && q.caso) ? EXAM.casos.filter(function (c) { return c.id === q.caso; })[0] : null;
-    if (caso) {
-      $("#bloqueCaso").hidden = false;
-      $("#casoTitulo").textContent = caso.titulo;
-      $("#casoTexto").textContent = caso.texto;
-      $("#casoItems").innerHTML = EXAM.preguntas.filter(function (x) { return x.caso === caso.id; }).map(function (x) {
-        var idx = PASOS.findIndex(function (p) { return p.id === x.id; });
-        var est = estado.respuestas[x.id] ? "respondida" : "blanco";
-        return '<button type="button" data-ir="' + idx + '" data-estado="' + est + '" data-marcada="' +
-          (estado.marcadas[x.id] ? "true" : "false") + '" aria-current="' + (x.id === q.id) + '">' + esc(x.id) + "</button>";
-      }).join("");
-      $$("#casoItems button").forEach(function (b) {
-        b.addEventListener("click", function () { irA(parseInt(b.dataset.ir, 10)); });
-      });
-    } else {
-      $("#bloqueCaso").hidden = true;
-    }
-
-    $("#pregId").textContent = q.id + (q.microcaso ? " · microcaso independiente" : "");
-    $("#pregTema").textContent = q.tema || "";
-    pintarRef($("#pregRef"), q);
-    $("#pregTexto").textContent = q.texto;
-
-    var orden = ordenOpciones(q);
-    $("#opciones").innerHTML = orden.map(function (orig, pos) {
-      var elegida = estado.respuestas[q.id] === orig;
-      return '<label class="opcion' + (elegida ? " elegida" : "") + '" data-orig="' + orig + '">' +
-        '<input type="radio" name="' + q.id + '" value="' + orig + '"' + (elegida ? " checked" : "") + ">" +
-        '<span class="marca">' + LETRAS[pos] + ')</span><span>' + esc(q.opciones[orig]) + "</span></label>";
-    }).join("");
-    $$("#opciones input").forEach(function (inp) {
+    $$("#items .opciones input").forEach(function (inp) {
       inp.addEventListener("change", function () {
-        estado.respuestas[q.id] = inp.value;   // por ID ORIGINAL
+        var box = inp.closest(".opciones");
+        estado.respuestas[box.dataset.id] = inp.value;
         persistir();
-        $$("#opciones .opcion").forEach(function (l) { l.classList.toggle("elegida", l.dataset.orig === inp.value); });
+        $$(".opcion", box).forEach(function (l) { l.classList.toggle("elegida", l.dataset.orig === inp.value); });
         actualizarAvance();
       });
     });
-    var marcada = !!estado.marcadas[q.id], bm = $("#btnMarcar");
-    bm.setAttribute("aria-pressed", String(marcada));
-    bm.textContent = marcada ? "⚑ Marcada para revisar" : "Marcar para revisar";
-  }
 
-  function pintarDesarrollo(paso) {
-    var d = paso.d;
-    $("#desId").textContent = d.id + " · " + d.titulo.replace(/^B\d{2}\s*·\s*/, "");
-    pintarRef($("#desRef"), d);
-    $("#desTexto").textContent = d.consigna;
-    var ta = $("#desRespuesta");
-    ta.value = estado.desarrollos[d.id] || "";
-    $("#desContador").textContent = (ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0) + " palabras";
-    var marcada = !!estado.marcadas[d.id], bm = $("#btnMarcarB");
-    bm.setAttribute("aria-pressed", String(marcada));
-    bm.textContent = marcada ? "⚑ Marcada para revisar" : "Marcar para revisar";
-    if (!ta.dataset.listo) {
+    /* cada cuadro de desarrollo guarda en SU consigna (antes se pisaban) */
+    $$("#items textarea[data-des]").forEach(function (ta) {
       ta.addEventListener("input", function () {
-        estado.desarrollos[d.id] = ta.value;
-        $("#desContador").textContent = (ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0) + " palabras";
-        persistir(); actualizarAvance();
+        var id = ta.dataset.des;
+        estado.desarrollos[id] = ta.value;
+        var c = document.querySelector('#items [data-cont="' + id + '"]');
+        if (c) c.textContent = contarPalabras(ta.value) + " palabras";
+        persistir();
+        actualizarAvance();
       });
-      ta.dataset.listo = "1";
-    }
+    });
+
+    $$("#items .marca").forEach(function (b) {
+      b.addEventListener("click", function () { alternarMarca(b.dataset.id); });
+    });
+
+    PASOS.forEach(function (paso) {
+      var el = document.querySelector('#items .ref[data-ref="' + paso.id + '"]');
+      if (el) pintarRef(el, paso.tipo === "A" ? paso.q : paso.d);
+    });
+    actualizarAvance();
   }
 
-  function alternarMarca() {
-    var id = PASOS[estado.indice].id;
+  function alternarMarca(id) {
+    id = id || PASOS[estado.indice].id;
     if (estado.marcadas[id]) delete estado.marcadas[id]; else estado.marcadas[id] = true;
-    persistir(); pintarPaso();
+    persistir();
+    var b = document.querySelector('#items .marca[data-id="' + id + '"]');
+    if (b) {
+      var m = !!estado.marcadas[id];
+      b.setAttribute("aria-pressed", String(m));
+      b.textContent = m ? "⚑ Marcada para revisar" : "Marcar para revisar";
+    }
+    actualizarAvance();
   }
 
   /* ---------- clave docente (descifra el material docente) ---------- */
@@ -410,11 +428,6 @@
       detalleA + "</tbody></table></div><h3>Parte B</h3><div class=\"tabla-scroll\"><table class=\"tabla\"><thead><tr><th>Consigna</th><th>Estado</th></tr></thead><tbody>" +
       detalleB + "</tbody></table></div>";
     pintarCorreccion(p);
-    // ya entregado: los enlaces de referencia quedan activos
-    if (PASOS[estado.indice]) {
-      var paso = PASOS[estado.indice];
-      pintarRef(paso.tipo === "A" ? $("#pregRef") : $("#desRef"), paso.tipo === "A" ? paso.q : paso.d);
-    }
   }
 
   /* ---------- corrección visible al entregar (la autoriza el docente) ---------- */
@@ -685,20 +698,30 @@
     descargar("informe-correccion-final2026.md", md, "text/markdown;charset=utf-8");
   }
 
-  /* ---------- teclado ---------- */
+  /* ---------- teclado (A-D y M sobre la tarjeta enfocada) ---------- */
   function teclado(ev) {
     var t = ev.target || {};
-    var enTexto = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "");
-    if (ev.key === "Escape") return;
-    if (enTexto && ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "")) return;
     if ($("#vista-examen").hidden) return;
+    var act = document.activeElement;
+    var card = act && act.closest ? act.closest(".item") : null;
+    if (!card) return;
+    var paso = PASOS[parseInt(card.id.replace("item-", ""), 10)];
+    if (!paso) return;
     var k = (ev.key || "").toUpperCase();
-    if (ev.key === "ArrowRight") { irA(estado.indice + 1); ev.preventDefault(); return; }
-    if (ev.key === "ArrowLeft") { irA(estado.indice - 1); ev.preventDefault(); return; }
-    if (k === "M" && !enTexto) { alternarMarca(); ev.preventDefault(); return; }
-    if (LETRAS.indexOf(k) >= 0 && !enTexto && PASOS[estado.indice].tipo === "A") {
-      var orig = ordenOpciones(PASOS[estado.indice].q)[LETRAS.indexOf(k)];
-      if (orig) { estado.respuestas[PASOS[estado.indice].id] = orig; persistir(); pintarPaso(); }
+    if (k === "M") { alternarMarca(paso.id); ev.preventDefault(); return; }
+    if (LETRAS.indexOf(k) >= 0 && paso.tipo === "A") {
+      var orig = ordenOpciones(paso.q)[LETRAS.indexOf(k)];
+      if (orig) {
+        estado.respuestas[paso.id] = orig; persistir();
+        var box = document.querySelector('#items .opciones[data-id="' + paso.id + '"]');
+        if (box) {
+          $$(".opcion", box).forEach(function (l) { l.classList.toggle("elegida", l.dataset.orig === orig); });
+          var inp = box.querySelector('input[value="' + orig + '"]');
+          if (inp) inp.checked = true;
+        }
+        actualizarAvance();
+      }
       ev.preventDefault();
     }
   }
@@ -734,16 +757,12 @@
     $("#btnEmpezar").addEventListener("click", function () {
       estado.alumno = datosAlumno();
       $("#btnDatos").hidden = false;
-      persistir(); vista("examen"); pintarPaso();
+      persistir(); vista("examen");
     });
     $("#btnDatos").addEventListener("click", function () {
       $("#btnEmpezar").textContent = (respondidas() > 0 || estado.entrega) ? "Reanudar el examen" : "Comenzar el examen";
       vista("portada");
     });
-    $("#btnAnterior").addEventListener("click", function () { irA(estado.indice - 1); });
-    $("#btnSiguiente").addEventListener("click", function () { irA(estado.indice + 1); });
-    $("#btnMarcar").addEventListener("click", alternarMarca);
-    $("#btnMarcarB").addEventListener("click", alternarMarca);
     $("#btnResumen").addEventListener("click", function () {
       vista("resumen");
       if (SECRETO) { $("#gate").hidden = true; $("#resumenContenido").hidden = false; pintarResumen(); }
@@ -751,7 +770,7 @@
     });
     $("#btnDesbloquear").addEventListener("click", intentarDesbloqueo);
     $("#claveDocente").addEventListener("keydown", function (e) { if (e.key === "Enter") intentarDesbloqueo(); });
-    $("#btnVolverExamen").addEventListener("click", function () { vista("examen"); pintarPaso(); });
+    $("#btnVolverExamen").addEventListener("click", function () { vista("examen"); });
     $("#btnConfirmar").addEventListener("click", confirmar);
     $("#btnDescargarJson").addEventListener("click", descargarEntrega);
     $("#btnCopiarComprobante").addEventListener("click", function () {
@@ -773,7 +792,7 @@
       location.reload();
     });
 
-    $("#btnVolverExamenEntrega").addEventListener("click", function () { vista("examen"); pintarPaso(); });
+    $("#btnVolverExamenEntrega").addEventListener("click", function () { vista("examen"); });
     if (enIframe() && $("#avisoImpresion")) {
       $("#avisoImpresion").hidden = false;
       $("#avisoImpresion").innerHTML = "⚠ Estás viendo el examen dentro del panel de vista previa: " +
@@ -782,6 +801,7 @@
     }
     document.addEventListener("keydown", teclado);
     montarBloqueoPegado();
+    pintarTodo();
     actualizarAvance();
   }
 

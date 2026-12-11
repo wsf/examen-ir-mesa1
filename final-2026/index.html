@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="styles.css?v=pegado2">
+<link rel="stylesheet" href="styles.css?v=unform1">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
 <div class="barra">
   <div class="wrap">
     <span class="chip" id="chipAvance" aria-live="polite">—</span>
-    <span class="prog" role="progressbar" aria-labelledby="chipAvance" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><i id="progBar"></i></span>
+    <span class="prog" role="progressbar" aria-labelledby="chipAvance" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><i id="progBar"></i></span>
     <span class="chip" id="chipGuardado" aria-live="polite">Sin cambios aún</span>
     <button class="btn ghost chico" id="btnDatos" hidden>Mis datos</button>
   </div>
@@ -75,46 +75,16 @@
     </div>
   </section>
 
-  <!-- ======================= EXAMEN ======================= -->
+  <!-- ======================= EXAMEN (un solo formulario) ======================= -->
   <section id="vista-examen" hidden>
-    <div class="navegacion">
-      <button class="btn ghost" id="btnAnterior">← Anterior</button>
-      <span class="pos" id="posicion" aria-live="polite"></span>
-      <button class="btn ghost" id="btnSiguiente">Siguiente →</button>
+    <div class="card intro">
+      <p class="hint"><b>Todo el examen en una sola página.</b> Bajá con la barra de desplazamiento: no hay que
+        pasar de pregunta en pregunta y nada se borra. Tus respuestas se guardan solas en este navegador.</p>
+      <p class="hint" id="pistaTeclado">Con la tarjeta de una pregunta enfocada: <b>A</b>–<b>D</b> elige la opción,
+        <b>M</b> la marca para revisar.</p>
     </div>
 
-    <div class="card" id="bloqueCaso" hidden>
-      <h2 id="casoTitulo"></h2>
-      <p id="casoTexto"></p>
-      <div class="chips" id="casoItems" aria-label="Ítems de este caso"></div>
-    </div>
-
-    <div class="card" id="bloquePregunta">
-      <div class="encabezado">
-        <span class="idq" id="pregId"></span>
-        <span class="chip" id="pregTema"></span>
-        <button class="btn ghost chico" id="btnMarcar" aria-pressed="false">Marcar para revisar</button>
-      </div>
-      <div class="ref" id="pregRef" hidden></div>
-      <p class="enunciado" id="pregTexto"></p>
-      <fieldset class="opciones" id="opciones">
-        <legend class="oculto">Opciones de respuesta</legend>
-      </fieldset>
-      <p class="hint" id="pistaTeclado">Teclado: <b>A</b>–<b>D</b> elige la opción, <b>←</b>/<b>→</b> cambia de pregunta, <b>M</b> marca para revisar.</p>
-    </div>
-
-    <div class="card" id="bloqueDesarrollo" hidden>
-      <div class="encabezado">
-        <span class="idq" id="desId"></span>
-        <button class="btn ghost chico" id="btnMarcarB" aria-pressed="false">Marcar para revisar</button>
-      </div>
-      <div class="ref" id="desRef" hidden></div>
-      <p class="enunciado" id="desTexto"></p>
-      <label class="field">Tu respuesta
-        <textarea id="desRespuesta" rows="14" placeholder="Desarrollá tu respuesta citando evidencia del TP (artefacto, ID o sección, versión o fecha)…"></textarea>
-      </label>
-      <p class="hint"><span id="desContador">0 palabras</span> · Si el artefacto no está en la entrega, indicá el faltante y distinguí tu propuesta nueva de la evidencia disponible.</p>
-    </div>
+    <div id="items"></div>
 
     <div class="acciones">
       <button class="btn" id="btnResumen">Cerrar examen y corregir</button>
@@ -194,7 +164,7 @@
   </div>
 </footer>
 
-<script src="exam-data.js?v=pegado2"></script>
-<script src="app.js?v=pegado2"></script>
+<script src="exam-data.js?v=unform1"></script>
+<script src="app.js?v=unform1"></script>
 </body>
 </html>
