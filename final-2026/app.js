@@ -114,7 +114,7 @@
     var filas = [
       ["Asignatura", EXAM.meta.asignatura], ["Examen", EXAM.meta.examen],
       ["Curso / comisión", EXAM.meta.curso || "—"], ["Profesor", EXAM.meta.profesor],
-      ["Fecha", cfg.fecha || "—"], ["Duración", DURACION_MIN + " min"],
+      ["Fecha", cfg.fecha || "—"], ["Tiempo", "sin límite"],
       ["Aprobación", (cfg.puntaje_aprobacion || 6) + " puntos"],
       ["Modalidad", MODO === "practica" ? "Práctica (referencias con enlace)" : "Toma cerrada"]
     ];
@@ -436,8 +436,9 @@
       " = " + n2(puntosA) + " punto(s)</b> sobre " + PUNTAJE.parteA_total + ". " +
       (blancas ? "En blanco: " + blancas + ". " : "") +
       "La Parte B (" + PUNTAJE.parteB_total + " puntos, " + PUNTAJE.parteB_por_consigna +
-      " por consigna) se puntúa con la rúbrica de 3 criterios desde <b>Modo docente</b>.</div>";
+      " por consigna) se puntúa más abajo con la rúbrica de 3 criterios.</div>";
 
+    html += "<h3>Resultado de cada pregunta</h3>";
     html += '<div class="tabla-scroll"><table class="tabla"><thead><tr><th>#</th><th>Ítem</th><th>Tema evaluado</th>' +
       "<th class='c'>Respuesta</th><th class='c'>Clave</th><th class='c'>Resultado</th></tr></thead><tbody>" +
       det.map(function (d) {
@@ -472,12 +473,17 @@
     var B = docPuntajeB({ rubrica: rub });
     var total = puntosA + B;
     var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 6);
+    var notaMC = PUNTAJE.parteA_total ? (puntosA / PUNTAJE.parteA_total) * 10 : 0;
+    var notaB = PUNTAJE.parteB_total ? (B / PUNTAJE.parteB_total) * 10 : 0;
     html += '<div class="nota">' +
-      '<div><div class="big">' + n2(puntosA) + " / " + PUNTAJE.parteA_total + '</div><div class="lbl">Parte A</div></div>' +
-      '<div><div class="big">' + n2(B) + " / " + PUNTAJE.parteB_total + '</div><div class="lbl">Parte B</div></div>' +
+      '<div><div class="big">' + n2(notaMC) + ' / 10</div><div class="lbl">Nota múltiple choice</div></div>' +
+      '<div><div class="big">' + n2(notaB) + ' / 10</div><div class="lbl">Nota Parte B</div></div>' +
       '<div><div class="big">' + n2(total) + ' / 10</div><div class="lbl">Nota final</div></div>' +
       '<div><div class="big ' + (total >= aprob ? "ok" : "bad") + '">' + (total >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
       '</div><div class="lbl">Corte ' + aprob + "</div></div></div>";
+    html += '<p class="hint">Puntos: Parte A ' + n2(puntosA) + " / " + PUNTAJE.parteA_total +
+      " (" + aciertos + " de " + det.length + " aciertos) · Parte B " + n2(B) + " / " + PUNTAJE.parteB_total +
+      ". La nota del múltiple choice es la Parte A llevada a 10; la de la Parte B, la rúbrica llevada a 10.</p>";
     html += '<div class="acciones"><button class="btn ghost" id="btnCsvEntrega">Exportar CSV</button>' +
       '<button class="btn ghost" id="btnMdEntrega">Informe .md</button>' +
       '<button class="btn ghost" id="btnImprimirCorr">Imprimir / PDF</button>' +
