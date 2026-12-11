@@ -515,5 +515,16 @@
     }, true);
   }
 
+  /* al imprimir, los cuadros se estiran para que la respuesta salga completa */
+  window.addEventListener("beforeprint", () => {
+    $$("textarea").forEach(ta => {
+      ta.dataset.alto = ta.style.height || "";
+      ta.style.height = (ta.scrollHeight + 6) + "px";
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    $$("textarea").forEach(ta => { ta.style.height = ta.dataset.alto || ""; });
+  });
+
   document.addEventListener("DOMContentLoaded", init);
 })();

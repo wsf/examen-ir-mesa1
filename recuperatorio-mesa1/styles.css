@@ -301,6 +301,9 @@ footer.foot {
 @media print {
   nav.tabs, .actions, header.top { -webkit-print-color-adjust: exact; }
   body { background: #fff; }
+  /* el cuadro de desarrollo no debe recortar la respuesta en papel */
+  textarea { max-height: none !important; overflow: visible !important; height: auto; }
+  .card { break-inside: avoid; }
   .card { box-shadow: none; break-inside: avoid; }
   nav.tabs { display: none; }
 }

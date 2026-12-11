@@ -310,6 +310,9 @@ footer.foot {
 @media print {
   nav.tabs, .actions, header.top { -webkit-print-color-adjust: exact; }
   body { background: #fff; }
+  /* el cuadro de desarrollo no debe recortar la respuesta en papel */
+  textarea { max-height: none !important; overflow: visible !important; height: auto; }
+  .card { break-inside: avoid; }
   .card { box-shadow: none; break-inside: avoid; }
   nav.tabs { display: none; }
 }
@@ -1193,6 +1196,17 @@ if (typeof module !== "undefined") { module.exports = EXAM; }
       }
     }, true);
   }
+
+  /* al imprimir, los cuadros se estiran para que la respuesta salga completa */
+  window.addEventListener("beforeprint", () => {
+    $$("textarea").forEach(ta => {
+      ta.dataset.alto = ta.style.height || "";
+      ta.style.height = (ta.scrollHeight + 6) + "px";
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    $$("textarea").forEach(ta => { ta.style.height = ta.dataset.alto || ""; });
+  });
 
   document.addEventListener("DOMContentLoaded", init);
 })();
