@@ -17,6 +17,7 @@
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = (EXAM.config || {});
   var DURACION_MIN = cfg.duracion_min || 120;
+  var APP_VERSION = "notas4";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
   var REF = cfg.referencias || {};
   var MODO = cfg.modo || "cerrada";
   var PUNTAJE = EXAM.puntaje || { parteA_total: 4, parteA_por_acierto: 0.2, parteB_total: 6, parteB_por_consigna: 1.2 };
@@ -129,7 +130,7 @@
     var cajaPol = $("#politicaIA");
     if (pol) { cajaPol.hidden = false; cajaPol.innerHTML = "<b>Uso de IA.</b> " + esc(pol); }
     else { cajaPol.hidden = true; cajaPol.innerHTML = ""; }
-    $("#pieTexto").textContent = EXAM.titulo + " · " + (EXAM.meta.institucion || "");
+    $("#pieTexto").textContent = EXAM.titulo + " · " + (EXAM.meta.institucion || "") + " · versión " + APP_VERSION;
   }
 
   function actualizarAvance() {
