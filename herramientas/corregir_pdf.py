@@ -39,7 +39,7 @@ def extraer_json_del_codigo(plano):
     """Junta los tramos base64 del código y decodifica lo que se pueda."""
     i = min([x for x in (plano.find("IR1-"), plano.find("IR2-")) if x >= 0] or [-1])
     trozo = plano[i:] if i >= 0 else plano
-    runs = re.findall(r"[A-Za-z0-9+/]{40,}={0,2}", trozo)
+    runs = re.findall(r"[A-Za-z0-9+/]{16,}={0,2}", trozo)
     for blob in ("".join(runs), trozo):
         for off in range(4):
             for fin in range(0, 4):
@@ -91,9 +91,15 @@ def corregir_examen2(pdf, texto, codigo_json):
         p = json.loads(codigo_json[codigo_json.index("{"): codigo_json.rindex("}") + 1])
     except Exception:
         p = {}
-    resp = p.get("respuestas", {}) or {}
-    comp = p.get("completar", {}) or {}
-    asoc = p.get("asociar", {}) or {}
+    # tolerante a truncación: se leen los pares aunque falte el cierre del JSON
+    def pares(campo):
+        m = (re.search(r'"' + campo + r'"\s*:\s*\{(.*?)\}', codigo_json, re.S)
+             or re.search(r'"' + campo + r'"\s*:\s*\{(.*)$', codigo_json, re.S))
+        return dict(re.findall(r'"([^"]+)"\s*:\s*"([^"]*)"', m.group(1))) if m else {}
+
+    resp = p.get("respuestas") or pares("respuestas")
+    comp = p.get("completar") or pares("completar")
+    asoc = p.get("asociar") or pares("asociar")
     nombre, legajo = datos_del_alumno(texto, pdf, codigo_json)
     fecha = p.get("fecha") or "—"
 
@@ -170,10 +176,10 @@ def corregir_examen2(pdf, texto, codigo_json):
 # ---------------------------------------------------------------- final / recuperatorio
 def corregir_ir1(pdf, texto, codigo_json):
     respuestas, coloquio = {}, {}
-    mr = re.search(r'"respuestas":\{[^}]*\}', codigo_json)
+    mr = re.search(r'"respuestas"\s*:\s*\{(.*?)\}', codigo_json, re.S) or re.search(r'"respuestas"\s*:\s*\{(.*)$', codigo_json, re.S)
     if mr:
-        respuestas = json.loads("{" + mr.group(0) + "}")["respuestas"]
-    mc = re.search(r'"coloquio":\{(.*)', codigo_json, re.S)
+        respuestas = dict(re.findall(r'"(\d+)"\s*:\s*"([A-D])"', mr.group(1)))
+    mc = re.search(r'"coloquio"\s*:\s*\{(.*)', codigo_json, re.S)
     if mc:
         for par in re.findall(r'"(\d)":"((?:[^"\\]|\\.)*)"', mc.group(1)):
             coloquio[par[0]] = par[1].encode().decode("unicode_escape", "ignore")
