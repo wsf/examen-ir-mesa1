@@ -7,7 +7,7 @@
 <meta name="description" content="Final integrador de Ingeniería de Requerimientos 2026: opción múltiple, completar y asociar, y simulación del TP Integrador.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-store, must-revalidate">
-<link rel="stylesheet" href="styles.css?v=e2-2">
+<link rel="stylesheet" href="styles.css?v=e2-3-2">
 </head>
 <body>
 
@@ -104,18 +104,7 @@
 
   <!-- ======================= RESUMEN ======================= -->
   <section id="vista-resumen" hidden>
-    <div class="card" id="gate">
-      <h2>Cerrar examen y corregir</h2>
-      <p class="hint">Para cerrar el examen, confirmar la entrega y ver la corrección, el profesor debe ingresar su clave.</p>
-      <div class="acciones">
-        <input id="claveDocente" type="password" autocomplete="off" placeholder="Clave docente"
-               style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:220px">
-        <button class="btn" id="btnDesbloquear">Desbloquear</button>
-      </div>
-      <div id="gateMsg" class="hint"></div>
-    </div>
-
-    <div id="resumenContenido" hidden>
+    <div id="resumenContenido">
       <div class="card">
         <h2>Resumen antes de confirmar</h2>
         <p class="hint">Revisá el estado de los 24 ítems. Podés volver a cualquiera antes de entregar.</p>
@@ -147,6 +136,17 @@
       </div>
       <p class="hint" id="notaEntrega"></p>
     </div>
+    <div class="card" id="cardClave">
+      <h2>Corrección de la instancia escrita</h2>
+      <p class="hint">Para ver la corrección, el profesor ingresa su clave.</p>
+      <div class="acciones">
+        <input id="claveDocente" type="password" autocomplete="off" placeholder="Clave docente"
+               style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:220px">
+        <button class="btn" id="btnDesbloquear">Ver la corrección</button>
+      </div>
+      <div id="gateMsg" class="hint"></div>
+    </div>
+
     <div class="card" id="cardCorreccion" hidden>
       <h2>Corrección</h2>
       <div id="correccion"></div>
@@ -162,7 +162,7 @@
   <div class="wrap"><span id="pieTexto"></span></div>
 </footer>
 
-<script src="datos.js?v=e2-2"></script>
-<script src="app.js?v=e2-2"></script>
+<script src="datos.js?v=e2-3-2"></script>
+<script src="app.js?v=e2-3-2"></script>
 </body>
 </html>

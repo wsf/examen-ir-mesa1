@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="styles.css?v=unform1">
+<link rel="stylesheet" href="styles.css?v=clave2">
 </head>
 <body>
 
@@ -94,19 +94,7 @@
 
   <!-- ======================= RESUMEN (con clave docente) ======================= -->
   <section id="vista-resumen" hidden>
-    <div class="card" id="gate">
-      <h2>Cerrar examen y corregir</h2>
-      <p class="hint">Para cerrar el examen, confirmar la entrega y ver la corrección, el profesor debe
-        ingresar su clave.</p>
-      <div class="acciones">
-        <input id="claveDocente" type="password" autocomplete="off" placeholder="Clave docente"
-               style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:220px">
-        <button class="btn" id="btnDesbloquear">Desbloquear</button>
-      </div>
-      <div id="gateMsg" class="hint"></div>
-    </div>
-
-    <div id="resumenContenido" hidden>
+    <div id="resumenContenido">
       <div class="card">
         <h2>Resumen antes de confirmar</h2>
         <p class="hint">Revisá el estado de los ítems del examen. Podés volver a cualquiera antes de entregar.</p>
@@ -139,6 +127,17 @@
       <p class="hint" id="avisoImpresion" hidden></p>
       <p class="hint" id="notaEntrega"></p>
     </div>
+    <div class="card" id="cardClave">
+      <h2>Corrección de la instancia escrita</h2>
+      <p class="hint">Para ver la corrección, el profesor ingresa su clave.</p>
+      <div class="acciones">
+        <input id="claveDocente" type="password" autocomplete="off" placeholder="Clave docente"
+               style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:220px">
+        <button class="btn" id="btnDesbloquear">Ver la corrección</button>
+      </div>
+      <div id="gateMsg" class="hint"></div>
+    </div>
+
     <div class="card" id="cardCorreccion" hidden>
       <h2>Corrección de la instancia escrita</h2>
       <p class="hint">Resultado de la Parte A contra la clave de la cátedra, para que el docente calcule la nota.</p>
@@ -164,7 +163,7 @@
   </div>
 </footer>
 
-<script src="exam-data.js?v=unform1"></script>
-<script src="app.js?v=unform1"></script>
+<script src="exam-data.js?v=clave2"></script>
+<script src="app.js?v=clave2"></script>
 </body>
 </html>

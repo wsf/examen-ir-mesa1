@@ -303,6 +303,9 @@
     persistir();
     pintarEntrega(p);
     vista("entrega");
+    var ck = $("#cardClave");
+    if (ck) { ck.hidden = false; try { ck.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+    var cd = $("#claveDocente"); if (cd) cd.focus();
   }
 
   function pintarEntrega(p) {
@@ -360,8 +363,8 @@
       SECRETO = sec;
       $("#claveDocente").value = "";
       msg.className = "hint"; msg.textContent = "✓ Clave correcta.";
-      $("#gate").hidden = true; $("#resumenContenido").hidden = false;
-      if (estado.entregado) { pintarEntrega(estado.payload); vista("entrega"); } else { pintarResumen(); }
+      var ck = $("#cardClave"); if (ck) ck.hidden = true;
+      pintarCorreccion(estado.payload || armarPayload());
     }).catch(function (e) {
       msg.className = "hint aviso-rojo";
       msg.textContent = "✗ " + (e.message || "No pude desbloquear.");
@@ -401,13 +404,9 @@
   function pintarCorreccion(p) {
     var card = $("#cardCorreccion"), caja = $("#correccion");
     if (!SECRETO) {
-      card.hidden = false;
-      caja.innerHTML = '<div class="aviso">La corrección se muestra cuando el profesor ingresa su clave.</div>' +
-        '<div class="acciones"><button class="btn" id="btnPedirClave">Ingresar clave docente y corregir</button></div>';
-      var bp = $("#btnPedirClave");
-      if (bp) bp.addEventListener("click", function () {
-        vista("resumen"); $("#gate").hidden = false; $("#resumenContenido").hidden = true; $("#claveDocente").focus();
-      });
+      card.hidden = true;
+      var ck = $("#cardClave");
+      if (ck) ck.hidden = false;
       return;
     }
     card.hidden = false;
@@ -581,8 +580,7 @@
     });
     $("#btnResumen").addEventListener("click", function () {
       vista("resumen");
-      if (SECRETO) { $("#gate").hidden = true; $("#resumenContenido").hidden = false; pintarResumen(); }
-      else { $("#gate").hidden = false; $("#resumenContenido").hidden = true; $("#claveDocente").focus(); }
+      pintarResumen();
     });
     $("#btnDesbloquear").addEventListener("click", intentarDesbloqueo);
     $("#claveDocente").addEventListener("keydown", function (e) { if (e.key === "Enter") intentarDesbloqueo(); });

@@ -17,7 +17,7 @@
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = (EXAM.config || {});
   var DURACION_MIN = cfg.duracion_min || 120;
-  var APP_VERSION = "pegado1";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
+  var APP_VERSION = "clave2";  // se muestra en el pie: sirve para saber si el navegador tiene la copia vieja
   var REF = cfg.referencias || {};
   var MODO = cfg.modo || "cerrada";
   var PUNTAJE = EXAM.puntaje || { parteA_total: 4, parteA_por_acierto: 0.2, parteB_total: 6, parteB_por_consigna: 1.2 };
@@ -316,11 +316,9 @@
     desbloquear(clave).then(function (sec) {
       SECRETO = sec;
       $("#claveDocente").value = "";
-      msg.className = "hint"; msg.textContent = "✓ Clave correcta. Ya podés confirmar la entrega y ver la corrección.";
-      $("#gate").hidden = true;
-      $("#resumenContenido").hidden = false;
-      if (estado.entrega) { pintarEntrega(estado.payload); vista("entrega"); }
-      else { pintarResumen(); }
+      msg.className = "hint"; msg.textContent = "✓ Clave correcta.";
+      var ck = $("#cardClave"); if (ck) ck.hidden = true;
+      pintarCorreccion(estado.payload || armarPayload());
     }).catch(function (e) {
       msg.className = "hint aviso-rojo";
       msg.textContent = "✗ " + (e.message || "No pude desbloquear.");
@@ -390,6 +388,9 @@
     persistir();
     pintarEntrega(p);
     vista("entrega");
+    var ck = $("#cardClave");
+    if (ck) { ck.hidden = false; try { ck.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+    var cd = $("#claveDocente"); if (cd) cd.focus();
     /* llevar la vista a la corrección, que es lo que el docente va a mirar */
     var cardCorr = $("#cardCorreccion");
     if (cardCorr && !cardCorr.hidden) {
@@ -435,14 +436,9 @@
     var card = $("#cardCorreccion"), caja = $("#correccion");
     if (!SECRETO) {
       card.hidden = false;
-      caja.innerHTML = '<div class="aviso">La corrección se muestra cuando el docente ingresa su clave.</div>' +
-        '<div class="acciones"><button class="btn" id="btnPedirClave">Ingresar clave docente y corregir</button></div>';
-      var bp = $("#btnPedirClave");
-      if (bp) bp.addEventListener("click", function () {
-        vista("resumen");
-        $("#gate").hidden = false; $("#resumenContenido").hidden = true;
-        $("#claveDocente").focus();
-      });
+      card.hidden = true;
+      var ck = $("#cardClave");
+      if (ck) ck.hidden = false;
       return;
     }
     card.hidden = false;
@@ -765,8 +761,7 @@
     });
     $("#btnResumen").addEventListener("click", function () {
       vista("resumen");
-      if (SECRETO) { $("#gate").hidden = true; $("#resumenContenido").hidden = false; pintarResumen(); }
-      else { $("#gate").hidden = false; $("#resumenContenido").hidden = true; $("#claveDocente").focus(); }
+      pintarResumen();
     });
     $("#btnDesbloquear").addEventListener("click", intentarDesbloqueo);
     $("#claveDocente").addEventListener("keydown", function (e) { if (e.key === "Enter") intentarDesbloqueo(); });
