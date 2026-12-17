@@ -10,7 +10,7 @@
   var LS = "ir-examen2:estado";
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = EXAM.config || {};
-  var APP_VERSION = "e2-1";
+  var APP_VERSION = "e2-2";
   var SECRETO = null;
 
   var ITEMS_A = EXAM.parteA.map(function (q) { return q.id; });
@@ -170,7 +170,7 @@
   /* ---------- parte C ---------- */
   function pintarPasos() {
     $("#pasosC").innerHTML = EXAM.parteC.etapas.map(function (e, i) {
-      return '<button type="button" data-etapa="' + i + '" aria-current="' + (i === estado.etapa) + '"' +
+      return '<button type="button" data-etapa="' + i + '" title="Ir a ' + esc(e.id) + '"' +
         (respondidaC(e.id) ? ' class="respondida"' : "") + ">" + (i + 1) + "</button>";
     }).join("");
     $$("#pasosC button").forEach(function (b) {
@@ -178,30 +178,23 @@
     });
   }
 
+  /* Todas las etapas de la parte C en la misma página, en orden. */
   function pintarC() {
     var etapas = EXAM.parteC.etapas;
-    var e = etapas[estado.etapa];
-    var previos = etapas.slice(0, estado.etapa).map(function (p, i) {
-      return '<div class="datos-previos"><b>Etapa ' + (i + 1) + " · " + esc(p.clase.split("·").pop().trim()) + ":</b> " +
-        esc(p.situacion || EXAM.parteC.intro) + "</div>";
+    $("#etapaC").innerHTML = etapas.map(function (e, i) {
+      return '<div class="card item" id="item-' + e.id + '" tabindex="0" data-parte="C">' +
+        '<div class="encabezado"><span class="idq">' + esc(e.id) + " · etapa " + (i + 1) + " de " + etapas.length +
+        '</span><span class="chip">' + esc(e.clase) + "</span></div>" +
+        (e.situacion ? '<div class="banco"><b>Datos nuevos:</b> ' + esc(e.situacion) + "</div>" : "") +
+        '<p class="enunciado">' + esc(e.pregunta) + "</p>" +
+        '<fieldset class="opciones" data-id="' + esc(e.id) + '"><legend class="oculto">Opciones</legend>' +
+        LETRAS.map(function (L) {
+          var el = estado.respuestas[e.id] === L;
+          return '<label class="opcion' + (el ? " elegida" : "") + '" data-letra="' + L + '">' +
+            '<input type="radio" name="' + esc(e.id) + '" value="' + L + '"' + (el ? " checked" : "") + ">" +
+            '<span class="marca">' + L + ')</span><span>' + esc(e.opciones[L]) + "</span></label>";
+        }).join("") + "</fieldset></div>";
     }).join("");
-    $("#etapaC").innerHTML = previos +
-      '<div class="card item" id="item-' + e.id + '" tabindex="0" data-parte="C">' +
-      '<div class="encabezado"><span class="idq">' + esc(e.id) + " · etapa " + (estado.etapa + 1) + " de " + etapas.length +
-      '</span><span class="chip">' + esc(e.clase) + "</span></div>" +
-      (e.situacion ? '<div class="banco"><b>Datos nuevos:</b> ' + esc(e.situacion) + "</div>" : "") +
-      '<p class="enunciado">' + esc(e.pregunta) + "</p>" +
-      '<fieldset class="opciones" data-id="' + esc(e.id) + '"><legend class="oculto">Opciones</legend>' +
-      LETRAS.map(function (L) {
-        var el = estado.respuestas[e.id] === L;
-        return '<label class="opcion' + (el ? " elegida" : "") + '" data-letra="' + L + '">' +
-          '<input type="radio" name="' + esc(e.id) + '" value="' + L + '"' + (el ? " checked" : "") + ">" +
-          '<span class="marca">' + L + ')</span><span>' + esc(e.opciones[L]) + "</span></label>";
-      }).join("") + "</fieldset></div>";
-
-    $("#btnEtapaPrev").disabled = estado.etapa === 0;
-    $("#btnEtapaNext").disabled = estado.etapa === etapas.length - 1;
-    $("#etapaInfo").textContent = respondidaC(e.id) ? "✓ Etapa respondida" : "○ Sin responder todavía";
 
     $$("#etapaC .opciones input").forEach(function (inp) {
       inp.addEventListener("change", function () {
@@ -212,17 +205,16 @@
         actualizarAvance();
       });
     });
-    var el2 = document.getElementById("item-" + e.id);
-    if (el2) el2.classList.add("destello");
   }
 
   function irEtapa(i) {
-    var n = EXAM.parteC.etapas.length;
-    if (i < 0) i = 0;
-    if (i > n - 1) i = n - 1;
-    estado.etapa = i; persistir(); pintarC(); actualizarAvance();
-    var cont = $("#etapaC");
-    if (cont) { try { cont.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { cont.scrollIntoView(); } }
+    var e = EXAM.parteC.etapas[i];
+    if (!e) return;
+    var el = document.getElementById("item-" + e.id);
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { el.scrollIntoView(); }
+    el.classList.add("destello");
+    setTimeout(function () { el.classList.remove("destello"); }, 1500);
   }
 
   /* ---------- vistas ---------- */
@@ -587,8 +579,6 @@
       $("#btnEmpezar").textContent = (respondidas() > 0 || estado.entregado) ? "Reanudar el examen" : "Comenzar el examen";
       vista("portada");
     });
-    $("#btnEtapaPrev").addEventListener("click", function () { irEtapa(estado.etapa - 1); });
-    $("#btnEtapaNext").addEventListener("click", function () { irEtapa(estado.etapa + 1); });
     $("#btnResumen").addEventListener("click", function () {
       vista("resumen");
       if (SECRETO) { $("#gate").hidden = true; $("#resumenContenido").hidden = false; pintarResumen(); }
