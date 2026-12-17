@@ -1,8 +1,9 @@
 /* Final integrador 2026 · lógica del alumno y corrección docente
    - Parte A: 13 de opción múltiple (3 puntos cada una)
    - Parte B: 5 de completar y asociar (2 términos x 1,5 + 2 asociaciones x 1)
-   - Parte C: 6 etapas, una por pantalla, con los datos previos a la vista (6 puntos cada una)
-   Total 100 puntos. La clave viaja cifrada y se descifra en el navegador del profesor. */
+   - Parte C: 6 etapas, con los datos previos a la vista (6 puntos cada una)
+   - Parte D: cierre del TP, inventario de artefactos por temas (10 puntos, la corrige el profesor)
+   Total 110 puntos. La clave viaja cifrada y se descifra en el navegador del profesor. */
 (function () {
   "use strict";
 
@@ -10,16 +11,19 @@
   var LS = "ir-examen2:estado";
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = EXAM.config || {};
-  var APP_VERSION = "e2-5";
+  var APP_VERSION = "e2-6";
   var SECRETO = null;
 
   var ITEMS_A = EXAM.parteA.map(function (q) { return q.id; });
   var ITEMS_B = EXAM.parteB.map(function (b) { return b.id; });
   var ITEMS_C = EXAM.parteC.etapas.map(function (e) { return e.id; });
-  var TOTAL = ITEMS_A.length + ITEMS_B.length + ITEMS_C.length;
+  var ITEMS_D = ((EXAM.parteD || {}).temas || []).map(function (t) { return t.id; });
+  var TOTAL = ITEMS_A.length + ITEMS_B.length + ITEMS_C.length + ITEMS_D.length;
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function contarPalabras(t) { return (t || "").trim() ? (t || "").trim().split(/\s+/).length : 0; }
+  function tieneTexto(t) { return !!(t || "").replace(/\s+/g, "").length; }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -41,6 +45,8 @@
       respuestas: {},     // A y C: id -> letra
       completar: {},      // B: "B1-I" -> término
       asociar: {},        // B: "B1-I" -> "a" | "b"
+      inventario: {},     // D: id de tema -> { artefactos, decision }
+      dFaltantes: "",
       etapa: 0,           // etapa visible de la parte C
       entregado: null
     };
@@ -64,8 +70,13 @@
     });
   }
   function respondidaC(id) { return !!estado.respuestas[id]; }
+  function respondidaD(id) {
+    var x = estado.inventario[id] || {};
+    return tieneTexto(x.artefactos) && tieneTexto(x.decision);
+  }
   function respondidas() {
-    return ITEMS_A.filter(respondidaA).length + ITEMS_B.filter(respondidaB).length + ITEMS_C.filter(respondidaC).length;
+    return ITEMS_A.filter(respondidaA).length + ITEMS_B.filter(respondidaB).length +
+      ITEMS_C.filter(respondidaC).length + ITEMS_D.filter(respondidaD).length;
   }
   function actualizarAvance() {
     var n = respondidas();
@@ -75,6 +86,7 @@
     $("#chipA").textContent = ITEMS_A.filter(respondidaA).length + "/" + ITEMS_A.length;
     $("#chipB").textContent = ITEMS_B.filter(respondidaB).length + "/" + ITEMS_B.length;
     $("#chipC").textContent = ITEMS_C.filter(respondidaC).length + "/" + ITEMS_C.length;
+    var chD = $("#chipD"); if (chD) chD.textContent = ITEMS_D.filter(respondidaD).length + "/" + ITEMS_D.length;
     pintarPasos();
   }
 
@@ -217,6 +229,61 @@
     setTimeout(function () { el.classList.remove("destello"); }, 1500);
   }
 
+  /* ---------- parte D · cierre del TP ---------- */
+  function pintarD() {
+    var D = EXAM.parteD;
+    if (!D) return;
+    $("#ayudaD").textContent = D.ayuda;
+    $("#consignaD").innerHTML = "<b>" + esc(D.titulo) + "</b> (" + D.puntos + " puntos)<br>" + esc(D.consigna);
+    $("#itemsD").innerHTML = D.temas.map(function (t, i) {
+      var x = estado.inventario[t.id] || {};
+      return '<div class="card item" id="item-' + t.id + '" tabindex="0" data-parte="D">' +
+        '<div class="encabezado"><span class="idq">' + (i + 1) + ". " + esc(t.tema) + "</span>" +
+        '<span class="chip">' + esc(t.id) + "</span>" +
+        '<span class="chip pts">' + D.por_tema + " punto</span></div>" +
+        '<p class="hint">' + esc(t.pista) + "</p>" +
+        '<label class="field">Artefactos de tu entrega (nombre, ID o sección, versión o fecha)' +
+        '<textarea rows="3" data-art="' + t.id + '" placeholder="Ej.: LEL v2, entradas pedido retenido y liberación; SRS 2.3, RF-07…">' +
+        esc(x.artefactos || "") + "</textarea></label>" +
+        '<p class="hint"><span data-ca="' + t.id + '">' + contarPalabras(x.artefactos) + " palabras</span></p>" +
+        '<label class="field">Qué decisión permitió tomar' +
+        '<textarea rows="3" data-dec="' + t.id + '" placeholder="Ej.: con el LEL acordamos que «liberar» significaba cosas distintas y reescribimos el RF-07.">' +
+        esc(x.decision || "") + "</textarea></label>" +
+        '<p class="hint"><span data-cd="' + t.id + '">' + contarPalabras(x.decision) + " palabras</span></p></div>";
+    }).join("");
+
+    $$("#itemsD textarea[data-art]").forEach(function (ta) {
+      ta.addEventListener("input", function () {
+        var id = ta.dataset.art;
+        estado.inventario[id] = estado.inventario[id] || {};
+        estado.inventario[id].artefactos = ta.value;
+        var c = document.querySelector('#itemsD [data-ca="' + id + '"]');
+        if (c) c.textContent = contarPalabras(ta.value) + " palabras";
+        persistir(); actualizarAvance();
+      });
+    });
+    $$("#itemsD textarea[data-dec]").forEach(function (ta) {
+      ta.addEventListener("input", function () {
+        var id = ta.dataset.dec;
+        estado.inventario[id] = estado.inventario[id] || {};
+        estado.inventario[id].decision = ta.value;
+        var c = document.querySelector('#itemsD [data-cd="' + id + '"]');
+        if (c) c.textContent = contarPalabras(ta.value) + " palabras";
+        persistir(); actualizarAvance();
+      });
+    });
+    var df = $("#dFaltantes");
+    if (df) {
+      df.value = estado.dFaltantes || "";
+      $("#contFaltantes").textContent = contarPalabras(estado.dFaltantes) + " palabras";
+      df.addEventListener("input", function () {
+        estado.dFaltantes = df.value;
+        $("#contFaltantes").textContent = contarPalabras(estado.dFaltantes) + " palabras";
+        persistir();
+      });
+    }
+  }
+
   /* ---------- vistas ---------- */
   function vista(nombre) {
     ["portada", "examen", "resumen", "entrega"].forEach(function (v) {
@@ -236,6 +303,9 @@
     });
     EXAM.parteC.etapas.forEach(function (e) {
       filas.push({ id: e.id, parte: "C · etapa", ok: respondidaC(e.id), ir: "C" });
+    });
+    ITEMS_D.forEach(function (id, i) {
+      filas.push({ id: "D" + (i + 1), parte: "D · cierre del TP", ok: respondidaD(id), ir: "D" + id });
     });
     var blancos = filas.filter(function (f) { return !f.ok; }).map(function (f) { return f.id; });
     var box = $("#blancos");
@@ -258,6 +328,10 @@
         if (b.dataset.ir === "C") {
           var i = ITEMS_C.indexOf(b.dataset.id);
           if (i >= 0) irEtapa(i);
+        } else if (String(b.dataset.ir).indexOf("D") === 0) {
+          var el3 = document.getElementById("item-" + b.dataset.ir.slice(1));
+          if (el3) { try { el3.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el3.scrollIntoView(); }
+            el3.classList.add("destello"); setTimeout(function () { el3.classList.remove("destello"); }, 1500); }
         } else {
           var el = document.getElementById("item-" + b.dataset.id);
           if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
@@ -275,10 +349,16 @@
     EXAM.parteA.forEach(function (q) { if (!respondidaA(q.id)) blancos.push(q.id); });
     EXAM.parteB.forEach(function (b) { if (!respondidaB(b.id)) blancos.push(b.id); });
     EXAM.parteC.etapas.forEach(function (e) { if (!respondidaC(e.id)) blancos.push(e.id); });
+    ITEMS_D.forEach(function (id, i) { if (!respondidaD(id)) blancos.push("D" + (i + 1)); });
     return {
       v: 2, examen: "IR-EXAMEN2-FIZZ", titulo: EXAM.titulo, intento: estado.intento,
       alumno: estado.alumno, iniciado: estado.iniciado, entregado: ahora(),
       respuestas: estado.respuestas, completar: estado.completar, asociar: estado.asociar,
+      parte_d: ITEMS_D.map(function (id) {
+        var x = estado.inventario[id] || {};
+        return { id: id, artefactos: x.artefactos || "", decision: x.decision || "" };
+      }),
+      d_faltantes: estado.dFaltantes || "",
       blancos: blancos, respondidas: TOTAL - blancos.length, total: TOTAL
     };
   }
@@ -286,7 +366,8 @@
   function codigoDe(p) {
     return "IR2-" + b64(JSON.stringify({
       v: 2, examen: p.examen, alumno: p.alumno, respuestas: p.respuestas,
-      completar: p.completar, asociar: p.asociar, fecha: (p.entregado || "").slice(0, 10)
+      completar: p.completar, asociar: p.asociar, parte_d: p.parte_d, d_faltantes: p.d_faltantes,
+      fecha: (p.entregado || "").slice(0, 10)
     }));
   }
 
@@ -417,13 +498,17 @@
     var total = pa + pb + pc;
     var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 60);
 
+    var pd = puntajeD();
+    var totalD = total + pd;
     var html = '<div class="nota">' +
       "<div><div class=\"big\">" + n2c(pa) + " / 39</div><div class=\"lbl\">Parte A</div></div>" +
       "<div><div class=\"big\">" + n2c(pb) + " / 25</div><div class=\"lbl\">Parte B</div></div>" +
       "<div><div class=\"big\">" + n2c(pc) + " / 36</div><div class=\"lbl\">Parte C</div></div>" +
-      "<div><div class=\"big\">" + n2c(total) + " / 100</div><div class=\"lbl\">Total</div></div>" +
-      '<div><div class="big ' + (total >= aprob ? "ok" : "bad") + '">' + (total >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
-      '</div><div class="lbl">Corte ' + n2c(aprob) + "</div></div></div>";
+      "<div><div class=\"big\">" + n2c(pd) + " / 10</div><div class=\"lbl\">Parte D · cierre</div></div>" +
+      "<div><div class=\"big\">" + n2c(total) + " / 100</div><div class=\"lbl\">A+B+C automático</div></div>" +
+      "<div><div class=\"big\">" + n2c(totalD) + " / 110</div><div class=\"lbl\">Total del examen</div></div>" +
+      '<div><div class="big ' + (totalD >= aprob ? "ok" : "bad") + '">' + (totalD >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
+      '</div><div class="lbl">Corte ' + n2c(aprob) + " (60 %)</div></div></div>";
 
     html += "<h3>Parte A · opción múltiple</h3><div class=\"tabla-scroll\"><table class=\"tabla correccion-tabla\">" +
       "<thead><tr><th>#</th><th>Ítem</th><th>Tema y clase</th><th class='c'>Alumno</th><th class='c'>Clave</th><th class='c'>Pts</th></tr></thead><tbody>" +
@@ -451,9 +536,52 @@
           "<td class='c " + (d.ok ? "ok" : (d.alumno ? "bad" : "")) + "'>" + n2c(d.puntos) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
+    /* ---- Parte D: la corrige el profesor con la rúbrica ---- */
+    var D = EXAM.parteD;
+    if (D) {
+      html += '<h3>Parte D · Cierre del TP · inventario de artefactos</h3>';
+      html += '<div class="aviso info">Un punto por tema cubierto con artefactos reales (0 · 0,5 · 1) y 3 puntos por la calidad de las decisiones (0 · 1,5 · 3).</div>';
+      html += '<div class="tabla-scroll"><table class="tabla"><thead><tr><th>#</th><th>Tema</th><th>Artefactos que entregó</th>' +
+        "<th>Decisión que declaró</th><th class='c'>Puntaje</th></tr></thead><tbody>" +
+        D.temas.map(function (t, i) {
+          var x = ((p.parte_d || []).filter(function (y) { return y.id === t.id; })[0]) || {};
+          var rub = ((estado.entrega || {}).rubricaD || {})[t.id] || "";
+          return "<tr><td>" + (i + 1) + "</td><td>" + esc(t.tema) + "</td>" +
+            "<td>" + (x.artefactos ? esc(x.artefactos).replace(/\n/g, "<br>") : "<i>vacío</i>") + "</td>" +
+            "<td>" + (x.decision ? esc(x.decision).replace(/\n/g, "<br>") : "<i>vacío</i>") + "</td>" +
+            '<td class="c"><select data-rubd="' + t.id + '">' +
+            [["", "—"], ["0", "0"], ["0.5", "0,5"], ["1", "1"]].map(function (o) {
+              return '<option value="' + o[0] + '"' + (String(rub) === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+            }).join("") + "</select></td></tr>";
+        }).join("") + "</tbody></table></div>";
+      var cal = ((estado.entrega || {}).rubricaD || {}).calidad || "";
+      html += '<div class="acciones"><label>Calidad de las decisiones: <select data-rubd="calidad">' +
+        [["", "—"], ["0", "0"], ["1.5", "1,5"], ["3", "3"]].map(function (o) {
+          return '<option value="' + o[0] + '"' + (String(cal) === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+        }).join("") + "</select></label>" +
+        '<label>Comentario: <input type="text" id="comentarioD" value="' + esc(((estado.entrega || {}).comentarioD) || "") +
+        '" placeholder="observación para el alumno" style="min-width:300px;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit"></label>' +
+        '<span class="hint">Puntaje de la Parte D: <b id="ptsD">' + n2c(pd) + " / 10</b></span></div>";
+      if (p.d_faltantes) html += '<div class="banco"><b>Artefactos que declaró faltantes:</b> ' + esc(p.d_faltantes) + "</div>";
+    }
     html += '<div class="acciones"><button class="btn ghost" id="btnCsv">Exportar CSV</button>' +
       '<button class="btn ghost" id="btnImprimir2">Imprimir / PDF</button></div>';
     caja.innerHTML = html;
+    $$("#correccion select[data-rubd]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        if (!estado.entrega) estado.entrega = { entregado: p.entregado, comprobante: p.comprobante };
+        if (!estado.entrega.rubricaD) estado.entrega.rubricaD = {};
+        estado.entrega.rubricaD[sel.dataset.rubd] = sel.value;
+        persistir();
+        pintarCorreccion(p);
+      });
+    });
+    var com = $("#comentarioD");
+    if (com) com.addEventListener("input", function () {
+      if (!estado.entrega) estado.entrega = {};
+      estado.entrega.comentarioD = com.value;
+      persistir();
+    });
     var bc = $("#btnCsv"); if (bc) bc.addEventListener("click", exportarCsv);
     var bi = $("#btnImprimir2"); if (bi) bi.addEventListener("click", imprimirCorreccion);
   }
@@ -497,6 +625,16 @@
       "Descargué la corrección en HTML: abrilo y usá Imprimir → Guardar como PDF. " +
       "También podés abrir el examen en una pestaña del navegador y usar el botón otra vez."; }
     else { window.alert("El panel de vista previa bloquea el diálogo de impresión. Descargué la corrección en HTML: abrilo y usá Imprimir → Guardar como PDF."); }
+  }
+
+  function puntajeD() {
+    var D = EXAM.parteD;
+    if (!D) return 0;
+    var rub = (estado.entrega && estado.entrega.rubricaD) || {};
+    var t = 0, k;
+    for (k in rub) if (k !== "calidad" && typeof rub[k] !== "undefined") t += Number(rub[k] || 0);
+    t += Number(rub.calidad || 0);
+    return t;
   }
 
   function exportarCsv() {
@@ -600,7 +738,7 @@
       if (el) el.addEventListener("change", function () { estado.alumno = datosAlumno(); persistir(); });
     });
 
-    pintarA(); pintarB(); pintarC(); pintarPasos();
+    pintarA(); pintarB(); pintarC(); pintarPasos(); pintarD();
     montarBloqueoPegado();
     actualizarAvance();
 

@@ -16,19 +16,43 @@ window.EXAM = {
   config: {
     fecha: "____ / ____ / 2026",
     duracion_min: 120,
-    puntaje_aprobacion: 60,
-    puntaje_total: 100,
+    puntaje_aprobacion: 66,   // 60 % de 110
+    puntaje_total: 110,  // 39 + 25 + 36 + 10 de la Parte D
     politica_ia: ""
   },
-  consigna: "El examen tiene tres partes: 39 puntos de opción múltiple, 25 de completar y asociar, y 36 de simulación del TP Integrador. Cada ítem indica el tema y la clase. En la parte B se admiten mayúsculas y variantes sin tilde.",
+  consigna: "El examen tiene cuatro partes: 39 puntos de opción múltiple, 25 de completar y asociar, 36 de simulación del TP Integrador y 10 de cierre del TP. Suma 110 puntos y aprueba con el 60 % (66 puntos). Cada ítem indica el tema y la clase. En la parte B se admiten mayúsculas y variantes sin tilde.",
   partes: [
     { id: "A", titulo: "A · Opción múltiple", puntos: 39, por_item: 3,
       ayuda: "Marcá una sola respuesta por pregunta. Cada acierto vale 3 puntos. Sin descuento por error." },
     { id: "B", titulo: "B · Completar y asociar", puntos: 25, por_item: 5,
       ayuda: "Completá los dos espacios con términos del banco y asociá I y II con los ejemplos a y b. Usá cada ejemplo una vez. Cada término vale 1,5 puntos y cada asociación vale 1 punto." },
     { id: "C", titulo: "C · Simulación del TP Integrador", puntos: 36, por_item: 6,
-      ayuda: "Elegí una interpretación por etapa. Cada decisión vale 6 puntos. Los nuevos datos se incorporan aunque hayas elegido otra opción antes." }
+      ayuda: "Elegí una interpretación por etapa. Cada decisión vale 6 puntos. Los nuevos datos se incorporan aunque hayas elegido otra opción antes." },
+    { id: "D", titulo: "D · Cierre del TP · Inventario de artefactos", puntos: 10,
+      ayuda: "Enumerá los artefactos de tu propia entrega agrupados por tema, con la decisión que habilitó cada uno. 1 punto por tema cubierto (7) y 3 por la calidad de las decisiones. Lo corrige el profesor." }
   ],
+
+  /* ---------------- Parte D · Cierre del TP ---------------- */
+  parteD: {
+    titulo: "Cierre del TP · Inventario de artefactos por temas",
+    puntos: 10,
+    por_tema: 1,
+    calidad: 3,
+    consigna: "Reuní los artefactos que entregó tu equipo y ordenalos por tema. Para cada uno indicá qué es " +
+      "(nombre, ID o sección, y la versión o fecha que figure en la entrega) y qué decisión permitió tomar. " +
+      "Si algún artefacto falta, marcalo más abajo y explicá qué riesgo deja abierto.",
+    ayuda: "Usá evidencia real de tu entrega: si un artefacto no está, escribí «falta» y explicá el riesgo. " +
+      "No alcanza con nombrarlos: hay que decir para qué sirvió cada uno.",
+    temas: [
+      { id: "T1", tema: "Problema, objetivo y frontera", pista: "Qué problema se resolvía, cómo se medía y qué quedaba afuera del proyecto." },
+      { id: "T2", tema: "Interesados y elicitación", pista: "Quiénes decidían y quiénes se veían afectados, y con qué técnicas obtuvieron la información." },
+      { id: "T3", tema: "Alcance y casos de uso", pista: "Qué entraba en la entrega y cómo se describieron los recorridos del usuario." },
+      { id: "T4", tema: "RF y RNF con criterio de aceptación", pista: "Los requisitos funcionales con su criterio observable y los no funcionales con medida, umbral y condiciones." },
+      { id: "T5", tema: "Léxico del dominio (LEL)", pista: "Los términos del dominio con su noción e impacto, y los sinónimos del problema." },
+      { id: "T6", tema: "Verificación, validación y trazabilidad", pista: "Cómo comprobaron que el requisito estaba bien escrito y que era el correcto, y cómo enlazaron requisito con origen y con prueba." },
+      { id: "T7", tema: "Priorización y gestión de cambios", pista: "Cómo decidieron qué entraba primero y qué hicieron cuando cambió algo." }
+    ],
+  },
 
   /* ---------------- Parte A ---------------- */
   parteA: [
