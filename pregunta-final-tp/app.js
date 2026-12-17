@@ -22,7 +22,14 @@
              alumno: { nombre: "", legajo: "", comision: "" }, artefactos: {}, decisiones: {}, faltantes: "", entregado: null };
   }
   function cargar() { try { var v = localStorage.getItem(LS); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-  var estado = cargar() || nuevo();
+  /* El estado guardado puede venir de una versión anterior: se fusiona con los valores
+     por defecto para que ninguna clave nueva falte. */
+  var estado = (function () {
+    var base = nuevo(), guardado = cargar();
+    if (!guardado) return base;
+    for (var k in guardado) if (Object.prototype.hasOwnProperty.call(guardado, k)) base[k] = guardado[k];
+    return base;
+  })();
   function persistir() {
     try { localStorage.setItem(LS, JSON.stringify(estado));
       var c = $("#chipGuardado"); if (c) c.textContent = "Guardado " + new Date().toLocaleTimeString("es-AR");
