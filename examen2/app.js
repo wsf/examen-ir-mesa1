@@ -11,7 +11,7 @@
   var LS = "ir-examen2:estado";
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = EXAM.config || {};
-  var APP_VERSION = "e2-11";
+  var APP_VERSION = "e2-12";
   var SECRETO = null;
 
   var ITEMS_A = EXAM.parteA.map(function (q) { return q.id; });
@@ -51,6 +51,15 @@
     };
   }
   function cargar() { try { var v = localStorage.getItem(LS); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  /* ?reiniciar=1 borra el intento guardado: para el próximo alumno en la misma máquina
+     y para empezar de cero al probar. */
+  try {
+    if (/[?&]reiniciar=1/.test(location.search)) {
+      localStorage.removeItem(LS);
+      history.replaceState(null, "", location.pathname);
+    }
+  } catch (e) {}
+
   /* El estado guardado puede venir de una versión anterior: se fusiona con los valores
      por defecto para que ninguna clave nueva falte. */
   var estado = (function () {
