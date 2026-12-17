@@ -11,7 +11,7 @@
   var LS = "ir-examen2:estado";
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = EXAM.config || {};
-  var APP_VERSION = "e2-12";
+  var APP_VERSION = "e2-13";
   var SECRETO = null;
 
   var ITEMS_A = EXAM.parteA.map(function (q) { return q.id; });
@@ -155,6 +155,19 @@
   }
 
   /* ---------- parte B ---------- */
+  function cerrarCombos() {
+    $$("#itemsB .combo-panel").forEach(function (p) { p.hidden = true; });
+    $$("#itemsB .combo-btn").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  }
+
+  /* Lo que muestra el combo cerrado: el ejemplo asociado, completo. */
+  function textoAsociado(b, k) {
+    var id = estado.asociar[k];
+    if (!id) return "ejemplo…";
+    var e = (b.ejemplos || []).filter(function (x) { return x.id === id; })[0];
+    return e ? e.id + ") " + e.texto : id + ")";
+  }
+
   function pintarB() {
     $("#itemsB").innerHTML = EXAM.parteB.map(function (b) {
       var opts = b.ejemplos.map(function (e) { return '<option value="">—</option><option value="' + e.id + '">' + e.id + ")</option>"; }).join("");
@@ -167,11 +180,18 @@
             "<span><b>" + e.id + ".</b> " + esc(e.texto) + "</span>" +
             '<input type="text" list="banco-' + b.id + '" data-completar="' + k + '" placeholder="término" value="' +
             esc(estado.completar[k] || "") + '">' +
-            '<select data-asociar="' + k + '"><option value="">ejemplo…</option>' +
-            b.ejemplos.map(function (x) {
-              return '<option value="' + x.id + '"' + (estado.asociar[k] === x.id ? " selected" : "") + ">" + x.id + ") " +
-                esc(x.texto.slice(0, 34)) + (x.texto.length > 34 ? "…" : "") + "</option>";
-            }).join("") + "</select></div>";
+            '<div class="combo"><button type="button" class="combo-btn" data-asociar-btn="' + k + '"' +
+              ' aria-haspopup="listbox" aria-expanded="false" title="Elegí el ejemplo que corresponde">' +
+              '<span class="combo-txt' + (estado.asociar[k] ? "" : " vacio") + '">' + textoAsociado(b, k) + "</span>" +
+              '<span class="combo-flecha" aria-hidden="true">▾</span></button>' +
+              '<div class="combo-panel" role="listbox" hidden>' +
+              '<button type="button" role="option" data-val=""' + (estado.asociar[k] ? "" : ' aria-selected="true"') +
+              ">— sin asociar —</button>" +
+              b.ejemplos.map(function (x) {
+                return '<button type="button" role="option" data-val="' + x.id + '"' +
+                  (estado.asociar[k] === x.id ? ' aria-selected="true"' : "") + "><b>" + x.id + ")</b> " +
+                  esc(x.texto) + "</button>";
+              }).join("") + "</div></div></div>";
         }).join("") +
         '<datalist id="banco-' + b.id + '">' + b.banco.map(function (t) { return '<option value="' + esc(t) + '">'; }).join("") + "</datalist>" +
         '<ul class="ejemplos">' + b.ejemplos.map(function (e) { return "<li><b>" + e.id + ")</b> " + esc(e.texto) + "</li>"; }).join("") + "</ul>" +
@@ -184,9 +204,32 @@
         persistir(); actualizarAvance();
       });
     });
-    $$("#itemsB select[data-asociar]").forEach(function (sel) {
-      sel.addEventListener("change", function () {
-        estado.asociar[sel.dataset.asociar] = sel.value;
+    $$("#itemsB .combo-btn").forEach(function (btn) {
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var panel = btn.nextElementSibling;
+        var estabaAbierto = !panel.hidden;
+        cerrarCombos();
+        if (!estabaAbierto) {
+          panel.hidden = false;
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    $$("#itemsB .combo-panel button").forEach(function (op) {
+      op.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var combo = op.closest(".combo");
+        var btn = combo.querySelector(".combo-btn");
+        var k = btn.dataset.asociarBtn;
+        estado.asociar[k] = op.dataset.val;
+        $$("button", combo.querySelector(".combo-panel")).forEach(function (o) {
+          o.setAttribute("aria-selected", o === op ? "true" : "false");
+        });
+        var txt = combo.querySelector(".combo-txt");
+        txt.textContent = op.textContent.replace(/\s+/g, " ").trim();
+        txt.classList.toggle("vacio", !op.dataset.val);
+        cerrarCombos();
         persistir(); actualizarAvance();
       });
     });
@@ -753,6 +796,8 @@
      ["pintarPasos", pintarPasos], ["pintarD", pintarD]].forEach(function (par) {
       try { par[1](); } catch (e) { if (window.console) console.error("Error en " + par[0] + ":", e); }
     });
+    document.addEventListener("click", cerrarCombos);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarCombos(); });
     try { montarBloqueoPegado(); } catch (e) {}
     try { actualizarAvance(); } catch (e) {}
     if (estado.entregado) {

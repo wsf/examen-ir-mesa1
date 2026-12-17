@@ -191,7 +191,7 @@ details summary { cursor: pointer; font-size: 13px; color: var(--brand2); }
 .opciones .opcion input { margin-top: 3px; }
 .opciones .opcion .marca { font-weight: 700; color: var(--brand); min-width: 18px; }
 .banco { background: #f6fafd; border: 1px solid #d9e8f4; border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: 14px; }
-.espacio { display: grid; grid-template-columns: 1fr 240px 130px; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.espacio { display: grid; grid-template-columns: 1fr 220px 210px; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--line); }
 .espacio:last-child { border-bottom: 0; }
 .espacio input, .espacio select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 .ejemplos { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
@@ -206,4 +206,29 @@ details summary { cursor: pointer; font-size: 13px; color: var(--brand2); }
 @media print {
   .barra, .acciones, .card.util, .skip, .pasos { display: none !important; }
   textarea { max-height: none !important; overflow: visible !important; }
+}
+
+
+/* Combo de la Parte B: muestra la frase completa del ejemplo. */
+.combo { position: relative; }
+.combo-btn { display: flex; align-items: center; gap: 6px; width: 100%; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit;
+  color: inherit; text-align: left; cursor: pointer; }
+.combo-btn:hover { border-color: var(--brand2); }
+.combo-btn .combo-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combo-btn .combo-txt.vacio { color: #8a94a6; }
+.combo-flecha { color: #6b7686; font-size: 11px; }
+.combo-panel { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; width: max-content;
+  min-width: 100%; max-width: min(560px, 86vw); padding: 6px; background: #fff;
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 28px rgba(16, 24, 40, .16); }
+.combo-panel button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px;
+  background: transparent; font: inherit; font-size: 13.5px; color: inherit; text-align: left;
+  line-height: 1.35; white-space: normal; cursor: pointer; }
+.combo-panel button:hover { background: #f2f6fb; }
+.combo-panel button[aria-selected="true"] { background: #e8f1fa; font-weight: 600; }
+
+@media print {
+  .combo-panel { display: none !important; }
+  .combo-btn { border: 0; padding: 0; }
+  .combo-btn .combo-txt { overflow: visible; white-space: normal; text-overflow: clip; }
 }
