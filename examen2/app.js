@@ -11,13 +11,13 @@
   var LS = "ir-examen2:estado";
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = EXAM.config || {};
-  var APP_VERSION = "e2-7";
+  var APP_VERSION = "e2-8";
   var SECRETO = null;
 
   var ITEMS_A = EXAM.parteA.map(function (q) { return q.id; });
   var ITEMS_B = EXAM.parteB.map(function (b) { return b.id; });
   var ITEMS_C = EXAM.parteC.etapas.map(function (e) { return e.id; });
-  var ITEMS_D = ((EXAM.parteD || {}).temas || []).map(function (t) { return t.id; });
+  var ITEMS_D = ((EXAM.parteD || {}).preguntas || []).map(function (q) { return q.id; });
   var TOTAL = ITEMS_A.length + ITEMS_B.length + ITEMS_C.length + ITEMS_D.length;
 
   function $(s, r) { return (r || document).querySelector(s); }
