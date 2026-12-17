@@ -494,7 +494,7 @@
       "<div><div class=\"big\">" + n2c(pa) + " / 39</div><div class=\"lbl\">Parte A</div></div>" +
       "<div><div class=\"big\">" + n2c(pb) + " / 25</div><div class=\"lbl\">Parte B</div></div>" +
       "<div><div class=\"big\">" + n2c(pc) + " / 36</div><div class=\"lbl\">Parte C</div></div>" +
-      "<div><div class=\"big\">" + n2c(pd) + " / 10</div><div class=\"lbl\">Parte D · cierre</div></div>" +
+      "<div><div class=\"big\">" + n2c(pd) + " / 10</div><div class=\"lbl\">Parte D · V/F</div></div>" +
       "<div><div class=\"big\">" + n2c(total) + " / 100</div><div class=\"lbl\">A+B+C automático</div></div>" +
       "<div><div class=\"big\">" + n2c(totalD) + " / 110</div><div class=\"lbl\">Total del examen</div></div>" +
       '<div><div class="big ' + (totalD >= aprob ? "ok" : "bad") + '">' + (totalD >= aprob ? "✓ Aprobado" : "✗ No aprobado") +
