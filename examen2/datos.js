@@ -20,7 +20,7 @@ window.EXAM = {
     puntaje_total: 110,  // 39 + 25 + 36 + 10 de la Parte D
     politica_ia: ""
   },
-  consigna: "El examen tiene cuatro partes: 39 puntos de opción múltiple, 25 de completar y asociar, 36 de simulación del TP Integrador y 10 de cierre del TP. Suma 110 puntos y aprueba con el 60 % (66 puntos). Cada ítem indica el tema y la clase. En la parte B se admiten mayúsculas y variantes sin tilde.",
+  consigna: "El examen tiene cuatro partes: 39 puntos de opción múltiple, 25 de completar y asociar, 36 de simulación del TP Integrador y 10 de afirmaciones verdaderas y falsas. Suma 110 puntos y aprueba con el 60 % (66 puntos). Cada ítem indica el tema y la clase. En la parte B se admiten mayúsculas y variantes sin tilde.",
   partes: [
     { id: "A", titulo: "A · Opción múltiple", puntos: 39, por_item: 3,
       ayuda: "Marcá una sola respuesta por pregunta. Cada acierto vale 3 puntos. Sin descuento por error." },
@@ -28,30 +28,60 @@ window.EXAM = {
       ayuda: "Completá los dos espacios con términos del banco y asociá I y II con los ejemplos a y b. Usá cada ejemplo una vez. Cada término vale 1,5 puntos y cada asociación vale 1 punto." },
     { id: "C", titulo: "C · Simulación del TP Integrador", puntos: 36, por_item: 6,
       ayuda: "Elegí una interpretación por etapa. Cada decisión vale 6 puntos. Los nuevos datos se incorporan aunque hayas elegido otra opción antes." },
-    { id: "D", titulo: "D · Cierre del TP · Inventario de artefactos", puntos: 10,
-      ayuda: "Enumerá los artefactos de tu propia entrega agrupados por tema, con la decisión que habilitó cada uno. 1 punto por tema cubierto (7) y 3 por la calidad de las decisiones. Lo corrige el profesor." }
+    { id: "D", titulo: "D · Afirmaciones verdaderas y falsas", puntos: 10,
+      ayuda: "Cada pregunta tiene cuatro afirmaciones: exactamente dos son verdaderas y dos son falsas. Marcá las dos verdaderas. 2 puntos si acertás las dos, 1 si acertás una." }
   ],
 
-  /* ---------------- Parte D · Cierre del TP ---------------- */
+  /* ---------------- Parte D · Afirmaciones verdaderas y falsas ---------------- */
   parteD: {
-    titulo: "Cierre del TP · Inventario de artefactos por temas",
+    titulo: "D · Afirmaciones verdaderas y falsas",
     puntos: 10,
-    por_tema: 1,
-    calidad: 3,
-    consigna: "Reuní los artefactos que entregó tu equipo y ordenalos por tema. Para cada uno indicá qué es " +
-      "(nombre, ID o sección, y la versión o fecha que figure en la entrega) y qué decisión permitió tomar. " +
-      "Si algún artefacto falta, marcalo más abajo y explicá qué riesgo deja abierto.",
-    ayuda: "Usá evidencia real de tu entrega: si un artefacto no está, escribí «falta» y explicá el riesgo. " +
-      "No alcanza con nombrarlos: hay que decir para qué sirvió cada uno.",
-    temas: [
-      { id: "T1", tema: "Problema, objetivo y frontera", pista: "Qué problema se resolvía, cómo se medía y qué quedaba afuera del proyecto." },
-      { id: "T2", tema: "Interesados y elicitación", pista: "Quiénes decidían y quiénes se veían afectados, y con qué técnicas obtuvieron la información." },
-      { id: "T3", tema: "Alcance y casos de uso", pista: "Qué entraba en la entrega y cómo se describieron los recorridos del usuario." },
-      { id: "T4", tema: "RF y RNF con criterio de aceptación", pista: "Los requisitos funcionales con su criterio observable y los no funcionales con medida, umbral y condiciones." },
-      { id: "T5", tema: "Léxico del dominio (LEL)", pista: "Los términos del dominio con su noción e impacto, y los sinónimos del problema." },
-      { id: "T6", tema: "Verificación, validación y trazabilidad", pista: "Cómo comprobaron que el requisito estaba bien escrito y que era el correcto, y cómo enlazaron requisito con origen y con prueba." },
-      { id: "T7", tema: "Priorización y gestión de cambios", pista: "Cómo decidieron qué entraba primero y qué hicieron cuando cambió algo." }
-    ],
+    por_pregunta: 2,
+    por_acierto: 1,
+    instruccion: "Cada pregunta tiene cuatro afirmaciones: exactamente DOS son verdaderas y dos son falsas. " +
+      "Marcá las dos verdaderas. Se otorgan 2 puntos si acertás las dos, 1 punto si acertás una y 0 si no acertás ninguna.",
+    preguntas: [
+      { id: "D1", clase: "Clase 1 · Software y conocimiento",
+        enunciado: "Sobre qué es el software y qué hace reproducible un resultado:",
+        opciones: {
+          A: "El software incluye los programas, los datos, la documentación y el conocimiento del dominio.",
+          B: "El software es el código fuente que se entrega para compilar.",
+          C: "Si se conserva el ejecutable, se puede reconstruir cualquier liquidación del pasado.",
+          D: "La tabla de convenios por fecha es parte del conocimiento que hace reproducible una liquidación histórica."
+        } },
+      { id: "D2", clase: "Clase 2 · Dificultad esencial y accidental",
+        enunciado: "Sobre de dónde viene cada dificultad del desarrollo:",
+        opciones: {
+          A: "La dificultad esencial se resuelve adoptando un lenguaje de programación más expresivo.",
+          B: "La dificultad esencial proviene del problema: entender qué se necesita y acordar su significado.",
+          C: "Mejorar las herramientas y los lenguajes ataca la dificultad accidental.",
+          D: "La dificultad accidental desaparece cuando el equipo incorpora un experto del dominio."
+        } },
+      { id: "D3", clase: "Clase 6 · Elicitación y sesgo de selección",
+        enunciado: "Sobre cómo obtener información confiable de los interesados:",
+        opciones: {
+          A: "Entrevistar solo a quienes completaron el trámite deja afuera a los que abandonaron.",
+          B: "Una encuesta a los jefes de área alcanza para reconstruir las excepciones del mostrador.",
+          C: "Observar el trabajo real permite descubrir reglas que la entrevista no menciona.",
+          D: "Si el reglamento y la práctica coinciden, no hace falta observar."
+        } },
+      { id: "D4", clase: "Clase 8 · Calidad de requisitos",
+        enunciado: "Sobre qué hace verificable a un requisito:",
+        opciones: {
+          A: "Un umbral del 95 % con 200 usuarios es un supuesto del entorno y no parte del requisito.",
+          B: "Un requisito no funcional necesita medida, umbral y condiciones de medición.",
+          C: "Un requisito funcional puede describirse sin indicar el comportamiento observable.",
+          D: "«Responder rápido» no es verificable: no se puede decidir si el sistema cumple."
+        } },
+      { id: "D5", clase: "Clases 12 y 14 · Trazabilidad y gestión de cambios",
+        enunciado: "Sobre la trazabilidad y el análisis de impacto:",
+        opciones: {
+          A: "La trazabilidad hacia atrás permite reconstruir de dónde viene un requisito.",
+          B: "Ante un cambio, la trazabilidad acota qué componentes y qué pruebas revisar.",
+          C: "La trazabilidad hacia adelante sirve para encontrar el origen del requisito en el acta.",
+          D: "Si cambia una norma, basta con editar el texto del requisito afectado."
+        } }
+    ]
   },
 
   /* ---------------- Parte A ---------------- */

@@ -12,9 +12,9 @@ const clave = process.argv[2] || "ir2026ir";
 const SECRETO = {
   v: 2,
   examen: "examen2",
-  aprobacion: 60,
-  total: 100,
-  baremo: "A: 3 puntos por acierto (39). B: 1,5 por término y 1 por asociación, 5 por ejercicio (25). C: 6 puntos por etapa (36). Sin descuento por error. En B se admiten mayúsculas y variantes sin tilde.",
+  aprobacion: 66,
+  total: 110,
+  baremo: "A: 3 puntos por acierto (39). B: 1,5 por término y 1 por asociación, 5 por ejercicio (25). C: 6 puntos por etapa (36). D: 2 puntos por pregunta si marca las dos verdaderas, 1 si acierta una (10). Sin descuento por error. En B se admiten mayúsculas y variantes sin tilde.",
   clave: {
     A1: { letra: "B", justificacion: "La fecha determina qué reglas y datos deben acompañar al programa." },
     A2: { letra: "D", justificacion: "La herramienta reduce trabajo de construcción (accidental). La precedencia depende del dominio (esencial)." },
@@ -35,6 +35,13 @@ const SECRETO = {
     C4: { letra: "D", justificacion: "La prueba debe comprobar tanto el estado persistido como lo informado a cada solicitante: una sola confirmación y aviso de conflicto." },
     C5: { letra: "B", justificacion: "Se conserva la reserva pendiente de reasignación, se retira el equipo de circulación y se registra el aviso enviado." },
     C6: { letra: "C", justificacion: "El nuevo margen cambia el límite probado en C3 y exige identificar reglas, reservas y pruebas afectadas, acordar la transición y someter el cambio a aprobación." }
+  },
+  claveD: {
+    D1: { verdaderas: ["A", "D"], justificacion: "El software abarca programas, datos, documentación y conocimiento del dominio; la tabla de convenios por fecha es parte de ese conocimiento. El ejecutable solo no reconstruye una liquidación histórica." },
+    D2: { verdaderas: ["B", "C"], justificacion: "La dificultad esencial viene del problema y del acuerdo sobre su significado; las herramientas y los lenguajes atacan la accidental. Un lenguaje expresivo no resuelve lo esencial." },
+    D3: { verdaderas: ["A", "C"], justificacion: "Entrevistar solo a quienes completaron el trámite sesga la muestra; la observación revela reglas que la entrevista omite. Una encuesta a los jefes no reconstruye las excepciones del mostrador." },
+    D4: { verdaderas: ["B", "D"], justificacion: "Un requisito no funcional exige medida, umbral y condiciones; «responder rápido» no es verificable. El umbral con su población sí forma parte del requisito, y un funcional necesita comportamiento observable." },
+    D5: { verdaderas: ["A", "B"], justificacion: "La trazabilidad hacia atrás reconstruye el origen del requisito y acota el impacto de un cambio. La hacia adelante enlaza con el diseño y las pruebas, y un cambio de norma obliga a analizar el impacto." }
   },
   claveB: {
     B1: { I_termino: "necesidad", I_ejemplo: "b", II_termino: "deseo", II_ejemplo: "a" },

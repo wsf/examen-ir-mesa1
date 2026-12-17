@@ -2,7 +2,7 @@
    - Parte A: 13 de opción múltiple (3 puntos cada una)
    - Parte B: 5 de completar y asociar (2 términos x 1,5 + 2 asociaciones x 1)
    - Parte C: 6 etapas, con los datos previos a la vista (6 puntos cada una)
-   - Parte D: cierre del TP, inventario de artefactos por temas (10 puntos, la corrige el profesor)
+   - Parte D: afirmaciones verdaderas y falsas (5 preguntas x 2 puntos, marcando las dos verdaderas)
    Total 110 puntos. La clave viaja cifrada y se descifra en el navegador del profesor. */
 (function () {
   "use strict";
@@ -11,7 +11,7 @@
   var LS = "ir-examen2:estado";
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = EXAM.config || {};
-  var APP_VERSION = "e2-6";
+  var APP_VERSION = "e2-7";
   var SECRETO = null;
 
   var ITEMS_A = EXAM.parteA.map(function (q) { return q.id; });
@@ -45,8 +45,7 @@
       respuestas: {},     // A y C: id -> letra
       completar: {},      // B: "B1-I" -> término
       asociar: {},        // B: "B1-I" -> "a" | "b"
-      inventario: {},     // D: id de tema -> { artefactos, decision }
-      dFaltantes: "",
+      dMarcas: {},        // D: id de pregunta -> ["A","C"] (las dos verdaderas marcadas)
       etapa: 0,           // etapa visible de la parte C
       entregado: null
     };
@@ -70,10 +69,7 @@
     });
   }
   function respondidaC(id) { return !!estado.respuestas[id]; }
-  function respondidaD(id) {
-    var x = estado.inventario[id] || {};
-    return tieneTexto(x.artefactos) && tieneTexto(x.decision);
-  }
+  function respondidaD(id) { return (estado.dMarcas[id] || []).length === 2; }
   function respondidas() {
     return ITEMS_A.filter(respondidaA).length + ITEMS_B.filter(respondidaB).length +
       ITEMS_C.filter(respondidaC).length + ITEMS_D.filter(respondidaD).length;
@@ -229,59 +225,55 @@
     setTimeout(function () { el.classList.remove("destello"); }, 1500);
   }
 
-  /* ---------- parte D · cierre del TP ---------- */
+  /* ---------- parte D · afirmaciones verdaderas y falsas ---------- */
   function pintarD() {
     var D = EXAM.parteD;
     if (!D) return;
-    $("#ayudaD").textContent = D.ayuda;
-    $("#consignaD").innerHTML = "<b>" + esc(D.titulo) + "</b> (" + D.puntos + " puntos)<br>" + esc(D.consigna);
-    $("#itemsD").innerHTML = D.temas.map(function (t, i) {
-      var x = estado.inventario[t.id] || {};
-      return '<div class="card item" id="item-' + t.id + '" tabindex="0" data-parte="D">' +
-        '<div class="encabezado"><span class="idq">' + (i + 1) + ". " + esc(t.tema) + "</span>" +
-        '<span class="chip">' + esc(t.id) + "</span>" +
-        '<span class="chip pts">' + D.por_tema + " punto</span></div>" +
-        '<p class="hint">' + esc(t.pista) + "</p>" +
-        '<label class="field">Artefactos de tu entrega (nombre, ID o sección, versión o fecha)' +
-        '<textarea rows="3" data-art="' + t.id + '" placeholder="Ej.: LEL v2, entradas pedido retenido y liberación; SRS 2.3, RF-07…">' +
-        esc(x.artefactos || "") + "</textarea></label>" +
-        '<p class="hint"><span data-ca="' + t.id + '">' + contarPalabras(x.artefactos) + " palabras</span></p>" +
-        '<label class="field">Qué decisión permitió tomar' +
-        '<textarea rows="3" data-dec="' + t.id + '" placeholder="Ej.: con el LEL acordamos que «liberar» significaba cosas distintas y reescribimos el RF-07.">' +
-        esc(x.decision || "") + "</textarea></label>" +
-        '<p class="hint"><span data-cd="' + t.id + '">' + contarPalabras(x.decision) + " palabras</span></p></div>";
+    $("#ayudaD").textContent = D.instruccion;
+    $("#consignaD").innerHTML = "<b>" + esc(D.titulo) + "</b> (" + D.puntos + " puntos · " +
+      D.preguntas.length + " preguntas de " + D.por_pregunta + ")<br>" + esc(D.instruccion);
+
+    $("#itemsD").innerHTML = D.preguntas.map(function (q, i) {
+      var marcadas = estado.dMarcas[q.id] || [];
+      return '<div class="card item" id="item-' + q.id + '" tabindex="0" data-parte="D">' +
+        '<div class="encabezado"><span class="idq">' + (i + 1) + ". " + esc(q.id) + "</span>" +
+        '<span class="chip">' + esc(q.clase) + "</span>" +
+        '<span class="chip pts">' + D.por_pregunta + " puntos</span></div>" +
+        '<p class="enunciado">' + esc(q.enunciado) + "</p>" +
+        '<p class="hint">Marcá <b>las dos verdaderas</b> (hay exactamente dos).</p>' +
+        '<fieldset class="opciones" data-id="' + esc(q.id) + '"><legend class="oculto">Afirmaciones</legend>' +
+        LETRAS.map(function (L) {
+          var el = marcadas.indexOf(L) >= 0;
+          return '<label class="opcion' + (el ? " elegida" : "") + '" data-letra="' + L + '">' +
+            '<input type="checkbox" value="' + L + '"' + (el ? " checked" : "") + ">" +
+            '<span class="marca">' + L + ')</span><span>' + esc(q.opciones[L]) + "</span></label>";
+        }).join("") + "</fieldset>" +
+        '<p class="hint"><span data-cd2="' + q.id + '">' + marcadas.length + " de 2 marcadas</span></p></div>";
     }).join("");
 
-    $$("#itemsD textarea[data-art]").forEach(function (ta) {
-      ta.addEventListener("input", function () {
-        var id = ta.dataset.art;
-        estado.inventario[id] = estado.inventario[id] || {};
-        estado.inventario[id].artefactos = ta.value;
-        var c = document.querySelector('#itemsD [data-ca="' + id + '"]');
-        if (c) c.textContent = contarPalabras(ta.value) + " palabras";
-        persistir(); actualizarAvance();
-      });
-    });
-    $$("#itemsD textarea[data-dec]").forEach(function (ta) {
-      ta.addEventListener("input", function () {
-        var id = ta.dataset.dec;
-        estado.inventario[id] = estado.inventario[id] || {};
-        estado.inventario[id].decision = ta.value;
-        var c = document.querySelector('#itemsD [data-cd="' + id + '"]');
-        if (c) c.textContent = contarPalabras(ta.value) + " palabras";
-        persistir(); actualizarAvance();
-      });
-    });
-    var df = $("#dFaltantes");
-    if (df) {
-      df.value = estado.dFaltantes || "";
-      $("#contFaltantes").textContent = contarPalabras(estado.dFaltantes) + " palabras";
-      df.addEventListener("input", function () {
-        estado.dFaltantes = df.value;
-        $("#contFaltantes").textContent = contarPalabras(estado.dFaltantes) + " palabras";
+    $$("#itemsD .opciones input").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        var box = inp.closest(".opciones"), id = box.dataset.id;
+        var marcadas = (estado.dMarcas[id] || []).slice();
+        var i = marcadas.indexOf(inp.value);
+        if (inp.checked) {
+          if (i < 0) marcadas.push(inp.value);
+          if (marcadas.length > 2) {           // solo dos verdaderas
+            inp.checked = false;
+            window.alert("En cada pregunta hay exactamente DOS afirmaciones verdaderas. Desmarcá una antes de marcar otra.");
+            return;
+          }
+        } else if (i >= 0) {
+          marcadas.splice(i, 1);
+        }
+        estado.dMarcas[id] = marcadas;
         persistir();
+        $$(".opcion", box).forEach(function (l) { l.classList.toggle("elegida", marcadas.indexOf(l.dataset.letra) >= 0); });
+        var c = document.querySelector('#itemsD [data-cd2="' + id + '"]');
+        if (c) c.textContent = marcadas.length + " de 2 marcadas";
+        actualizarAvance();
       });
-    }
+    });
   }
 
   /* ---------- vistas ---------- */
@@ -355,10 +347,8 @@
       alumno: estado.alumno, iniciado: estado.iniciado, entregado: ahora(),
       respuestas: estado.respuestas, completar: estado.completar, asociar: estado.asociar,
       parte_d: ITEMS_D.map(function (id) {
-        var x = estado.inventario[id] || {};
-        return { id: id, artefactos: x.artefactos || "", decision: x.decision || "" };
+        return { id: id, marcadas: (estado.dMarcas[id] || []).slice() };
       }),
-      d_faltantes: estado.dFaltantes || "",
       blancos: blancos, respondidas: TOTAL - blancos.length, total: TOTAL
     };
   }
@@ -366,7 +356,7 @@
   function codigoDe(p) {
     return "IR2-" + b64(JSON.stringify({
       v: 2, examen: p.examen, alumno: p.alumno, respuestas: p.respuestas,
-      completar: p.completar, asociar: p.asociar, parte_d: p.parte_d, d_faltantes: p.d_faltantes,
+      completar: p.completar, asociar: p.asociar, parte_d: p.parte_d,
       fecha: (p.entregado || "").slice(0, 10)
     }));
   }
@@ -498,7 +488,7 @@
     var total = pa + pb + pc;
     var aprob = Number(SECRETO.aprobacion || cfg.puntaje_aprobacion || 60);
 
-    var pd = puntajeD();
+    var pd = puntajeD(p);
     var totalD = total + pd;
     var html = '<div class="nota">' +
       "<div><div class=\"big\">" + n2c(pa) + " / 39</div><div class=\"lbl\">Parte A</div></div>" +
@@ -536,52 +526,21 @@
           "<td class='c " + (d.ok ? "ok" : (d.alumno ? "bad" : "")) + "'>" + n2c(d.puntos) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
-    /* ---- Parte D: la corrige el profesor con la rúbrica ---- */
-    var D = EXAM.parteD;
-    if (D) {
-      html += '<h3>Parte D · Cierre del TP · inventario de artefactos</h3>';
-      html += '<div class="aviso info">Un punto por tema cubierto con artefactos reales (0 · 0,5 · 1) y 3 puntos por la calidad de las decisiones (0 · 1,5 · 3).</div>';
-      html += '<div class="tabla-scroll"><table class="tabla"><thead><tr><th>#</th><th>Tema</th><th>Artefactos que entregó</th>' +
-        "<th>Decisión que declaró</th><th class='c'>Puntaje</th></tr></thead><tbody>" +
-        D.temas.map(function (t, i) {
-          var x = ((p.parte_d || []).filter(function (y) { return y.id === t.id; })[0]) || {};
-          var rub = ((estado.entrega || {}).rubricaD || {})[t.id] || "";
-          return "<tr><td>" + (i + 1) + "</td><td>" + esc(t.tema) + "</td>" +
-            "<td>" + (x.artefactos ? esc(x.artefactos).replace(/\n/g, "<br>") : "<i>vacío</i>") + "</td>" +
-            "<td>" + (x.decision ? esc(x.decision).replace(/\n/g, "<br>") : "<i>vacío</i>") + "</td>" +
-            '<td class="c"><select data-rubd="' + t.id + '">' +
-            [["", "—"], ["0", "0"], ["0.5", "0,5"], ["1", "1"]].map(function (o) {
-              return '<option value="' + o[0] + '"' + (String(rub) === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
-            }).join("") + "</select></td></tr>";
-        }).join("") + "</tbody></table></div>";
-      var cal = ((estado.entrega || {}).rubricaD || {}).calidad || "";
-      html += '<div class="acciones"><label>Calidad de las decisiones: <select data-rubd="calidad">' +
-        [["", "—"], ["0", "0"], ["1.5", "1,5"], ["3", "3"]].map(function (o) {
-          return '<option value="' + o[0] + '"' + (String(cal) === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
-        }).join("") + "</select></label>" +
-        '<label>Comentario: <input type="text" id="comentarioD" value="' + esc(((estado.entrega || {}).comentarioD) || "") +
-        '" placeholder="observación para el alumno" style="min-width:300px;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit"></label>' +
-        '<span class="hint">Puntaje de la Parte D: <b id="ptsD">' + n2c(pd) + " / 10</b></span></div>";
-      if (p.d_faltantes) html += '<div class="banco"><b>Artefactos que declaró faltantes:</b> ' + esc(p.d_faltantes) + "</div>";
-    }
+    /* ---- Parte D: corrección automática ---- */
+    var detD = corregirD(p);
+    html += "<h3>Parte D · afirmaciones verdaderas y falsas</h3>";
+    html += '<div class="aviso info">Se marca las dos verdaderas: 2 puntos si acierta las dos, 1 si acierta una, 0 si no acierta ninguna.</div>';
+    html += '<div class="tabla-scroll"><table class="tabla correccion-tabla"><thead><tr><th>#</th><th>Ítem</th><th>Clase</th>' +
+      "<th class='c'>Marcó</th><th class='c'>Verdaderas</th><th class='c'>Aciertos</th><th class='c'>Pts</th></tr></thead><tbody>" +
+      detD.map(function (d, i) {
+        return "<tr><td>" + (i + 1) + "</td><td>" + esc(d.id) + "</td><td>" + esc(d.clase) + "</td>" +
+          "<td class='c'>" + (d.marcadas.join(", ") || "—") + "</td><td class='c'>" + esc(d.correctas.join(", ")) + "</td>" +
+          "<td class='c'>" + d.aciertos + "</td>" +
+          "<td class='c " + (d.puntos === 2 ? "ok" : (d.puntos === 1 ? "" : "bad")) + "'>" + n2c(d.puntos) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
     html += '<div class="acciones"><button class="btn ghost" id="btnCsv">Exportar CSV</button>' +
       '<button class="btn ghost" id="btnImprimir2">Imprimir / PDF</button></div>';
     caja.innerHTML = html;
-    $$("#correccion select[data-rubd]").forEach(function (sel) {
-      sel.addEventListener("change", function () {
-        if (!estado.entrega) estado.entrega = { entregado: p.entregado, comprobante: p.comprobante };
-        if (!estado.entrega.rubricaD) estado.entrega.rubricaD = {};
-        estado.entrega.rubricaD[sel.dataset.rubd] = sel.value;
-        persistir();
-        pintarCorreccion(p);
-      });
-    });
-    var com = $("#comentarioD");
-    if (com) com.addEventListener("input", function () {
-      if (!estado.entrega) estado.entrega = {};
-      estado.entrega.comentarioD = com.value;
-      persistir();
-    });
     var bc = $("#btnCsv"); if (bc) bc.addEventListener("click", exportarCsv);
     var bi = $("#btnImprimir2"); if (bi) bi.addEventListener("click", imprimirCorreccion);
   }
@@ -627,15 +586,16 @@
     else { window.alert("El panel de vista previa bloquea el diálogo de impresión. Descargué la corrección en HTML: abrilo y usá Imprimir → Guardar como PDF."); }
   }
 
-  function puntajeD() {
-    var D = EXAM.parteD;
-    if (!D) return 0;
-    var rub = (estado.entrega && estado.entrega.rubricaD) || {};
-    var t = 0, k;
-    for (k in rub) if (k !== "calidad" && typeof rub[k] !== "undefined") t += Number(rub[k] || 0);
-    t += Number(rub.calidad || 0);
-    return t;
+  function corregirD(p) {
+    return EXAM.parteD.preguntas.map(function (q) {
+      var marcadas = ((p.parte_d || []).filter(function (x) { return x.id === q.id; })[0] || {}).marcadas || [];
+      var correctas = (SECRETO.claveD || {})[q.id] || [];
+      var aciertos = marcadas.filter(function (m) { return correctas.indexOf(m) >= 0; }).length;
+      var puntos = aciertos >= 2 ? EXAM.parteD.por_pregunta : (aciertos === 1 ? EXAM.parteD.por_acierto : 0);
+      return { id: q.id, clase: q.clase, marcadas: marcadas, correctas: correctas, aciertos: aciertos, puntos: puntos };
+    });
   }
+  function puntajeD(p) { return corregirD(p).reduce(function (s, d) { return s + d.puntos; }, 0); }
 
   function exportarCsv() {
     var p = estado.payload || armarPayload();
