@@ -133,3 +133,25 @@ no se duplica.
 
 ---
 Facultad de Tecnología Informática · Rosario · 2026
+
+## Examen 2 · Final integrador 2026
+
+Página: `examen2/` — 100 puntos, aprueba con 60.
+
+| Parte | Contenido | Puntos |
+|---|---|---|
+| A | 13 de opción múltiple (3 c/u) | 39 |
+| B | 5 de completar y asociar (1,5 por término + 1 por asociación) | 25 |
+| C | 6 etapas de simulación del TP Integrador (6 c/u) | 36 |
+
+- La parte C se recorre **etapa por etapa**, con los datos de las etapas anteriores a la vista.
+- Corrección con clave docente: nota por parte y total sobre 100.
+- Código de entrega con prefijo `IR2-` (base64 del JSON) para corregir desde el PDF.
+- Clave cifrada: `examen2/clave-cifrada.json`; en claro solo en `docente/clave-examen2.json` (no se publica).
+
+Comandos:
+
+```bash
+node herramientas/cifrar_examen2.js 'ir2026ir'      # regenera la clave cifrada
+node herramientas/gen_respuestas_examen2.js        # documento de corrección
+```
