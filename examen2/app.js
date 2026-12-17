@@ -11,7 +11,7 @@
   var LS = "ir-examen2:estado";
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = EXAM.config || {};
-  var APP_VERSION = "e2-8";
+  var APP_VERSION = "e2-9";
   var SECRETO = null;
 
   var ITEMS_A = EXAM.parteA.map(function (q) { return q.id; });
@@ -589,10 +589,12 @@
   function corregirD(p) {
     return EXAM.parteD.preguntas.map(function (q) {
       var marcadas = ((p.parte_d || []).filter(function (x) { return x.id === q.id; })[0] || {}).marcadas || [];
-      var correctas = (SECRETO.claveD || {})[q.id] || [];
+      var entrada = (SECRETO.claveD || {})[q.id] || {};
+      var correctas = entrada.verdaderas || [];
       var aciertos = marcadas.filter(function (m) { return correctas.indexOf(m) >= 0; }).length;
       var puntos = aciertos >= 2 ? EXAM.parteD.por_pregunta : (aciertos === 1 ? EXAM.parteD.por_acierto : 0);
-      return { id: q.id, clase: q.clase, marcadas: marcadas, correctas: correctas, aciertos: aciertos, puntos: puntos };
+      return { id: q.id, clase: q.clase, marcadas: marcadas, correctas: correctas, aciertos: aciertos,
+               puntos: puntos, justificacion: entrada.justificacion || "" };
     });
   }
   function puntajeD(p) { return corregirD(p).reduce(function (s, d) { return s + d.puntos; }, 0); }
