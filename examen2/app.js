@@ -11,7 +11,7 @@
   var LS = "ir-examen2:estado";
   var LETRAS = ["A", "B", "C", "D"];
   var cfg = EXAM.config || {};
-  var APP_VERSION = "e2-10";
+  var APP_VERSION = "e2-11";
   var SECRETO = null;
 
   var ITEMS_A = EXAM.parteA.map(function (q) { return q.id; });
@@ -51,7 +51,15 @@
     };
   }
   function cargar() { try { var v = localStorage.getItem(LS); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-  var estado = cargar() || nuevo();
+  /* El estado guardado puede venir de una versión anterior: se fusiona con los valores
+     por defecto para que ninguna clave nueva falte. */
+  var estado = (function () {
+    var base = nuevo(), guardado = cargar();
+    if (!guardado) return base;
+    for (var k in guardado) if (Object.prototype.hasOwnProperty.call(guardado, k)) base[k] = guardado[k];
+    if (!base.dMarcas) base.dMarcas = {};
+    return base;
+  })();
   function persistir() {
     try {
       localStorage.setItem(LS, JSON.stringify(estado));
@@ -700,16 +708,12 @@
       if (el) el.addEventListener("change", function () { estado.alumno = datosAlumno(); persistir(); });
     });
 
-    pintarA(); pintarB(); pintarC(); pintarPasos(); pintarD();
-    montarBloqueoPegado();
-    actualizarAvance();
 
     if (respondidas() > 0 || estado.entregado) {
       $("#avisoReanudar").textContent = "Hay un intento en curso (" + respondidas() + " de " + TOTAL + " respondidas).";
       $("#btnEmpezar").textContent = "Reanudar el examen";
       $("#btnDatos").hidden = false;
     }
-    if (estado.entregado) { pintarEntrega(estado.payload); vista("entrega"); }
 
     $("#btnEmpezar").addEventListener("click", function () {
       estado.alumno = datosAlumno(); $("#btnDatos").hidden = false;
@@ -735,6 +739,17 @@
       document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
     });
+    /* Los renders van al final y aislados: si uno falla, los botones ya están enganchados. */
+    [["pintarA", pintarA], ["pintarB", pintarB], ["pintarC", pintarC],
+     ["pintarPasos", pintarPasos], ["pintarD", pintarD]].forEach(function (par) {
+      try { par[1](); } catch (e) { if (window.console) console.error("Error en " + par[0] + ":", e); }
+    });
+    try { montarBloqueoPegado(); } catch (e) {}
+    try { actualizarAvance(); } catch (e) {}
+    if (estado.entregado) {
+      try { pintarEntrega(estado.payload); vista("entrega"); } catch (e) { if (window.console) console.error("Error al mostrar la entrega:", e); }
+    }
+
     $("#btnCopiarCodigo").addEventListener("click", function () {
       var p = estado.payload || armarPayload();
       var c = estado.codigo || codigoDe(p);
